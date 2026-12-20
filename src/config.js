@@ -2,7 +2,7 @@
 export const ADSENSE_CLIENT = '';        // e.g. 'ca-pub-1234567890123456' after AdSense approval
 export const AMAZON_DOMAIN = 'www.amazon.in';
 export const AMAZON_TAG = '';            // your Amazon Associates tag; empty hides the shop button
-export const CONTACT_EMAIL = 'your-email@example.com';
+export const CONTACT_EMAIL = 'cheeku99918@gmail.com';
 // Official title logos (the artwork you see on Netflix/Crunchyroll) come from TMDB.
 // 1) Make a free account at themoviedb.org > Settings > API and paste the "API Key (v3 auth)" here.
 // 2) TMDB's free key is for NON-commercial use. Before you turn on ads/affiliate income, ask TMDB for a commercial licence
