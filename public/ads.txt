@@ -1,2 +1,1 @@
-# Replace with your own line after AdSense gives you your publisher id (the number after ca-pub-):
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-8587468911501729, DIRECT, f08c47fec0942fa0

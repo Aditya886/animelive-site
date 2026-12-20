@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { ADSENSE_CLIENT, TMDB_KEY } from './config';
+import { TMDB_KEY } from './config';
 import About from './pages/About';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 import Anime from './pages/Anime';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
@@ -29,12 +31,6 @@ export default function App() {
     addEventListener('scroll', sc, { passive: true });
     return () => removeEventListener('scroll', sc);
   }, []);
-  useEffect(() => {
-    if (!ADSENSE_CLIENT) return;
-    const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
-    document.head.appendChild(s);
-  }, []);
   return (<>
     {pathname === '/' ? <Atmos /> : !pathname.startsWith('/anime/') && <div className="calm" aria-hidden="true" />}
     <div className="prog" ref={prog} aria-hidden="true" />
@@ -50,6 +46,8 @@ export default function App() {
         <Route path="/genre/:g" element={<Browse />} />
         <Route path="/search" element={<Browse />} />
         <Route path="/about" element={<About />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<p>Page not found. <Link to="/">Back to the schedule</Link></p>} />
       </Routes>
     </div></main>
@@ -59,9 +57,10 @@ export default function App() {
         <div className="fgrid">
           <p>Your daily anime schedule, trending shows and legal places to watch in Hindi, English and more.</p>
           <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/quiz">Character quiz</Link></div>
-          <div><h4>Info</h4><Link to="/about">About &amp; privacy</Link><a href="https://anilist.co" rel="noopener noreferrer">Data by AniList</a></div>
+          <div><h4>Company</h4><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
-        <p className="note">Unofficial fan site. We do not host or stream any video. All titles and images belong to their owners.</p>
+        <p className="note">AnimeLive is an independent fan site. We do not host or stream any video. All titles and images belong to their respective owners.</p>
+        <p className="note">&copy; {new Date().getFullYear()} AnimeLive &middot; Anime information provided by <a href="https://anilist.co" rel="noopener noreferrer">AniList</a>.</p>
         {TMDB_KEY && <p className="note">Title logos: this product uses the TMDB API but is not endorsed or certified by TMDB.</p>}
         <button className="btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top</button>
       </div>

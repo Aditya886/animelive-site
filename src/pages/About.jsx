@@ -1,19 +1,19 @@
+import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../config';
 import { useTheme, useTitle } from '../ui';
 export default function About() {
   useTheme();
-  useTitle('About, Privacy Policy & Contact | AnimeLive', 'About AnimeLive, how we handle data and cookies, affiliate disclosure and how to contact us.');
+  useTitle('About AnimeLive & Contact', 'AnimeLive is a free anime airing schedule, trending list and where-to-watch guide. Learn what we do and how to contact us.');
   return (<div className="prose">
-    <h1>About, privacy &amp; contact</h1>
-    <h2>About</h2>
-    <p>AnimeLive is an unofficial fan site with the daily anime airing schedule, trending anime and a personality quiz. We do not host, stream or link to pirated video. The “Where to watch” section only lists legal services and official links.</p>
-    <h2>Data sources</h2>
-    <p>Anime information and images come from the <a href="https://anilist.co" rel="noopener noreferrer">AniList</a> API. All titles, images and trademarks belong to their owners. This site is not affiliated with or endorsed by AniList or any streaming service.</p>
-    <h2>Privacy policy</h2>
-    <p>We do not ask you to create an account and we do not collect personal information ourselves. Your browser may store temporary data (such as your region choice) to make the site faster. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet. Third-party services such as analytics tools may also use cookies to measure traffic. You can opt out of personalized advertising at <a href="https://adssettings.google.com" rel="noopener noreferrer">Google Ads Settings</a> or at <a href="https://www.aboutads.info" rel="noopener noreferrer">aboutads.info</a>, and you can block cookies in your browser settings.</p>
-    <h2>Affiliate disclosure</h2>
-    <p>Some links, such as shop buttons, are affiliate links. If you buy through them we may earn a commission at no extra cost to you.</p>
+    <h1>About AnimeLive</h1>
+    <p>AnimeLive helps anime fans keep track of what is airing and where to watch it legally. Every day we show the airing schedule in your own time zone, what is trending, the season's new shows, top-rated series, upcoming releases and films.</p>
+    <h2>What you will find here</h2>
+    <p>Each anime has its own page with a synopsis, genres, score, characters, related titles and a “Where to watch” guide. That guide points to licensed streaming services and official sources, grouped by language such as Hindi and English where available. We also publish a character quiz for fun.</p>
+    <h2>Our approach</h2>
+    <p>AnimeLive does not host, stream or distribute video, and we do not link to unlicensed copies. We want to send viewers to the services that support the creators and studios behind the shows they love.</p>
+    <p>Anime information and images are supplied by <a href="https://anilist.co" rel="noopener noreferrer">AniList</a>. Titles, artwork and trademarks belong to their respective owners, and AnimeLive is not affiliated with or endorsed by AniList or any streaming service.</p>
     <h2>Contact</h2>
-    <p>Email: <b>{CONTACT_EMAIL}</b></p>
+    <p>Questions, corrections, partnership enquiries or copyright concerns: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We aim to reply within a few business days.</p>
+    <p className="note">See also our <Link to="/privacy">Privacy Policy</Link> and <Link to="/terms">Terms &amp; Disclaimer</Link>.</p>
   </div>);
 }

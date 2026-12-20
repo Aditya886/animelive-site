@@ -1,5 +1,5 @@
 // ===== EDIT THESE =====
-export const ADSENSE_CLIENT = '';        // e.g. 'ca-pub-1234567890123456' after AdSense approval
+export const ADSENSE_CLIENT = 'ca-pub-8587468911501729';   // your AdSense publisher id (the loader script itself is in index.html)
 export const AMAZON_DOMAIN = 'www.amazon.in';
 export const AMAZON_TAG = '';            // your Amazon Associates tag; empty hides the shop button
 export const CONTACT_EMAIL = 'cheeku99918@gmail.com';
@@ -10,7 +10,7 @@ export const CONTACT_EMAIL = 'cheeku99918@gmail.com';
 export const TMDB_KEY = import.meta.env.VITE_TMDB_KEY || '';
 
 // ===== GOOGLE ADS (AdSense) =====
-// 1) Put your publisher id in ADSENSE_CLIENT above (looks like 'ca-pub-1234567890123456').
+// 1) Publisher id is set above and the AdSense script is in index.html. Turn on "Auto ads" in AdSense to earn without slot ids.
 // 2) After AdSense approves the site: Ads > By ad unit > create units and paste each "data-ad-slot" number below.
 //    A slot left empty ('') simply shows nothing, so you can switch placements on one at a time.
 export const ADS = {

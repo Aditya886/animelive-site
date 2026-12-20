@@ -352,3 +352,6 @@ img,video,svg{max-width:100%}
 .lgi{display:block;flex:none;width:2.1em;height:2.1em;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px color-mix(in oklab,var(--a) 70%,transparent),0 0 18px -2px var(--c);-webkit-text-fill-color:initial}
 .flogo .lgi{width:.85em;height:.85em;box-shadow:0 0 0 3px color-mix(in oklab,var(--a) 70%,transparent),0 0 40px -4px var(--c)}
 .lt{font-weight:inherit}
+/* legal pages */
+.legal h2{font-size:1.05rem;margin:28px 0 6px}.legal p{line-height:1.7}.prose h1{margin-bottom:6px}.prose p{line-height:1.7}
+footer .note a{color:inherit;text-decoration:underline;text-underline-offset:3px}footer .note a:hover{color:var(--a)}
