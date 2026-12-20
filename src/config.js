@@ -1,0 +1,23 @@
+// ===== EDIT THESE =====
+export const ADSENSE_CLIENT = '';        // e.g. 'ca-pub-1234567890123456' after AdSense approval
+export const AMAZON_DOMAIN = 'www.amazon.in';
+export const AMAZON_TAG = '';            // your Amazon Associates tag; empty hides the shop button
+export const CONTACT_EMAIL = 'your-email@example.com';
+// Official title logos (the artwork you see on Netflix/Crunchyroll) come from TMDB.
+// 1) Make a free account at themoviedb.org > Settings > API and paste the "API Key (v3 auth)" here.
+// 2) TMDB's free key is for NON-commercial use. Before you turn on ads/affiliate income, ask TMDB for a commercial licence
+//    (https://www.themoviedb.org/api-for-business) or leave this empty - the site then falls back to styled text titles.
+export const TMDB_KEY = import.meta.env.VITE_TMDB_KEY || '';
+
+// ===== GOOGLE ADS (AdSense) =====
+// 1) Put your publisher id in ADSENSE_CLIENT above (looks like 'ca-pub-1234567890123456').
+// 2) After AdSense approves the site: Ads > By ad unit > create units and paste each "data-ad-slot" number below.
+//    A slot left empty ('') simply shows nothing, so you can switch placements on one at a time.
+export const ADS = {
+  homeBanner: '',     // Display ad (responsive), wide strip under the schedule/lists on the home page
+  homeFeed: '',       // In-feed ad that sits inside the poster grids like a card (needs feedLayoutKey)
+  feedLayoutKey: '',  // the "data-ad-layout-key" AdSense gives you for the In-feed unit, e.g. '-fb+5w+4e-db+86'
+  detailA: '',        // In-article ad on the anime page, between "Where to watch" and "Characters"
+  detailB: '',        // Display ad on the anime page, between "Characters" and "More like this"
+  browse: '',         // Display ad at the bottom of genre / search result pages
+};

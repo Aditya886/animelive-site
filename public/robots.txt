@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://animelive.cc/sitemap.xml

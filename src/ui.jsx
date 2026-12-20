@@ -1,0 +1,110 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { gql, name } from './api';
+import { useLogo } from './logo';
+
+export function useGql(query, vars, deps = []) {
+  const [s, set] = useState({ loading: true });
+  useEffect(() => {
+    let ok = true; set({ loading: true });
+    gql(query, vars).then(d => ok && set({ data: d }), e => ok && set({ error: e }));
+    return () => { ok = false; };
+  }, deps); // eslint-disable-line
+  return s;
+}
+export const Msg = ({ s, children }) => s.loading ? <div className="skels"><i /><i /><i /><i /><i /><i /></div> : s.error ? <p className="mut">Could not load data right now. Please refresh in a minute.</p> : children();
+// Turns an anime's cover color into a vivid, readable accent and picks text color to sit on it.
+export function palette(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return { c: '#ff4fa3', on: '#ffffff' };
+  const n = parseInt(m[1], 16);
+  let r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0, sat = 0, l = (mx + mn) / 2;
+  if (d) { sat = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+  sat = Math.max(sat, .55); l = Math.min(Math.max(l, .5), .64);
+  const k = x => (x + h / 30) % 12, a = sat * Math.min(l, 1 - l), f = x => l - a * Math.max(-1, Math.min(k(x) - 3, Math.min(9 - k(x), 1)));
+  const [R, G, B] = [f(0), f(8), f(4)].map(x => Math.round(x * 255));
+  const lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
+  const L = .2126 * lin(R) + .7152 * lin(G) + .0722 * lin(B);
+  const hx = x => x.toString(16).padStart(2, '0');
+  return { c: '#' + hx(R) + hx(G) + hx(B), on: 1.05 / (L + .05) < 3.6 ? '#10102a' : '#ffffff' };
+}
+export const useTheme = c => useEffect(() => {
+  const p = palette(c), s = document.documentElement.style;
+  s.setProperty('--c', p.c); s.setProperty('--on', p.on);
+}, [c]);
+export const useTitle = (t, d) => useEffect(() => {
+  document.title = t;
+  if (d) document.querySelector('meta[name=description]')?.setAttribute('content', d);
+}, [t, d]);
+
+export function Tilt({ as: T = 'div', className = '', children, ...p }) {
+  const r = useRef();
+  const mv = e => { const b = r.current.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5, s = r.current.style; s.setProperty('--rx', -y * 16 + 'deg'); s.setProperty('--ry', x * 16 + 'deg'); s.setProperty('--gx', (x + .5) * 100 + '%'); s.setProperty('--gy', (y + .5) * 100 + '%'); };
+  const lv = () => { r.current.style.setProperty('--rx', '0deg'); r.current.style.setProperty('--ry', '0deg'); };
+  return <T ref={r} className={className + ' tilt'} onMouseMove={mv} onMouseLeave={lv} {...p}>{children}</T>;
+}
+export function Rv({ as: T = 'div', className = '', children, ...p }) {
+  const r = useRef(), [on, set] = useState(false);
+  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { set(true); o.disconnect(); } }, { threshold: .1 }); o.observe(r.current); return () => o.disconnect(); }, []);
+  return <T ref={r} className={`rv ${on ? 'in' : ''} ${className}`} {...p}>{children}</T>;
+}
+// Plain poster image (used by the hero and the detail page).
+export const Poster = ({ src, alt = '', className = '' }) => <div className={'poster-img ' + className}><img loading="lazy" src={src} alt={alt} /></div>;
+export const Card = ({ m, tag }) => (
+  <Link className="card" to={`/anime/${m.id}`} style={m.coverImage.color ? { '--cc': m.coverImage.color } : undefined}>
+    {tag && <span className="ribbon">{tag}</span>}
+    <img loading="lazy" src={m.coverImage.large} alt="" />
+    <div className="cm"><b>{name(m)}</b><small>{m.averageScore ? `★ ${(m.averageScore / 10).toFixed(1)}` : '\u00a0'}</small></div>
+  </Link>
+);
+export function Count({ t }) {
+  const [n, set] = useState(Date.now());
+  useEffect(() => { const i = setInterval(() => set(Date.now()), 1000); return () => clearInterval(i); }, []);
+  let d = Math.max(0, t - n) / 1000;
+  return <div className="count">{[['d', 86400], ['h', 3600], ['m', 60], ['s', 1]].map(([u, s]) => { const v = Math.floor(d / s); d -= v * s; return <span key={u}><b>{String(v).padStart(2, '0')}</b>{u}</span>; })}</div>;
+}
+export const Ring = ({ v }) => (
+  <svg className="ring" viewBox="0 0 44 44" role="img" aria-label={`Score ${(v / 10).toFixed(1)} out of 10`}>
+    <circle cx="22" cy="22" r="19" /><circle className="fg" cx="22" cy="22" r="19" style={{ '--v': v / 100 }} />
+    <text x="22" y="26.5" textAnchor="middle">{(v / 10).toFixed(1)}</text>
+  </svg>
+);
+
+const cc = m => m.coverImage.color ? { '--cc': m.coverImage.color } : undefined;
+export const Ranked = ({ m, i }) => (
+  <Link className="rk" to={`/anime/${m.id}`} style={cc(m)}><span className="no">{i + 1}</span><Tilt className="rkp"><img loading="lazy" src={m.coverImage.large} alt={name(m)} /></Tilt></Link>
+);
+export const Wide = ({ m }) => (
+  <Tilt as={Link} className="wide" to={`/anime/${m.id}`} style={cc(m)}>
+    <img loading="lazy" src={m.bannerImage || m.coverImage.large} alt="" />
+    <div><b>{name(m)}</b><small>{(m.genres || []).slice(0, 3).join(', ')}{m.averageScore ? ` · ★ ${(m.averageScore / 10).toFixed(1)}` : ''}</small></div>
+  </Tilt>
+);
+
+// Scrambles letters into the final title once, like a system booting up.
+export function useScramble(text) {
+  const [out, set] = useState(text);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(text); return; }
+    const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>', total = 24;
+    let f = 0;
+    const id = setInterval(() => {
+      f++; const k = Math.floor(text.length * f / total);
+      set(f >= total ? text : text.split('').map((c, i) => c === ' ' || i < k ? c : pool[Math.random() * pool.length | 0]).join(''));
+      if (f >= total) clearInterval(id);
+    }, 38);
+    return () => clearInterval(id);
+  }, [text]);
+  return out;
+}
+
+// Official title logo when one is found, otherwise `fallback` (the styled text title).
+export function Logo({ m, fallback, className = '' }) {
+  const url = useLogo(m), [bad, setBad] = useState(false);
+  useEffect(() => setBad(false), [url]);
+  if (url === undefined) return <div className={'logo-wait ' + className} aria-hidden="true" />;
+  if (!url || bad) return fallback;
+  return <h1 className={'tlogo ' + className}><img src={url} alt={name(m)} onError={() => setBad(true)} /></h1>;
+}
