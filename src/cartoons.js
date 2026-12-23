@@ -9,6 +9,9 @@ export const CAT = {
 };
 export const ALL_IDS = [...new Set(Object.values(CAT).flatMap(c => c.ids))];
 // Which official YouTube channel (in watchfree.js TOONS) carries a network's cartoons.
+// Extra official channels that carry particular shows (matched by show name).
+const SHOW_CH = [[/tom and jerry|looney|scooby/i, ['wbkids', 'cnasia']], [/shin-?chan|doraemon|hattori|pok[eé]mon/i, ['museasia']], [/roll no/i, ['discoverykids']], [/lamput|gumball|we bare bears|powerpuff|ben 10|adventure time/i, ['cnasia', 'cnuk']]];
+export const channelsFor = (name, network) => [...new Set([NET_CH[network], ...SHOW_CH.filter(([re]) => re.test(name)).flatMap(([, c]) => c)].filter(Boolean))];
 export const NET_CH = { 'Cartoon Network': 'cnasia', Nickelodeon: 'nick', Nicktoons: 'nick', 'Nick Jr.': 'nickjr', Boomerang: 'wbkids', 'Adult Swim': null };
 
 const cget = (k, ttl) => { try { const c = JSON.parse(sessionStorage.getItem(k)); if (c && Date.now() - c.t < ttl) return c.d; } catch { /* none */ } return null; };

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ALL_IDS, CAT, NET_CH, search, show, shows, upcoming } from '../cartoons';
-import { TOONS } from '../watchfree';
+import { ALL_IDS, CAT, NET_CH, channelsFor, search, show, shows, upcoming } from '../cartoons';
+import { TOONS, findOnChannel, nice, thumb } from '../watchfree';
 import { titleStyle } from '../titleStyle';
 import { Title } from './Anime';
 import { Mini } from './Countdown';
@@ -65,13 +65,38 @@ export function Cartoons() {
 
 // Free official videos of this cartoon from its network's YouTube channel, playing here.
 function FreeClips({ name, netName }) {
-  const k = NET_CH[netName]; if (!k) return null;
+  const k = channelsFor(name, netName)[0]; if (!k) return null;
   const ch = TOONS[k];
   return (<Rv as="section"><h2 className="sh">Watch free</h2><ChannelPlay k={k} title={name} name={ch.n} color={ch.color} href={`https://www.youtube.com/${ch.handle}/search?query=${encodeURIComponent(name)}`} limit={8} /></Rv>);
 }
 
+// Panel under an episode: finds it on the official channels and plays it here.
+function EpisodePanel({ show: sh, e, onPlay }) {
+  const chans = channelsFor(sh.name, sh.net), [st, set] = useState({ loading: true });
+  useEffect(() => { let ok = true; set({ loading: true });
+    (async () => {
+      for (const k of chans) { try { const d = await findOnChannel(k, `${sh.name} ${e.name}`); if (d.length) return { exact: true, k, items: d }; } catch { /* next channel */ } }
+      for (const k of chans) { try { const d = await findOnChannel(k, sh.name); if (d.length) return { exact: false, k, items: d }; } catch { /* next */ } }
+      return { items: [] };
+    })().then(d => ok && set({ data: d }));
+    return () => { ok = false; }; }, [e.id]); // eslint-disable-line
+  const where = <a className="btn" href={`https://www.justwatch.com/in/search?q=${encodeURIComponent(sh.name)}`} target="_blank" rel="noopener noreferrer">Where to stream full episodes</a>;
+  if (st.loading) return <div className="eppanel"><div className="skels"><i /><i /><i /></div><small className="mut">Looking for this episode on the official channels…</small></div>;
+  const d = st.data, ch = d.k && TOONS[d.k];
+  return (<div className="eppanel">
+    {d.items.length ? <>
+      <p className="mut">{d.exact ? <>Found on <b>{ch.n}</b>. Press play to watch here.</> : <>This exact episode isn't free right now. Here are free videos of <b>{sh.name}</b> from <b>{ch.n}</b>:</>}</p>
+      <div className="vgrid">{d.items.slice(0, d.exact ? 4 : 8).map(x => (
+        <button key={x.id || x.list} className="vcard" onClick={() => onPlay(x)} style={{ '--cc': ch.color }}>
+          <span className="vth">{x.id ? <img loading="lazy" src={thumb(x.id)} alt="" /> : <span className="plth"><b>▶ Playlist</b></span>}<span className="play">▶</span></span>
+          <b>{nice(x.t)}</b><small className="mut">Official · {ch.n}</small></button>))}</div>
+    </> : <p className="mut">{chans.length ? "This episode isn't available free on the official channels right now." : `${sh.name} has no official free channel we can play here.`}</p>}
+    <div className="dcta">{where}</div>
+  </div>);
+}
+
 export function CartoonShow() {
-  const { id } = useParams(), s = useLoad(() => show(+id), [id]), m = s.data, [season, setSeason] = useState(null), [pv, setPv] = useState(null);
+  const { id } = useParams(), s = useLoad(() => show(+id), [id]), m = s.data, [season, setSeason] = useState(null), [pv, setPv] = useState(null), [openEp, setOpenEp] = useState(null);
   useTheme(C);
   useTitle(m ? `${m.name} – All Episodes, Seasons & Where to Watch | AnimeLive` : 'Cartoons | AnimeLive', m?.summary?.slice(0, 155));
   const ts = useMemo(() => titleStyle(m?.genres || [], +id, m?.name || ''), [m?.name]); // eslint-disable-line
@@ -101,12 +126,15 @@ export function CartoonShow() {
       <Ad slot="detailA" kind="article" />
       <Rv as="section" id="eps" className="anchor"><h2 className="sh">Episodes</h2>
         {seasons.length > 1 && <div className="seg ctabs seasons" role="tablist" aria-label="Seasons">{seasons.map(x => <button key={x} role="tab" aria-selected={cur === x} className={cur === x ? 'on' : ''} onClick={() => setSeason(x)}>Season {x}</button>)}</div>}
-        {list.length ? <div className="eplist">{list.map(e => (
-          <div key={e.id} className={'eprow' + (e.at && new Date(e.at) > new Date() ? ' soon' : '')}>
-            {e.img ? <img src={e.img} alt="" loading="lazy" /> : <span className="epn">{e.n ?? '–'}</span>}
-            <span className="epi"><b>{e.n != null ? `${e.n}. ` : ''}{e.name}</b>{e.sum && <small className="mut">{e.sum.slice(0, 160)}{e.sum.length > 160 ? '…' : ''}</small>}</span>
-            <span className="epw"><small className="mut">{e.date ? new Date(e.date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'TBA'}</small>{e.at && new Date(e.at) > new Date() && <Mini t={new Date(e.at).getTime()} />}</span>
-          </div>))}</div> : <p className="mut">No episode list available yet.</p>}
+        {list.length ? <div className="eplist">{list.map(e => { const future = e.at && new Date(e.at) > new Date(), on = openEp === e.id;
+          return (<div key={e.id} className="epwrap">
+            <button className={'eprow' + (future ? ' soon' : '') + (on ? ' on' : '')} onClick={() => !future && setOpenEp(on ? null : e.id)} aria-expanded={on} disabled={future}>
+              <span className="epthumb">{e.img ? <img src={e.img} alt="" loading="lazy" /> : <span className="epn">{e.n ?? '–'}</span>}{!future && <span className="epplay">{on ? '✕' : '▶'}</span>}</span>
+              <span className="epi"><b>{e.n != null ? `${e.n}. ` : ''}{e.name}</b>{e.sum && <small className="mut">{e.sum.slice(0, 160)}{e.sum.length > 160 ? '…' : ''}</small>}</span>
+              <span className="epw"><small className="mut">{e.date ? new Date(e.date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'TBA'}</small>{future ? <Mini t={new Date(e.at).getTime()} /> : <span className="epgo">{on ? 'Close' : 'Play'}</span>}</span>
+            </button>
+            {on && <EpisodePanel show={m} e={e} onPlay={setPv} />}
+          </div>); })}</div> : <p className="mut">No episode list available yet.</p>}
       </Rv>
       <Credit />
       {pv && <Player v={pv} onClose={() => setPv(null)} />}
