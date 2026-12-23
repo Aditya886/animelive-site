@@ -10,6 +10,7 @@ import { PepperList, PepperReader } from './pages/Comics';
 import { Issue, Library, Series } from './pages/Library';
 import { ComicDetail, ComicsHub, ComicWiki } from './pages/ComicsHub';
 import { MovieDetail, Movies } from './pages/Movies';
+import Sections from './pages/Sections';
 import Anime from './pages/Anime';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
@@ -68,6 +69,7 @@ export default function App() {
         <Route path="/read/:n" element={<OldRead />} />
         <Route path="/genre/:g" element={<Browse />} />
         <Route path="/search" element={<Browse />} />
+        <Route path="/sections" element={<Sections />} />
         <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
@@ -80,7 +82,7 @@ export default function App() {
         <div className="fgrid">
           <p>Your daily anime schedule, trending shows and legal places to watch in Hindi, English and more.</p>
           <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/manga">Manga</Link><Link to="/movies">Movies</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link></div>
-          <div><h4>Company</h4><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
+          <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
         <p className="note">AnimeLive is an independent fan site. We do not host or stream any video. All titles and images belong to their respective owners.</p>
         <p className="note">&copy; {new Date().getFullYear()} AnimeLive &middot; Anime information provided by <a href="https://anilist.co" rel="noopener noreferrer">AniList</a>.</p>

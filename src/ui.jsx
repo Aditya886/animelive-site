@@ -34,9 +34,13 @@ export const useTheme = c => useEffect(() => {
   const p = palette(c), s = document.documentElement.style;
   s.setProperty('--c', p.c); s.setProperty('--on', p.on);
 }, [c]);
+// Keeps title, description, canonical and social tags in step with the page (the server sets them first).
 export const useTitle = (t, d) => useEffect(() => {
   document.title = t;
-  if (d) document.querySelector('meta[name=description]')?.setAttribute('content', d);
+  const set = (sel, v) => document.querySelector(sel)?.setAttribute(sel.startsWith('link') ? 'href' : 'content', v);
+  const url = 'https://animelive.cc' + (location.pathname.replace(/\/+$/, '') || '/');
+  if (d) { set('meta[name=description]', d); set('meta[property="og:description"]', d); set('meta[name="twitter:description"]', d); }
+  set('meta[property="og:title"]', t); set('meta[name="twitter:title"]', t); set('meta[property="og:url"]', url); set('link[rel=canonical]', url);
 }, [t, d]);
 
 export function Tilt({ as: T = 'div', className = '', children, ...p }) {
@@ -101,10 +105,10 @@ export function useScramble(text) {
 }
 
 // Official title logo when one is found, otherwise `fallback` (the styled text title).
-export function Logo({ m, fallback, className = '' }) {
+export function Logo({ m, fallback, className = '', as: H = 'h1' }) {
   const url = useLogo(m), [bad, setBad] = useState(false);
   useEffect(() => setBad(false), [url]);
   if (url === undefined) return <div className={'logo-wait ' + className} aria-hidden="true" />;
   if (!url || bad) return fallback;
-  return <h1 className={'tlogo ' + className}><img src={url} alt={name(m)} onError={() => setBad(true)} /></h1>;
+  return <H className={'tlogo ' + className}><img src={url} alt={name(m)} onError={() => setBad(true)} /></H>;
 }

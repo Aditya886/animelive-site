@@ -5,6 +5,7 @@ import Ad from '../Ad';
 import { mpath } from '../manga';
 import { useManga } from './Manga';
 import { MovieRail } from './Movies';
+import { Explore } from './Sections';
 import { Card, Logo, Msg, Ranked, Rv, Wide, useGql, useTheme, useTitle } from '../ui';
 
 const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
@@ -53,7 +54,7 @@ function Hero({ slides }) {
       <div className="hclip"><div className="bgp"><div className="bg" key={'b' + f.id} style={{ backgroundImage: `url(${f.bannerImage})` }} /></div><div className="shade" /></div>
       <div className="hc" key={f.id}>
         <p className="kick">{slides[i].tag}</p>
-        <Logo m={f} className="hl" fallback={<h1 className="gt">{name(f)}</h1>} />
+        <Logo m={f} as="h2" className="hl" fallback={<h2 className="gt">{name(f)}</h2>} />
         <div className="chips">{f.genres.slice(0, 4).map(g => <span key={g}>{g}</span>)}{f.averageScore ? <span>★ {(f.averageScore / 10).toFixed(1)}</span> : null}</div>
         <p className="desc">{plain(f.description).slice(0, 190)}…</p>
         <p>
@@ -149,6 +150,7 @@ export default function Home() {
     return (<>
       {slides.length > 0 && <Hero key={slides[0].m.id + slides.length} slides={slides} />}
       <div className="marq" aria-hidden="true"><div>{[...names, ...names].map((n, k) => <span key={k}>{n}</span>)}</div></div>
+      <h1 className="hh1">Anime airing schedule today, trending anime, manga, comics &amp; movies</h1>
       <div className="split">
         <aside className="schedcol" aria-label="Airing schedule"><Schedule /></aside>
         <section className="listcol"><Discover D={D} tr={tr} season={se[0] + se.slice(1).toLowerCase()} year={d0.getFullYear()} /></section>
@@ -158,6 +160,7 @@ export default function Home() {
       <Ad slot="homeBanner" />
       <Rv as="h2" className="sh">Browse by genre</Rv>
       <Rv className="tiles">{GENRES.map((g, i) => <Link key={g} className="tile" to={`/genre/${encodeURIComponent(g)}`}><i>{String(i + 1).padStart(2, '0')}</i><b>{g}</b><em aria-hidden="true">{g[0]}</em></Link>)}</Rv>
+      <Explore />
     </>);
   }}</Msg>;
 }
