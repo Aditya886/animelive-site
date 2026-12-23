@@ -8,7 +8,7 @@ import Ad from '../Ad';
 import Watch from '../Watch';
 import Read from '../Read';
 import { KIND, mpath } from '../manga';
-import { Card, Count, Logo, Msg, Poster, Ring, Rv, Tilt, useGql, useScramble, useTheme, useTitle } from '../ui';
+import { Card, Count, Logo, Msg, Poster, Ring, Rv, Tilt, useGql, useScramble, useTheme, useTitle, Fav } from '../ui';
 
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const nice = s => cap(String(s).replace(/_/g, ' ').toLowerCase());
@@ -80,6 +80,7 @@ export function Detail({ m, kind = 'anime' }) {
           <dl className="specs">{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           {n && <div className="next"><span>Episode {n.episode} airs in</span><Count t={n.airingAt * 1000} /></div>}
           <div className="dcta">
+            <Fav big item={{ key: (isM ? 'manga:' : 'anime:') + (m.kitsu ? 'k' : '') + m.id, k: isM ? 'manga' : 'anime', t, img: m.coverImage.large, to: isM ? mpath(m) : `/anime/${m.id}`, aid: !isM && !m.kitsu ? m.id : undefined }} />
             {m.trailer?.site === 'youtube' && <button className="btn p" onClick={() => setTr(true)}>Watch trailer</button>}
             <button className={'btn' + (isM ? ' p' : '')} onClick={() => go('watch')}>{isM ? 'Where to read' : 'Where to watch'}</button>
             {!isM && src && <Link className="btn" to={mpath(src)}>Read the manga</Link>}

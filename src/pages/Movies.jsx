@@ -5,7 +5,7 @@ import { titleStyle } from '../titleStyle';
 import { Backdrop, Title } from './Anime';
 import { Feed, useInfinite } from './ComicsHub';
 import Ad from '../Ad';
-import { Msg, Rv, useTheme, useTitle } from '../ui';
+import { Count, Fav, Msg, Rv, useTheme, useTitle } from '../ui';
 
 const today = () => new Date().toISOString().slice(0, 10);
 // Poster card. Unlinked (no Wikipedia page yet) releases still show, with a title card.
@@ -80,7 +80,8 @@ export function MovieDetail() {
             <div className="chips">{(m.genres || []).map(g => <span key={g}>{g.replace(/ film$/, '')}</span>)}{soon && <span>Coming soon</span>}</div>
             <Title t={name} ts={ts} />
             <dl className="specs">{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-            <div className="dcta">{m.trailer ? <button className="btn p" onClick={() => { setPlay(true); go('trailer'); }}>▶ Watch trailer</button>
+            {soon && <div className="next"><span>Releases in</span><Count t={new Date(m.date + 'T00:00:00').getTime()} /></div>}
+            <div className="dcta"><Fav big item={{ key: 'movie:' + m.title, k: 'movie', t: name, img: m.img, to: mvpath(m.title), date: m.date }} />{m.trailer ? <button className="btn p" onClick={() => { setPlay(true); go('trailer'); }}>▶ Watch trailer</button>
               : <a className="btn p" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' official trailer')}`} target="_blank" rel="noopener noreferrer">▶ Find the trailer</a>}<button className="btn" onClick={() => go('watch')}>Where to watch</button></div>
           </div>
         </div>

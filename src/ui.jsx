@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { toggle, useMyList } from './mylist';
 import { Link } from 'react-router-dom';
 import { gql, name } from './api';
 import { useLogo } from './logo';
@@ -56,9 +57,17 @@ export function Rv({ as: T = 'div', className = '', children, ...p }) {
 }
 // Plain poster image (used by the hero and the detail page).
 export const Poster = ({ src, alt = '', className = '' }) => <div className={'poster-img ' + className}><img loading="lazy" src={src} alt={alt} /></div>;
+// Heart button: saves to My List. Works inside links (stops the click from opening the page).
+export function Fav({ item, big }) {
+  const l = useMyList(), on = l.some(x => x.key === item.key);
+  const click = e => { e.preventDefault(); e.stopPropagation(); toggle(item); };
+  return big ? <button className={'btn fav' + (on ? ' on' : '')} onClick={click} aria-pressed={on}>{on ? '♥ In My List' : '♡ Add to My List'}</button>
+    : <button className={'favb' + (on ? ' on' : '')} onClick={click} aria-pressed={on} aria-label={on ? 'Remove from My List' : 'Add to My List'} title={on ? 'In My List' : 'Add to My List'}>{on ? '♥' : '♡'}</button>;
+}
 export const Card = ({ m, tag, to }) => (
   <Link className="card" to={to || `/anime/${m.id}`} style={m.coverImage.color ? { '--cc': m.coverImage.color } : undefined}>
     {tag && <span className="ribbon">{tag}</span>}
+    <Fav item={{ key: (to && to.startsWith('/manga') ? 'manga:' : 'anime:') + (m.kitsu ? 'k' : '') + m.id, k: to && to.startsWith('/manga') ? 'manga' : 'anime', t: name(m), img: m.coverImage.large, to: to || `/anime/${m.id}`, aid: !m.kitsu && !(to && to.startsWith('/manga')) ? m.id : undefined }} />
     <img loading="lazy" src={m.coverImage.large} alt="" />
     <div className="cm"><b>{name(m)}</b><small>{m.averageScore ? `★ ${(m.averageScore / 10).toFixed(1)}` : '\u00a0'}</small></div>
   </Link>

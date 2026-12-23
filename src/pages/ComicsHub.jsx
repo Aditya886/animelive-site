@@ -8,7 +8,7 @@ import { titleStyle } from '../titleStyle';
 import { useManga } from './Manga';
 import { Backdrop, Title } from './Anime';
 import Ad from '../Ad';
-import { Card, Msg, Rv, useTheme, useTitle } from '../ui';
+import { Card, Fav, Msg, Rv, useTheme, useTitle } from '../ui';
 
 function useWiki(page) {
   const [s, set] = useState({ loading: true });
@@ -161,7 +161,7 @@ export function ComicWiki() {
         <div className="dinfo">
           <div className="chips"><span>{C.pub || C.name}</span>{w.data?.desc && <span>{w.data.desc.slice(0, 60)}</span>}</div>
           <Title t={name} ts={ts} />
-          <div className="dcta"><button className="btn p" onClick={() => go('read')}>Where to read</button>{watch && <button className="btn" onClick={() => go('watch')}>Where to watch</button>}</div>
+          <div className="dcta"><Fav big item={{ key: 'comic:' + key + ':' + page, k: 'comic', t: name, img: w.data?.img, to: wpath(key, t) }} /><button className="btn p" onClick={() => go('read')}>Where to read</button>{watch && <button className="btn" onClick={() => go('watch')}>Where to watch</button>}</div>
         </div>
       </div>
     </section>
@@ -206,6 +206,7 @@ export function ComicDetail({ slugOverride }) {
           <Title t={c.t} ts={ts} />
           <dl className="specs">{specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           <div className="dcta">
+            <Fav big item={{ key: 'comic:' + c.slug, k: 'comic', t: c.t, img: w.data?.thumb || w.data?.img, to: `/comics/${c.slug}` }} />
             <button className="btn p" onClick={() => go('read')}>Where to read</button>
             {c.w.length > 0 && <button className="btn" onClick={() => go('watch')}>Where to watch</button>}
             {c.free === 'superman' && <button className="btn" onClick={() => go('free')}>Watch free cartoons</button>}

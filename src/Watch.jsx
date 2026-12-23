@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ls } from './api';
 import { LANGS, PROVIDERS, REGIONS, defaultRegion } from './providers';
 import { Rv } from './ui';
@@ -14,6 +15,7 @@ export default function Watch({ t, links }) {
   const groups = [['Free to watch', rows.filter(p => p.f)], ['Subscription and free tiers', rows.filter(p => !p.f)]];
   return (<Rv>
     <h2>Where to watch</h2>
+    <Link className="freecta wfcta" to="/watch-free"><span className="kick">Free &amp; official</span><b>Watch anime free on AnimeLive</b><small>Full episodes in Hindi, Tamil, Telugu and English from the official channels.</small><span className="go d">Watch free</span></Link>
     <div className="ctl">
       <div className="seg" role="group" aria-label="Audio language">{LANGS.map(([k, v]) => <button key={k} className={lg === k ? 'on' : ''} onClick={() => setLg(k)}>{v}</button>)}</div>
       <label className="mut">Region <select value={r} onChange={e => { setR(e.target.value); ls('region', e.target.value); setLg(e.target.value === 'IN' ? 'hi' : 'en'); }}>

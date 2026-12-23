@@ -3,7 +3,7 @@ import { SITE, anilist } from '../lib/seo.js';
 import { COMICS } from '../src/comicdb.js';
 import { SERIES } from '../src/library.js';
 
-const FIXED = ['/', '/manga', '/comics', '/movies', '/read', '/read/pc', '/quiz', '/sections', '/about', '/privacy', '/terms'];
+const FIXED = ['/', '/watch-free', '/countdown', '/manga', '/comics', '/movies', '/read', '/read/pc', '/quiz', '/sections', '/about', '/privacy', '/terms'];
 const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
 async function topIds(type, pages) {
   const ids = [];
