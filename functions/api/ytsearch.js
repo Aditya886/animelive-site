@@ -1,5 +1,6 @@
 // Search inside one approved official YouTube channel (no API key, free). Returns videos and full-series playlists.
 // Only the channels listed here can be searched. Results are cached at the edge for a day.
+const firstVid = o => { const m = JSON.stringify(o).match(/"videoId":"([\w-]{11})"|\/vi\/([\w-]{11})\//); return m ? m[1] || m[2] : undefined; };
 const CH = { museindia: '@museindiachannel', anione: '@anionein', museasia: '@MuseAsia', pogo: '@PogoChannel', discoverykids: '@DiscoveryKidsIN',
   greengold: '@GreenGoldTV', cnasia: '@cartoonnetworkasia', cnuk: '@CartoonNetworkUK', nick: '@Nickelodeon', nickjr: '@NickJr', wbkids: '@WBKids' };
 function parse(html) {
@@ -9,8 +10,8 @@ function parse(html) {
   const walk = o => {
     if (!o || typeof o !== 'object') return;
     if (o.videoRenderer) { const v = o.videoRenderer; add({ id: v.videoId, t: (v.title?.runs || []).map(r => r.text).join('') || v.title?.simpleText }); return; }
-    if (o.playlistRenderer) { const p = o.playlistRenderer; add({ list: p.playlistId, t: p.title?.simpleText || (p.title?.runs || []).map(r => r.text).join('') }); return; }
-    if (o.lockupViewModel) { const l = o.lockupViewModel, t = l.metadata?.lockupMetadataViewModel?.title?.content; if (l.contentId && t) add(/PLAYLIST/.test(l.contentType || '') ? { list: l.contentId, t } : { id: l.contentId, t }); return; }
+    if (o.playlistRenderer) { const p = o.playlistRenderer; add({ list: p.playlistId, v: firstVid(p), t: p.title?.simpleText || (p.title?.runs || []).map(r => r.text).join('') }); return; }
+    if (o.lockupViewModel) { const l = o.lockupViewModel, t = l.metadata?.lockupMetadataViewModel?.title?.content; if (l.contentId && t) add(/PLAYLIST/.test(l.contentType || '') ? { list: l.contentId, v: firstVid(l), t } : { id: l.contentId, t }); return; }
     if (Array.isArray(o)) o.forEach(walk); else for (const k in o) walk(o[k]);
   };
   walk(JSON.parse(m[1]));
