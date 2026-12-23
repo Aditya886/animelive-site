@@ -8,6 +8,7 @@ import Manga from './pages/Manga';
 import MangaDetail from './pages/MangaDetail';
 import { PepperList, PepperReader } from './pages/Comics';
 import { Issue, Library, Series } from './pages/Library';
+import { ComicDetail, ComicsHub } from './pages/ComicsHub';
 import Anime from './pages/Anime';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
@@ -38,11 +39,11 @@ export default function App() {
     return () => removeEventListener('scroll', sc);
   }, []);
   return (<>
-    {pathname === '/' ? <Atmos /> : !/^\/(anime|manga)\/(k\/)?\d/.test(pathname) && <div className="calm" aria-hidden="true" />}
+    {pathname === '/' ? <Atmos /> : !/^\/(anime|manga)\/(k\/)?\d|^\/comics\/./.test(pathname) && <div className="calm" aria-hidden="true" />}
     <div className="prog" ref={prog} aria-hidden="true" />
     <header><div>
       <Link className="logo" to="/"><img className="lgi" src="/logo-round-128.png" width="36" height="36" alt="" /><b className="lt">Anime<span>Live</span></b></Link>
-      <nav><span className="nl"><NavLink to="/" end>Schedule</NavLink><NavLink to="/manga">Manga</NavLink><NavLink to="/read">Comics</NavLink><NavLink to="/quiz">Quiz</NavLink><NavLink to="/about">About</NavLink></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
+      <nav><span className="nl"><NavLink to="/" end>Schedule</NavLink><NavLink to="/manga">Manga</NavLink><NavLink to="/comics">Comics</NavLink><NavLink to="/quiz">Quiz</NavLink><NavLink to="/about">About</NavLink></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
     </div></header>
     <main><div className="page" key={pathname}>
       <Routes>
@@ -53,6 +54,8 @@ export default function App() {
         <Route path="/manga/genre/:g" element={<Manga />} />
         <Route path="/manga/k/:id" element={<MangaDetail k />} />
         <Route path="/manga/:id" element={<MangaDetail />} />
+        <Route path="/comics" element={<ComicsHub />} />
+        <Route path="/comics/:slug" element={<ComicDetail />} />
         <Route path="/read" element={<Library />} />
         <Route path="/read/pc" element={<PepperList />} />
         <Route path="/read/pc/:n" element={<PepperReader />} />
@@ -72,7 +75,7 @@ export default function App() {
         <div className="flogo"><img className="lgi" src="/logo-round-128.png" width="96" height="96" alt="" /><b className="lt">Anime<span>Live</span></b></div>
         <div className="fgrid">
           <p>Your daily anime schedule, trending shows and legal places to watch in Hindi, English and more.</p>
-          <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/manga">Manga</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link></div>
+          <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/manga">Manga</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link></div>
           <div><h4>Company</h4><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
         <p className="note">AnimeLive is an independent fan site. We do not host or stream any video. All titles and images belong to their respective owners.</p>

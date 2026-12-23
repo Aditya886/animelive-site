@@ -15,7 +15,7 @@ const nice = s => cap(String(s).replace(/_/g, ' ').toLowerCase());
 const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
 const fmtD = d => !d?.year ? null : d.month && d.day ? new Date(d.year, d.month - 1, d.day).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }) : String(d.year);
 
-function Backdrop({ img }) {
+export function Backdrop({ img }) {
   return createPortal(
     <div className="dback" aria-hidden="true"><div className="dimg" style={{ backgroundImage: `url(${img})` }} /><div className="dtint" /><div className="dgrid" /></div>,
     document.body);
@@ -29,7 +29,7 @@ function Trailer({ id, onClose }) {
   </div>);
 }
 
-function Title({ t, ts, jp }) {
+export function Title({ t, ts, jp }) {
   const shown = useScramble(t);
   return (<div className="tw">
     <h1 className={`ttl m-${ts.mood}${ts.caps ? ' caps' : ''}`} data-t={t} style={{ fontFamily: `'${ts.font}', Unbounded, sans-serif`, '--fs': ts.size + 'rem' }}>
