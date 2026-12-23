@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 // Local testing: run the Cloudflare functions in /functions/api while using `npm run dev`,
 // so "Play here", the Watch free feeds and the free comic list work on your computer too.
-const API = { '/api/yt': 'functions/api/yt.js', '/api/ytsearch': 'functions/api/ytsearch.js', '/api/peppercarrot': 'functions/api/peppercarrot.js' };
+const API = { '/api/yt': 'functions/api/yt.js', '/api/ytsearch': 'functions/api/ytsearch.js', '/api/peppercarrot': 'functions/api/peppercarrot.js', '/api/ytsb': 'functions/api/ytsb.js' };
 const localFunctions = () => ({
   name: 'local-cloudflare-functions',
   configureServer(server) {

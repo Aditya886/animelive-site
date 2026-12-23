@@ -493,17 +493,20 @@ button.eprow:hover .epplay,button.eprow.on .epplay{opacity:1}
 @media(min-width:761px) and (max-width:1199px){.morebtn{margin-left:12px;font-size:.86rem}}
 .vtool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 4px}.vtool p{margin:0}
 .lnk{font:inherit;background:none;border:0;color:var(--a);cursor:pointer;padding:0;text-decoration:underline}
-/* ambient light around the player */
+/* ambient light around the player (live: follows the video scene by scene) */
 .ytamb{position:relative;isolation:isolate}
 .ytamb .ytframe{position:relative;z-index:1;box-shadow:0 0 0 1px #ffffff14}
-.ambi{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none;border-radius:14px;
-  filter:blur(70px) saturate(1.9) brightness(1.15);transform:scale(1.14);opacity:.8;animation:ambi 7s ease-in-out infinite alternate,ambin .9s ease-out}
+.ambi{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:14px;filter:blur(64px) saturate(1.8) brightness(1.2);transform:scale(1.16);opacity:.85;animation:ambin .9s ease-out}
+.ambi:not(.live){animation:ambin .9s ease-out,ambi 7s ease-in-out infinite alternate}
+.ambl{position:absolute;inset:0;overflow:hidden;animation:ambfade .9s ease-out both}
+.ambl img{display:block;max-width:none}
 .ambc{background:radial-gradient(60% 60% at 30% 40%,var(--a),transparent),radial-gradient(60% 60% at 75% 65%,#7c5cff,transparent)}
-@keyframes ambi{from{transform:scale(1.1);opacity:.68}to{transform:scale(1.2);opacity:.9}}
+@keyframes ambfade{from{opacity:0}to{opacity:1}}
+@keyframes ambi{from{transform:scale(1.12);opacity:.7}to{transform:scale(1.2);opacity:.9}}
 @keyframes ambin{from{opacity:0}}
 .ytp:has(.ytamb.on){background:#000e}
 .amt.on{border-color:var(--a);color:var(--tx)}
-@media(max-width:760px){.ambi{filter:blur(40px) saturate(1.8) brightness(1.1);transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.ambi{animation:none}}
+@media(max-width:760px){.ambi{filter:blur(40px) saturate(1.8) brightness(1.15);transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.ambi,.ambi:not(.live){animation:none}.ambl{animation-duration:.01s}}
 .ytbar .btn{white-space:nowrap}
 @media(max-width:600px){.ytbar{flex-wrap:wrap}.ytbar>span:last-child{display:flex;width:100%;gap:8px}.ytbar>span:last-child .btn{flex:1;justify-content:center;text-align:center;padding:9px 8px;font-size:.85rem;margin:0}}
