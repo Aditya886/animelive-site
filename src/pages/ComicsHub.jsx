@@ -41,7 +41,7 @@ const WCard = ({ it, k }) => (
 );
 
 // Infinite list: loads the next page when the sentinel scrolls into view, with a button as backup.
-function useInfinite(load, deps) {
+export function useInfinite(load, deps) {
   const [st, set] = useState({ items: [], next: 0, loading: true, error: null });
   const busy = useRef(false), gen = useRef(0);
   const more = (reset) => {
@@ -65,7 +65,7 @@ function Sentinel({ onSee, active }) {
   });
   return <div ref={ref} />;
 }
-function Feed({ st, more, render, fallback }) {
+export function Feed({ st, more, render, fallback }) {
   return <>
     {st.items.length > 0 && <div className="grid">{st.items.map(render)}</div>}
     {st.loading && <div className="skels"><i /><i /><i /><i /><i /><i /></div>}

@@ -4,6 +4,7 @@ import { MF, name, plain } from '../api';
 import Ad from '../Ad';
 import { mpath } from '../manga';
 import { useManga } from './Manga';
+import { MovieRail } from './Movies';
 import { Card, Logo, Msg, Ranked, Rv, Wide, useGql, useTheme, useTitle } from '../ui';
 
 const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
@@ -152,6 +153,7 @@ export default function Home() {
         <aside className="schedcol" aria-label="Airing schedule"><Schedule /></aside>
         <section className="listcol"><Discover D={D} tr={tr} season={se[0] + se.slice(1).toLowerCase()} year={d0.getFullYear()} /></section>
       </div>
+      <MovieRail />
       <MangaRail />
       <Ad slot="homeBanner" />
       <Rv as="h2" className="sh">Browse by genre</Rv>
