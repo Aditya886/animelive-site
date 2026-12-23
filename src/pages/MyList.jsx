@@ -6,7 +6,7 @@ import { fmtDate } from '../movies';
 import { Mini } from './Countdown';
 import { useTheme, useTitle } from '../ui';
 
-const KINDS = [['all', 'All'], ['anime', 'Anime'], ['manga', 'Manga'], ['movie', 'Movies'], ['comic', 'Comics']];
+const KINDS = [['all', 'All'], ['anime', 'Anime'], ['manga', 'Manga'], ['movie', 'Movies'], ['cartoon', 'Cartoons'], ['comic', 'Comics']];
 const SITE = 'https://animelive.cc';
 
 // Next episodes of saved anime + upcoming saved movies, soonest first.
@@ -47,7 +47,7 @@ export default function MyList() {
       <div className="grid">{shown.map(x => (
         <div key={x.key} className="card ccard mycard">
           <Link to={x.to}><div className="ccov">{x.img ? <img loading="lazy" src={x.img} alt="" /> : <div className="tcard"><span>{x.k}</span><b>{x.t}</b></div>}</div>
-            <div className="cm"><b>{x.t}</b><small>{{ anime: 'Anime', manga: 'Manga', movie: 'Movie', comic: 'Comic' }[x.k]}{x.date ? ' · ' + fmtDate(x.date) : ''}</small></div></Link>
+            <div className="cm"><b>{x.t}</b><small>{{ anime: 'Anime', manga: 'Manga', movie: 'Movie', cartoon: 'Cartoon', comic: 'Comic' }[x.k]}{x.date ? ' · ' + fmtDate(x.date) : ''}</small></div></Link>
           <button className="favb on" onClick={() => remove(x.key)} aria-label={`Remove ${x.t} from My List`} title="Remove">♥</button>
         </div>))}</div>
       <p className="note">My List is saved in this browser only. Clearing your browser data removes it.</p>

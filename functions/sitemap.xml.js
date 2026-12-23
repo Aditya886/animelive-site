@@ -2,8 +2,9 @@
 import { SITE, anilist } from '../lib/seo.js';
 import { COMICS } from '../src/comicdb.js';
 import { SERIES } from '../src/library.js';
+import { ALL_IDS } from '../src/cartoons.js';
 
-const FIXED = ['/', '/watch-free', '/countdown', '/manga', '/comics', '/movies', '/read', '/read/pc', '/quiz', '/sections', '/about', '/privacy', '/terms'];
+const FIXED = ['/', '/watch-free', '/cartoons', '/countdown', '/manga', '/comics', '/movies', '/read', '/read/pc', '/quiz', '/sections', '/about', '/privacy', '/terms'];
 const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
 async function topIds(type, pages) {
   const ids = [];
@@ -25,7 +26,7 @@ export async function onRequestGet({ request, waitUntil }) {
   const [anime, manga, marvel, dc, anim] = await Promise.all([topIds('ANIME', 10), topIds('MANGA', 6), wikiFilms('Films based on Marvel Comics'), wikiFilms('Films based on DC Comics'), wikiFilms('American animated feature films')]);
   const enc = t => encodeURIComponent(t.replace(/ /g, '_'));
   const urls = [...FIXED, ...GENRES.map(g => '/genre/' + encodeURIComponent(g)), ...GENRES.slice(0, 14).map(g => '/manga/genre/' + encodeURIComponent(g)),
-    ...anime.map(id => '/anime/' + id), ...manga.map(id => '/manga/' + id), ...COMICS.map(c => '/comics/' + c.slug), ...SERIES.map(s => '/read/s/' + s.slug),
+    ...anime.map(id => '/anime/' + id), ...manga.map(id => '/manga/' + id), ...COMICS.map(c => '/comics/' + c.slug), ...SERIES.map(s => '/read/s/' + s.slug), ...ALL_IDS.map(id => '/cartoons/' + id),
     ...[...new Set([...marvel, ...dc, ...anim])].map(t => '/movies/' + enc(t))];
   const today = new Date().toISOString().slice(0, 10);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(u => `<url><loc>${SITE}${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>`;

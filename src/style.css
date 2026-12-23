@@ -455,3 +455,12 @@ div.card.ccard{cursor:default}
 .ytp{animation:ytin .18s ease-out}@keyframes ytin{from{opacity:0}to{opacity:1}}
 .ytbar>span:first-child{min-width:0}
 .ytbar>span:first-child{display:grid;gap:2px}.ytbar small{font-size:.8rem}
+/* cartoons */
+.eplist{display:grid;gap:8px}
+.eprow{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:14px;background:var(--g);border:1px solid var(--gb);text-decoration:none;color:inherit}
+a.eprow:hover{border-color:var(--a)}.eprow img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.eprow .epn{width:120px;aspect-ratio:16/9;display:grid;place-items:center;border-radius:8px;background:#0003;font:700 1.4rem Unbounded,sans-serif;color:var(--mut)}
+.epi{display:grid;gap:3px;min-width:0}.epw{display:grid;justify-items:end;gap:4px;text-align:right}.epw .mini{font:700 .95rem Unbounded,sans-serif;color:var(--a)}
+.eprow.soon{border-color:color-mix(in oklab,var(--a) 55%,var(--gb))}.seasons{margin-bottom:12px}
+@media(max-width:600px){.eprow{grid-template-columns:84px 1fr}.eprow img,.eprow .epn{width:84px}.epw{grid-column:2;justify-items:start;text-align:left}}
+@media(min-width:761px) and (max-width:1199px){nav a{margin-left:12px;font-size:.86rem}.sf input{margin-left:12px;width:118px}.sf input:focus{width:160px}.logo .lt{font-size:.95em}}

@@ -12,6 +12,7 @@ import { ComicDetail, ComicsHub, ComicWiki } from './pages/ComicsHub';
 import { MovieDetail, Movies } from './pages/Movies';
 import Sections from './pages/Sections';
 import WatchFree from './pages/WatchFree';
+import { CartoonShow, Cartoons } from './pages/Cartoons';
 import Countdown from './pages/Countdown';
 import MyList from './pages/MyList';
 import { useMyList } from './mylist';
@@ -47,11 +48,11 @@ export default function App() {
     return () => removeEventListener('scroll', sc);
   }, []);
   return (<>
-    {pathname === '/' ? <Atmos /> : !/^\/(anime|manga)\/(k\/)?\d|^\/(comics|movies)\/./.test(pathname) && <div className="calm" aria-hidden="true" />}
+    {pathname === '/' ? <Atmos /> : !/^\/(anime|manga)\/(k\/)?\d|^\/(comics|movies|cartoons)\/./.test(pathname) && <div className="calm" aria-hidden="true" />}
     <div className="prog" ref={prog} aria-hidden="true" />
     <header><div>
       <Link className="logo" to="/"><img className="lgi" src="/logo-round-128.png" width="36" height="36" alt="" /><b className="lt">Anime<span>Live</span></b></Link>
-      <nav><span className="nl"><NavLink to="/" end>Schedule</NavLink><NavLink to="/watch-free">Watch free</NavLink><NavLink to="/manga">Manga</NavLink><NavLink to="/movies">Movies</NavLink><NavLink to="/comics">Comics</NavLink><NavLink to="/countdown">Countdown</NavLink><MyListLink /></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
+      <nav><span className="nl"><NavLink to="/" end>Schedule</NavLink><NavLink to="/watch-free">Watch free</NavLink><NavLink to="/manga">Manga</NavLink><NavLink to="/movies">Movies</NavLink><NavLink to="/cartoons">Cartoons</NavLink><NavLink to="/comics">Comics</NavLink><NavLink to="/countdown">Countdown</NavLink><MyListLink /></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
     </div></header>
     <main><div className="page" key={pathname}>
       <Routes>
@@ -63,6 +64,8 @@ export default function App() {
         <Route path="/manga/k/:id" element={<MangaDetail k />} />
         <Route path="/manga/:id" element={<MangaDetail />} />
         <Route path="/watch-free" element={<WatchFree />} />
+        <Route path="/cartoons" element={<Cartoons />} />
+        <Route path="/cartoons/:id" element={<CartoonShow />} />
         <Route path="/countdown" element={<Countdown />} />
         <Route path="/my-list" element={<MyList />} />
         <Route path="/movies" element={<Movies />} />
@@ -90,7 +93,7 @@ export default function App() {
         <div className="flogo"><img className="lgi" src="/logo-round-128.png" width="96" height="96" alt="" /><b className="lt">Anime<span>Live</span></b></div>
         <div className="fgrid">
           <p>Your daily anime schedule, trending shows and legal places to watch in Hindi, English and more.</p>
-          <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/manga">Manga</Link><Link to="/watch-free">Watch anime free</Link><Link to="/countdown">Release countdowns</Link><Link to="/my-list">My List</Link><Link to="/movies">Movies</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link></div>
+          <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/manga">Manga</Link><Link to="/watch-free">Watch anime free</Link><Link to="/countdown">Release countdowns</Link><Link to="/my-list">My List</Link><Link to="/movies">Movies</Link><Link to="/cartoons">Cartoons</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link></div>
           <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
         <p className="note">AnimeLive is an independent fan site. We do not host or stream any video. All titles and images belong to their respective owners.</p>

@@ -9,6 +9,7 @@ export const SECTIONS = [
   { to: '/', n: 'Trending anime', d: 'The anime everyone is watching right now, ranked.', k: 'Anime' },
   { to: '/search', n: 'Search anime', d: 'Find any anime and see where to watch it legally in Hindi and English.', k: 'Anime' },
   { to: '/watch-free', n: 'Watch anime free', d: 'Official full episodes in Hindi, Tamil, Telugu and English, free and legal, playing right here.', k: 'Watch' },
+  { to: '/cartoons', n: 'Cartoons', d: 'Every season and episode of old and new cartoons, with new episodes this week and free videos.', k: 'Watch' },
   { to: '/countdown', n: 'Release countdowns', d: 'Live countdowns to new episodes, upcoming anime and movies.', k: 'Anime' },
   { to: '/my-list', n: 'My List', d: 'Save shows, see your own episode schedule and add calendar reminders.', k: 'You' },
   { to: '/manga', n: 'Manga, manhwa & manhua', d: 'Trending, top-rated and ongoing manga with official places to read.', k: 'Manga' },

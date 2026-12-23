@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CHANNELS, CREATORS, SERIES, chanUrl, isEpisode, lang, latest, nice, thumb } from '../watchfree';
+import { CHANNELS, CREATORS, SERIES, TOONS, chanUrl, isEpisode, lang, latest, nice, thumb } from '../watchfree';
 import { FreeWatch } from './ComicsHub';
 import Ad from '../Ad';
 import Player from '../Player';
@@ -43,23 +43,27 @@ function Feed({ k, ch, data, filter, onPlay, limit = 15 }) {
   </section>);
 }
 
-const TABS = [['series', 'Full series'], ['hindi', 'New Hindi & Indian dubs'], ['latest', 'New episodes'], ['youtubers', 'Anime YouTubers'], ['cartoons', 'Classic cartoons']];
+const TABS = [['series', 'Full series'], ['hindi', 'New Hindi & Indian dubs'], ['latest', 'New episodes'], ['cartoons', 'Cartoons'], ['youtubers', 'Anime YouTubers']];
 export default function WatchFree() {
   const [sp, setSp] = useSearchParams(), tab = sp.get('tab') || 'series', [v, setV] = useState(null);
   useTheme('#e5384f');
-  useTitle('Watch Anime Free Online – Official Hindi Dubbed Anime Episodes | AnimeLive', 'Watch anime free and legally: official full episodes in Hindi, Tamil, Telugu and English from Muse India, Ani-One India and Muse Asia, plus anime YouTubers and classic cartoons.');
-  const feeds = useFeeds(tab === 'series' || tab === 'cartoons' ? [] : tab === 'youtubers' ? Object.keys(CREATORS) : Object.keys(CHANNELS));
+  useTitle('Watch Anime & Cartoons Free Online – Official Hindi Dubbed Anime Episodes | AnimeLive', 'Watch anime and cartoons free and legally: official full episodes in Hindi, Tamil, Telugu and English from Muse India and Ani-One India, plus Pogo, Chhota Bheem, Cartoon Network, Nickelodeon and Looney Tunes.');
+  const feeds = useFeeds(tab === 'series' ? [] : tab === 'cartoons' ? Object.keys(TOONS) : tab === 'youtubers' ? Object.keys(CREATORS) : Object.keys(CHANNELS));
   const dub = x => /hindi|tamil|telugu/i.test(x.t) && isEpisode(x.t);
   return (<>
-    <section className="mhead"><div><span className="kick">Free · Official · Legal</span><h1 className="gt">Watch anime free</h1>
-      <p className="mut">Full anime episodes, free and official, from the licensed YouTube channels in India, in Hindi, Tamil, Telugu and English. Plus the best anime YouTubers. Everything plays right here.</p></div></section>
+    <section className="mhead"><div><span className="kick">Free · Official · Legal</span><h1 className="gt">Watch anime &amp; cartoons free</h1>
+      <p className="mut">Full anime episodes and cartoons, free and official, from licensed YouTube channels: Hindi, Tamil, Telugu and English anime, plus Pogo, Chhota Bheem, Cartoon Network, Nickelodeon and Looney Tunes. Everything plays right here.</p></div></section>
     <div className="seg dtabs ctabs" role="tablist" aria-label="Free video lists">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setSp(k === 'series' ? {} : { tab: k }, { replace: true })}>{l}</button>)}</div>
     <div className="dbody" key={tab}>
       {tab === 'series' && <Series onPlay={setV} />}
       {tab === 'hindi' && ['museindia', 'anione'].map(k => <Feed key={k} k={k} ch={CHANNELS[k]} data={feeds[k]} filter={dub} onPlay={setV} />)}
       {tab === 'latest' && Object.entries(CHANNELS).map(([k, ch]) => <Feed key={k} k={k} ch={ch} data={feeds[k]} filter={x => isEpisode(x.t)} onPlay={setV} />)}
       {tab === 'youtubers' && Object.entries(CREATORS).map(([k, ch]) => <Feed key={k} k={k} ch={ch} data={feeds[k]} limit={8} onPlay={setV} />)}
-      {tab === 'cartoons' && <FreeWatch />}
+      {tab === 'cartoons' && <>
+        <h2 className="sh">Hindi cartoons</h2>{Object.entries(TOONS).filter(([, c]) => c.in).map(([k, ch]) => <Feed key={k} k={k} ch={ch} data={feeds[k]} limit={8} onPlay={setV} />)}
+        <h2 className="sh">Cartoon Network, Nickelodeon &amp; more</h2>{Object.entries(TOONS).filter(([, c]) => !c.in).map(([k, ch]) => <Feed key={k} k={k} ch={ch} data={feeds[k]} limit={8} onPlay={setV} />)}
+        <h2 className="sh">Classic cartoons (public domain)</h2><FreeWatch />
+      </>}
     </div>
     <Ad slot="browse" />
     <p className="note">All videos belong to their official channels and play with YouTube's own player. A few episodes are limited to certain countries; if one does not play, use "Open on YouTube".</p>

@@ -1,7 +1,9 @@
 // Latest uploads from official, licensed anime YouTube channels (RSS, no API key, free).
 // Only the channels listed here can be requested. Cached at the edge for 30 minutes.
 const CH = { museindia: 'UCYYhAzgWuxPauRXdPpLAX3Q', anione: 'UC67pLBZ_z4Gd46t6mW7uHjA', museasia: 'UCGbshtvS9t-8CW11W7TooQg',
-  crunchyroll: 'UC6pGDc4bFGD1_36IKv3FnYg', gigguk: 'UC7dF9qfBMXrSlaaFFDvV_Yg', animeman: 'UC3ETCazlHenpXEsrEJH-k5A', trashtaste: 'UCcmxOGYGF51T1XsqQLewGtQ', mothersbasement: 'UCBs2Y3i14e1NWQxOGliatmg' };
+  crunchyroll: 'UC6pGDc4bFGD1_36IKv3FnYg', gigguk: 'UC7dF9qfBMXrSlaaFFDvV_Yg', animeman: 'UC3ETCazlHenpXEsrEJH-k5A', trashtaste: 'UCcmxOGYGF51T1XsqQLewGtQ', mothersbasement: 'UCBs2Y3i14e1NWQxOGliatmg',
+  pogo: 'UCZn3GJRxcgrPuHlxSbK00dA', discoverykids: 'UCkg1kqsM6i3QSpUP1JavZew', greengold: 'UCiBigY9XM-HaOxUc269ympg', cnasia: 'UC9hVEGaTpAYMVd-bRsOYKwA',
+  cnuk: 'UCGydrkfIhUDNCotYQI8TJhA', nick: 'UC5M_h2S8Ldoc9M6f7B-_m6A', nickjr: 'UCUe6ZpY6TJ0no8jI4l2iLxw', wbkids: 'UC9trsD1jCTXXtN3xIOIU8gg' };
 const un = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 export async function onRequestGet({ request, waitUntil }) {
   const u = new URL(request.url), c = u.searchParams.get('c'), id = CH[c];
