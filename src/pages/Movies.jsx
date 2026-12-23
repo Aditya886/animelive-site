@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { LISTS, clean, decorate, films, fmtDate, movie, mvpath, schedule, watchUrl } from '../movies';
+import { LISTS, clean, decorate, films, fmtDate, movie, mvpath, schedule, services, watchUrl } from '../movies';
 import { titleStyle } from '../titleStyle';
 import { Backdrop, Title } from './Anime';
 import { Feed, useInfinite } from './ComicsHub';
@@ -93,10 +93,15 @@ export function MovieDetail() {
       <Rv as="section" id="watch" className="anchor"><h2 className="sh">Where to watch</h2>
         <div className="pl">
           {soon && <div className="pr" style={{ '--bc': '#f5c518' }}><span className="mono" aria-hidden="true">🎬</span><span><b>Coming {fmtDate(m.date)}</b><small className="mut">US release date. Check local cinemas or the streaming service closer to release.</small></span></div>}
-          <a className="pr" href={watchUrl(name)} target="_blank" rel="noopener noreferrer" style={{ '--bc': '#ffd400' }}><span className="mono" aria-hidden="true">J</span><span><b>JustWatch</b><small className="mut">Every streaming, rent and buy option in your country</small></span><span className="go">Find where to stream</span></a>
-          <a className="pr" href={`https://www.google.com/search?q=${encodeURIComponent(name + ' movie showtimes')}`} target="_blank" rel="noopener noreferrer" style={{ '--bc': '#4285f4' }}><span className="mono" aria-hidden="true">G</span><span><b>Showtimes near you</b><small className="mut">Cinemas and tickets via Google</small></span><span className="go">Search</span></a>
+          <a className="pr" href={watchUrl(name)} target="_blank" rel="noopener noreferrer" style={{ '--bc': '#ffd400' }}><span className="mono" aria-hidden="true">J</span><span><b>Check which service has it</b><small className="mut">JustWatch shows every streaming, rent and buy option in your country</small></span><span className="go d">Check now</span></a>
         </div>
-        <p className="note">We only link to official services. Availability changes by country.</p></Rv>
+        <h3 className="gh">Streaming services</h3>
+        <div className="pl">{services(name).filter(x => !x.free).map(p => <a key={p.n} className="pr" href={p.href} target="_blank" rel="noopener noreferrer" style={{ '--bc': p.bc }}><span className="mono" aria-hidden="true">{p.n[0]}</span><span><b>{p.n}</b><small className="mut">{p.a}</small></span><span className="go">Search</span></a>)}</div>
+        <h3 className="gh">Free and legal</h3>
+        <div className="pl">{services(name).filter(x => x.free).map(p => <a key={p.n} className="pr" href={p.href} target="_blank" rel="noopener noreferrer" style={{ '--bc': p.bc }}><span className="mono" aria-hidden="true">{p.n[0]}</span><span><b>{p.n}</b><small className="mut">{p.a}</small></span><span className="go">Search</span></a>)}
+          <a className="pr" href={`https://www.google.com/search?q=${encodeURIComponent(name + ' movie showtimes')}`} target="_blank" rel="noopener noreferrer" style={{ '--bc': '#4285f4' }}><span className="mono" aria-hidden="true">G</span><span><b>Showtimes near you</b><small className="mut">Cinemas and tickets via Google</small></span><span className="go">Search</span></a>
+</div>
+        <p className="note">We only link to official, licensed services. Each link searches that service; a title may not be on every one, and availability changes by country.</p></Rv>
       <Ad slot="detailB" />
     </>); }}</Msg>;
 }

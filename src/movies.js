@@ -104,3 +104,17 @@ async function facts(qid) {
 }
 export const watchUrl = t => `https://www.justwatch.com/in/search?q=${encodeURIComponent(clean(t))}`;
 export const fmtDate = (d, opt = { day: 'numeric', month: 'short', year: 'numeric' }) => d ? new Date(d + 'T00:00:00').toLocaleDateString(undefined, opt) : '';
+
+// Official streaming services (India first). Links open each service's search, or a Google search inside that
+// service's site where it has no public search page. They do not confirm availability; JustWatch shows that.
+const g = (site, t) => `https://www.google.com/search?q=${encodeURIComponent(t + ' site:' + site)}`;
+export const services = (title) => { const t = clean(title), e = encodeURIComponent(t); return [
+  { n: 'Netflix', a: 'Subscription', bc: '#e50914', href: `https://www.netflix.com/search?q=${e}` },
+  { n: 'Prime Video', a: 'Included with Amazon Prime, or rent and buy', bc: '#00a8e1', href: `https://www.primevideo.com/search?phrase=${e}` },
+  { n: 'JioHotstar', a: 'Subscription; Disney, Marvel, HBO and more in India', bc: '#1f80e0', href: g('jiohotstar.com', t) },
+  { n: 'ZEE5', a: 'Subscription, some free titles', bc: '#8230c6', href: g('zee5.com', t) },
+  { n: 'SonyLIV', a: 'Subscription, some free titles', bc: '#f5a623', href: g('sonyliv.com', t) },
+  { n: 'Apple TV', a: 'Subscription, rent or buy', bc: '#a2aaad', href: g('tv.apple.com', t) },
+  { n: 'Amazon MX Player', a: 'Free with ads', bc: '#2f6bff', free: true, href: g('mxplayer.in', t) },
+  { n: 'YouTube Movies', a: 'Rent or buy; some films free with ads', bc: '#ff0000', free: true, href: `https://www.youtube.com/results?search_query=${encodeURIComponent(t + ' full movie official')}` }
+]; };
