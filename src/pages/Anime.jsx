@@ -5,6 +5,7 @@ import { MF, name, plain } from '../api';
 import { AMAZON_DOMAIN, AMAZON_TAG } from '../config';
 import { titleStyle } from '../titleStyle';
 import Ad from '../Ad';
+import Player from '../Player';
 import Watch from '../Watch';
 import Read from '../Read';
 import { KIND, mpath } from '../manga';
@@ -19,14 +20,6 @@ export function Backdrop({ img }) {
   return createPortal(
     <div className="dback" aria-hidden="true"><div className="dimg" style={{ backgroundImage: `url(${img})` }} /><div className="dtint" /><div className="dgrid" /></div>,
     document.body);
-}
-
-function Trailer({ id, onClose }) {
-  useEffect(() => { const k = e => e.key === 'Escape' && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [onClose]);
-  return (<div className="modal" role="dialog" aria-label="Trailer" onClick={onClose}>
-    <div onClick={e => e.stopPropagation()}><iframe title="Trailer" src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>
-    <button className="btn x" onClick={onClose}>Close</button>
-  </div>);
 }
 
 export function Title({ t, ts, jp }) {
@@ -91,7 +84,7 @@ export function Detail({ m, kind = 'anime' }) {
         </div>
       </div>
     </section>
-    {tr && <Trailer id={m.trailer.id} onClose={() => setTr(false)} />}
+    {tr && <Player v={{ id: m.trailer.id, t: `${t} – Trailer` }} onClose={() => setTr(false)} />}
 
     <nav className="mini" aria-label="On this page">{SEC.map(([id, l]) => <button key={id} className={act === id ? 'on' : ''} onClick={() => go(id)}>{l}</button>)}</nav>
 

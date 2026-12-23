@@ -5,6 +5,7 @@ import { titleStyle } from '../titleStyle';
 import { Backdrop, Title } from './Anime';
 import { Feed, useInfinite } from './ComicsHub';
 import Ad from '../Ad';
+import Player from '../Player';
 import { Count, Fav, Msg, Rv, useTheme, useTitle } from '../ui';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -89,8 +90,8 @@ export function MovieDetail() {
       <Rv as="section" id="story" className="story"><div><h2 className="sh">Story</h2><p className="prose">{m.text}</p>
         {m.url && <p className="note">Summary from <a href={m.url} rel="noopener noreferrer">Wikipedia</a>, available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer license">CC BY-SA 4.0</a>.</p>}</div></Rv>
       {m.trailer && <Rv as="section" id="trailer" className="anchor"><h2 className="sh">Trailer</h2>
-        <div className="trailer">{play ? <iframe title={`${name} trailer`} src={`https://www.youtube-nocookie.com/embed/${m.trailer}?autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-          : <button className="fwp" onClick={() => setPlay(true)} aria-label="Play trailer"><img loading="lazy" src={`https://i.ytimg.com/vi/${m.trailer}/hqdefault.jpg`} alt="" /><span className="play">▶</span></button>}</div></Rv>}
+        <div className="trailer"><button className="fwp" onClick={() => setPlay(true)} aria-label="Play trailer"><img loading="lazy" src={`https://i.ytimg.com/vi/${m.trailer}/hqdefault.jpg`} alt="" /><span className="play">▶</span></button></div>
+        {play && <Player v={{ id: m.trailer, t: `${name} – Trailer` }} onClose={() => setPlay(false)} />}</Rv>}
       <Rv as="section" id="watch" className="anchor"><h2 className="sh">Where to watch</h2>
         <div className="pl">
           {soon && <div className="pr" style={{ '--bc': '#f5c518' }}><span className="mono" aria-hidden="true">🎬</span><span><b>Coming {fmtDate(m.date)}</b><small className="mut">US release date. Check local cinemas or the streaming service closer to release.</small></span></div>}

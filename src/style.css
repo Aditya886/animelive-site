@@ -500,8 +500,8 @@ button.eprow:hover .epplay,button.eprow.on .epplay{opacity:1}
 .ambw{position:absolute;inset:0;z-index:0;pointer-events:none;animation:ambin .9s ease-out}
 .ambw:not(.live){animation:ambin .9s ease-out,ambi 7s ease-in-out infinite alternate}
 .ambi{position:absolute;inset:0}
-.ambi.far{transform:scale(1.5,1.7);filter:blur(60px) saturate(1.3) brightness(1.1);-webkit-mask-image:radial-gradient(closest-side,#000 50%,transparent);mask-image:radial-gradient(closest-side,#000 50%,transparent)}
-.ambi.near{transform:scale(1.14,1.22);filter:blur(18px) saturate(1.15) brightness(1.05);-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.ambi.far{transform:scale(1.5,1.7);filter:blur(34px) saturate(1.25) brightness(1.1);-webkit-mask-image:radial-gradient(closest-side,#000 50%,transparent);mask-image:radial-gradient(closest-side,#000 50%,transparent)}
+.ambi.near{transform:scale(1.14,1.22);filter:blur(6px) saturate(1.1) brightness(1.05);-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 .ambl{position:absolute;inset:0;overflow:hidden;animation:ambfade .8s ease-out both}
 .ambl img{display:block;max-width:none}
 .ambc{background:radial-gradient(60% 60% at 30% 40%,var(--a),transparent),radial-gradient(60% 60% at 75% 65%,#7c5cff,transparent)}
@@ -510,7 +510,7 @@ button.eprow:hover .epplay,button.eprow.on .epplay{opacity:1}
 @keyframes ambin{from{opacity:0}}
 .ytp:has(.ytamb.on){background:#000e}
 .amt.on{border-color:var(--a);color:var(--tx)}
-@media(max-width:760px){.ambi.far{transform:scale(1.15,2.5);filter:blur(30px) saturate(1.4) brightness(1.2);-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}.ambi.near{transform:scale(1.05,1.4);filter:blur(10px) brightness(1.1)}}
+@media(max-width:760px){.ambi.far{transform:scale(1.15,2.5);filter:blur(20px) saturate(1.35) brightness(1.2);-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}.ambi.near{transform:scale(1.05,1.4);filter:blur(4px) brightness(1.1)}}
 @media(prefers-reduced-motion:reduce){.ambw,.ambw:not(.live){animation:none}.ambl{animation-duration:.01s}}
 .ytbar .btn{white-space:nowrap}
 @media(max-width:600px){.ytbar{flex-wrap:wrap}.ytbar>span:last-child{display:flex;width:100%;gap:8px}.ytbar>span:last-child .btn{flex:1;justify-content:center;text-align:center;padding:9px 8px;font-size:.85rem;margin:0}}
