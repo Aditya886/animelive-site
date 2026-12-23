@@ -13,6 +13,7 @@ import { MovieDetail, Movies } from './pages/Movies';
 import Sections from './pages/Sections';
 import WatchFree from './pages/WatchFree';
 import Vlogs from './pages/Vlogs';
+import { SeoAbout } from './SeoAbout';
 import { CartoonShow, Cartoons } from './pages/Cartoons';
 import Countdown from './pages/Countdown';
 import MyList from './pages/MyList';
@@ -36,7 +37,7 @@ function Atmos() {
   </>);
 }
 
-const MORE = [['/vlogs', 'Vlogs', '🎥'], ['/cartoons', 'Cartoons', '📺'], ['/movies', 'Movies', '🎬'], ['/comics', 'Comics', '💥'], ['/manga', 'Manga', '📖'], ['/countdown', 'Countdown', '⏳'], ['/read', 'Free comics', '📚'], ['/quiz', 'Anime quiz', '❓'], ['/sections', 'All sections', '☰']];
+const MORE = [['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
 function MoreMenu() {
   const [open, setOpen] = useState(false), box = useRef(), { pathname } = useLocation(), n = useMyList().length;
   const active = MORE.some(([to]) => pathname.startsWith(to)) || pathname.startsWith('/my-list');
@@ -48,8 +49,8 @@ function MoreMenu() {
   return (<span className="more" ref={box}>
     <button type="button" className={'morebtn' + (active ? ' active' : '')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(o => !o)}>More{n > 0 && <span className="badge">{n}</span>}<span className="chev" aria-hidden="true">▾</span></button>
     {open && <div className="moremenu" role="menu">
-      <NavLink role="menuitem" to="/my-list" className="mylink"><span>♥</span>My List{n > 0 && <span className="badge">{n}</span>}</NavLink>
-      {MORE.map(([to, l, i]) => <NavLink role="menuitem" key={to} to={to}><span aria-hidden="true">{i}</span>{l}</NavLink>)}
+      <NavLink role="menuitem" to="/my-list" className="mylink">My List{n > 0 && <span className="badge">{n}</span>}</NavLink>
+      {MORE.map(([to, l]) => <NavLink role="menuitem" key={to} to={to}>{l}</NavLink>)}
     </div>}
   </span>);
 }
@@ -99,12 +100,14 @@ export default function App() {
         <Route path="/genre/:g" element={<Browse />} />
         <Route path="/search" element={<Browse />} />
         <Route path="/vlogs" element={<Vlogs />} />
+        <Route path="/vlogs/:cat" element={<Vlogs />} />
         <Route path="/sections" element={<Sections />} />
         <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<p>Page not found. <Link to="/">Back to the schedule</Link></p>} />
       </Routes>
+      <SeoAbout path={pathname.replace(/\/+$/, '') || '/'} />
     </div></main>
     <footer>
       <div className="fw">

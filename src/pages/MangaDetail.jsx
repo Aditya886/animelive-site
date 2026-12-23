@@ -23,7 +23,7 @@ export default function MangaDetail({ k }) {
   const { id } = useParams(), s = useMangaDetail(id, !!k);
   const m = s.data?.m;
   useTheme(m?.coverImage.color);
-  useTitle(m ? `${name(m)} manga – where to read, chapters & characters | AnimeLive` : 'Manga | AnimeLive', m && plain(m.description).slice(0, 155));
+  useTitle(m ? `${name(m)} Manga – Where to Read, Chapters & Characters | AnimeLive` : 'Manga | AnimeLive', m && plain(m.description).slice(0, 155));
   return <Msg s={s}>{() => m.isAdult || m.nsfw ? <p>This title is not available on this site.</p> : <>
     <Detail key={m.id} m={m} kind="manga" />
     {s.data.src === 'kitsu' && <p className="note">Details from our backup source (Kitsu) while the main source is unavailable.</p>}

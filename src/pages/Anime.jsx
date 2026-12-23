@@ -117,6 +117,6 @@ export default function Anime() {
   const s = useGql(`query($id:Int){Media(id:$id,type:ANIME){${MF} title{native} description bannerImage coverImage{extraLarge} genres episodes status format season seasonYear isAdult duration source popularity favourites startDate{year month day} endDate{year month day} tags{name rank isMediaSpoiler} studios(isMain:true){nodes{name}} trailer{id site} nextAiringEpisode{episode airingAt} externalLinks{site url type} relations{edges{relationType node{id type format}}} characters(perPage:10,sort:[ROLE,FAVOURITES_DESC]){nodes{id name{full} image{large}}} recommendations(perPage:6,sort:RATING_DESC){nodes{mediaRecommendation{${MF}}}}}}`, { id: +id }, [id]);
   const m = s.data?.Media;
   useTheme(m?.coverImage.color);
-  useTitle(m ? `${name(m)} – release info & where to watch | AnimeLive` : 'Anime | AnimeLive', m && plain(m.description).slice(0, 155));
+  useTitle(m ? `${name(m)} – Where to Watch, Episodes, Release & Characters | AnimeLive` : 'Anime | AnimeLive', m && plain(m.description).slice(0, 155));
   return <Msg s={s}>{() => m.isAdult ? <p>This title is not available on this site.</p> : <Detail key={m.id} m={m} />}</Msg>;
 }

@@ -67,7 +67,7 @@ export function MovieDetail() {
   useEffect(() => { let ok = true; set({ loading: true }); setPlay(false); movie(page).then(d => ok && set({ data: d }), e => ok && set({ error: e })); return () => { ok = false; }; }, [page]);
   const m = s.data, name = clean(m?.title || page);
   useTheme('#f5c518');
-  useTitle(`${name} – release date, trailer & where to watch | AnimeLive`, m?.text?.slice(0, 155));
+  useTitle(`${name} – Release Date, Trailer & Where to Watch | AnimeLive`, m?.text?.slice(0, 155));
   const ts = useMemo(() => titleStyle(m?.genres?.map(g => g.replace(/ film$/, '')) || [], name.length, name), [name, m?.genres]); // eslint-disable-line
   return <Msg s={s}>{() => { const soon = m.date && m.date > today(), go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     const specs = [['Release', m.date ? fmtDate(m.date) + (soon ? ' (upcoming)' : '') : null], ['Director', m.director], ['Runtime', m.runtime ? `${m.runtime} min` : null], ['Genres', m.genres?.map(g => g.replace(/ film$/, '')).join(', ')]].filter(([, v]) => v);

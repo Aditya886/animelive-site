@@ -3,6 +3,7 @@ import { toggle, useMyList } from './mylist';
 import { Link } from 'react-router-dom';
 import { gql, name } from './api';
 import { useLogo } from './logo';
+import { seoFor } from './seo-content';
 
 export function useGql(query, vars, deps = []) {
   const [s, set] = useState({ loading: true });
@@ -36,13 +37,17 @@ export const useTheme = c => useEffect(() => {
   s.setProperty('--c', p.c); s.setProperty('--on', p.on);
 }, [c]);
 // Keeps title, description, canonical and social tags in step with the page (the server sets them first).
-export const useTitle = (t, d) => useEffect(() => {
+// Main sections use the shared SEO text (src/seo-content.js) so the title Google sees never differs from the server's.
+export const useTitle = (t0, d0) => useEffect(() => {
+  const path = location.pathname.replace(/\/+$/, '') || '/', s = seoFor(path), t = s ? s.t : t0, d = s ? s.d : d0;
   document.title = t;
   const set = (sel, v) => document.querySelector(sel)?.setAttribute(sel.startsWith('link') ? 'href' : 'content', v);
-  const url = 'https://animelive.cc' + (location.pathname.replace(/\/+$/, '') || '/');
+  const url = 'https://animelive.cc' + path;
+  if (s?.k?.length) set('meta[name=keywords]', s.k.join(', '));
+  set('meta[name=robots]', s?.noindex || path === '/search' ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
   if (d) { set('meta[name=description]', d); set('meta[property="og:description"]', d); set('meta[name="twitter:description"]', d); }
   set('meta[property="og:title"]', t); set('meta[name="twitter:title"]', t); set('meta[property="og:url"]', url); set('link[rel=canonical]', url);
-}, [t, d]);
+}, [t0, d0, location.pathname]);
 
 export function Tilt({ as: T = 'div', className = '', children, ...p }) {
   const r = useRef();

@@ -140,7 +140,7 @@ export function ComicWiki() {
   const t = (w.data?.title || decodeURIComponent(title).replace(/_/g, ' '));
   const cur = COMICS.find(c => c.wiki === page);
   useTheme(C?.color);
-  useTitle(`${t} – story, where to read & watch | AnimeLive`, w.data?.text?.slice(0, 155));
+  useTitle(`${t} Comics – Story, Where to Read & Watch | AnimeLive`, w.data?.text?.slice(0, 155));
   useEffect(() => { if (!w.data) return; let ok = true;
     adaptations(w.data.qid).then(d => ok && setAd({ data: d }), e => ok && setAd({ error: e }));
     similar(key, w.data.title).then(d => ok && setSim(d), () => {});
@@ -188,7 +188,7 @@ export function ComicDetail({ slugOverride }) {
   const { slug: sl } = useParams(), slug = slugOverride || sl, c = comic(slug), w = useWiki(c?.wiki || '-');
   const col = c ? PUBS[c.p].color : null;
   useTheme(col);
-  useTitle(c ? `${c.t} comics – story, where to read & watch | AnimeLive` : 'Comics | AnimeLive', c && c.b);
+  useTitle(c ? `${c.t} Comics – Story, Where to Read & Watch | AnimeLive` : 'Comics | AnimeLive', c && c.b);
   const ts = useMemo(() => titleStyle(c?.g || [], c ? c.y : 0, c?.t || ''), [slug]); // eslint-disable-line
   if (!c) return <p>Comic not found. <Link to="/comics">See all comics</Link></p>;
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
