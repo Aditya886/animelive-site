@@ -8,6 +8,7 @@ export const LANGS = [['all', 'All'], ['hi', 'Hindi'], ['en', 'English'], ['ta',
 export const PROVIDERS = [
   { n: 'Muse India', cost: 'Free on YouTube', f: true, bc: '#e5384f', a: 'Official channel. Free episodes with subtitles; Hindi, Tamil and Telugu dubs on selected titles', l: ['hi', 'en', 'ta', 'te'], r: ['IN'], k: 'muse', yt: 'museindia', u: chan('@museindiachannel') },
   { n: 'Ani-One India', cost: 'Free on YouTube', f: true, bc: '#ff7a1a', a: 'Official channel. Free episodes with subtitles; a growing Hindi dub list', l: ['hi', 'en'], r: ['IN'], k: 'ani-one', yt: 'anione', u: chan('@anionein') },
+  { n: 'Muse Asia', cost: 'Free on YouTube', f: true, bc: '#2f7bff', a: 'Official Asia channel. Free episodes with English subtitles and dubs, including classics like Crayon Shin-chan', l: ['en'], r: ['IN'], k: 'museasia', yt: 'museasia', u: chan('@MuseAsia') },
   { n: 'MX Player', cost: 'Free with ads', f: true, bc: '#1f8bff', a: 'Licensed Hindi dubbed anime', l: ['hi'], r: ['IN'], k: 'mx', u: site('mxplayer.in') },
   { n: 'Tubi', cost: 'Free with ads', f: true, bc: '#7a3cff', a: 'Selected anime, varies by title', l: ['en'], r: ['WORLD'], k: 'tubi', u: site('tubitv.com') },
   { n: 'Crunchyroll', cost: 'Free tier + paid plans', f: false, bc: '#f47521', a: 'The biggest anime library. English dub, and Hindi, Tamil, Telugu dubs on many titles', l: ['hi', 'en', 'ta', 'te'], r: ['IN', 'WORLD'], k: 'crunchyroll', u: t => `https://www.crunchyroll.com/search?q=${q(t)}` },
