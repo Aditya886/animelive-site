@@ -4,7 +4,7 @@ import { COMICS } from '../src/comicdb.js';
 import { SERIES } from '../src/library.js';
 import { ALL_IDS } from '../src/cartoons.js';
 
-const FIXED = ['/', '/watch-free', '/cartoons', '/countdown', '/manga', '/comics', '/movies', '/read', '/read/pc', '/quiz', '/sections', '/about', '/privacy', '/terms'];
+const FIXED = ['/', '/watch-free', '/cartoons', '/vlogs', '/countdown', '/manga', '/comics', '/movies', '/read', '/read/pc', '/quiz', '/sections', '/about', '/privacy', '/terms'];
 const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
 async function topIds(type, pages) {
   const ids = [];

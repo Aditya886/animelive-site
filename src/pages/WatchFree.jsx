@@ -21,25 +21,26 @@ function Series({ onPlay }) {
     <p className="note">Complete official series from Muse India, Ani-One India and Muse Asia. Press play to watch from episode 1; the playlist button in the player jumps to any episode.</p>
   </section>);
 }
-function VCard({ v, ch, onPlay }) {
-  const l = lang(v.t);
+export function VCard({ v, ch, onPlay, plain }) {
+  const l = !plain && lang(v.t);
   return (<button className="vcard" onClick={() => onPlay(v)} style={{ '--cc': ch.color }}>
     <span className="vth"><img loading="lazy" src={thumb(v.id)} alt="" /><span className="play">▶</span>{l && <span className="vlang">{l}</span>}</span>
     <b>{nice(v.t)}</b><small className="mut">{ch.n} · {v.d}</small>
   </button>);
 }
-function useFeeds(keys) {
+export function useFeeds(keys, snap) {
   const [s, set] = useState({});
-  useEffect(() => { let ok = true; keys.forEach(k => latest(k).then(d => ok && set(x => ({ ...x, [k]: d })))); return () => { ok = false; }; }, [keys.join()]); // eslint-disable-line
+  useEffect(() => { let ok = true; keys.forEach(k => latest(k, snap).then(d => ok && set(x => ({ ...x, [k]: d })))); return () => { ok = false; }; }, [keys.join()]); // eslint-disable-line
   return s;
 }
-function Feed({ k, ch, data, filter, onPlay, limit = 15 }) {
+export function Feed({ k, ch, data, filter, onPlay, limit = 15, href, cta = 'All series on YouTube', plain }) {
+  const url = href || chanUrl(k);
   if (!data) return <div className="skels"><i /><i /><i /><i /></div>;
   const items = data.items.filter(filter || (() => true)).slice(0, limit);
   return (<section className="chsec">
-    <div className="rhd"><div><h3 className="gh" style={{ color: ch.color }}>{ch.n}</h3><small className="mut">{ch.a}</small></div><a className="btn" href={chanUrl(k, 'playlists')} target="_blank" rel="noopener noreferrer">All series on YouTube</a></div>
-    {items.length ? <div className="vgrid">{items.map(v => <VCard key={v.id} v={v} ch={ch} onPlay={onPlay} />)}</div> : <p className="mut">Nothing new here right now. <a href={chanUrl(k)} target="_blank" rel="noopener noreferrer">Open the channel</a></p>}
-    {data.src === 'saved' && <p className="note">Showing saved episodes; the newest list is loading slowly. <a href={chanUrl(k)} target="_blank" rel="noopener noreferrer">See the latest on YouTube</a>.</p>}
+    <div className="rhd"><div><h3 className="gh" style={{ color: ch.color }}>{ch.n}</h3><small className="mut">{ch.a}</small></div><a className="btn" href={href ? href : chanUrl(k, 'playlists')} target="_blank" rel="noopener noreferrer">{cta}</a></div>
+    {items.length ? <div className="vgrid">{items.map(v => <VCard key={v.id} v={v} ch={ch} onPlay={onPlay} plain={plain} />)}</div> : <p className="mut">Nothing new here right now. <a href={url} target="_blank" rel="noopener noreferrer">Open the channel</a></p>}
+    {data.src === 'saved' && <p className="note">Showing saved videos; the newest list is loading slowly. <a href={url} target="_blank" rel="noopener noreferrer">See the latest on YouTube</a>.</p>}
   </section>);
 }
 

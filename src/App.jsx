@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { TMDB_KEY } from './config';
 import About from './pages/About';
@@ -12,6 +12,7 @@ import { ComicDetail, ComicsHub, ComicWiki } from './pages/ComicsHub';
 import { MovieDetail, Movies } from './pages/Movies';
 import Sections from './pages/Sections';
 import WatchFree from './pages/WatchFree';
+import Vlogs from './pages/Vlogs';
 import { CartoonShow, Cartoons } from './pages/Cartoons';
 import Countdown from './pages/Countdown';
 import MyList from './pages/MyList';
@@ -35,7 +36,23 @@ function Atmos() {
   </>);
 }
 
-function MyListLink() { const n = useMyList().length; return <NavLink to="/my-list" className="mylink" aria-label={`My List, ${n} saved`}>♥ My List{n > 0 && <span className="badge">{n}</span>}</NavLink>; }
+const MORE = [['/vlogs', 'Vlogs', '🎥'], ['/cartoons', 'Cartoons', '📺'], ['/movies', 'Movies', '🎬'], ['/comics', 'Comics', '💥'], ['/manga', 'Manga', '📖'], ['/countdown', 'Countdown', '⏳'], ['/read', 'Free comics', '📚'], ['/quiz', 'Anime quiz', '❓'], ['/sections', 'All sections', '☰']];
+function MoreMenu() {
+  const [open, setOpen] = useState(false), box = useRef(), { pathname } = useLocation(), n = useMyList().length;
+  const active = MORE.some(([to]) => pathname.startsWith(to)) || pathname.startsWith('/my-list');
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { if (!open) return;
+    const off = e => { if (!box.current?.contains(e.target)) setOpen(false); }, esc = e => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', off); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', esc); }; }, [open]);
+  return (<span className="more" ref={box}>
+    <button type="button" className={'morebtn' + (active ? ' active' : '')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(o => !o)}>More{n > 0 && <span className="badge">{n}</span>}<span className="chev" aria-hidden="true">▾</span></button>
+    {open && <div className="moremenu" role="menu">
+      <NavLink role="menuitem" to="/my-list" className="mylink"><span>♥</span>My List{n > 0 && <span className="badge">{n}</span>}</NavLink>
+      {MORE.map(([to, l, i]) => <NavLink role="menuitem" key={to} to={to}><span aria-hidden="true">{i}</span>{l}</NavLink>)}
+    </div>}
+  </span>);
+}
 
 function OldRead() { const { n } = useParams(); return <Navigate to={`/read/pc/${n}`} replace />; }
 
@@ -52,7 +69,7 @@ export default function App() {
     <div className="prog" ref={prog} aria-hidden="true" />
     <header><div>
       <Link className="logo" to="/"><img className="lgi" src="/logo-round-128.png" width="36" height="36" alt="" /><b className="lt">Anime<span>Live</span></b></Link>
-      <nav><span className="nl"><NavLink to="/" end>Schedule</NavLink><NavLink to="/watch-free">Watch free</NavLink><NavLink to="/manga">Manga</NavLink><NavLink to="/movies">Movies</NavLink><NavLink to="/cartoons">Cartoons</NavLink><NavLink to="/comics">Comics</NavLink><NavLink to="/countdown">Countdown</NavLink><MyListLink /></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
+      <nav><span className="nl"><NavLink to="/" end>Home</NavLink><NavLink to="/watch-free">Watch free</NavLink><MoreMenu /></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
     </div></header>
     <main><div className="page" key={pathname}>
       <Routes>
@@ -81,6 +98,7 @@ export default function App() {
         <Route path="/read/:n" element={<OldRead />} />
         <Route path="/genre/:g" element={<Browse />} />
         <Route path="/search" element={<Browse />} />
+        <Route path="/vlogs" element={<Vlogs />} />
         <Route path="/sections" element={<Sections />} />
         <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />

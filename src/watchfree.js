@@ -34,7 +34,7 @@ export const lang = t => /hindi/i.test(t) ? 'Hindi' : /tamil/i.test(t) ? 'Tamil'
 export const isEpisode = t => /episode|ep\.?\s?\d|#\d/i.test(t) && !/\bPV\d?\b|trailer|preview|highlight|teaser/i.test(t);
 export const nice = t => t.replace(/\s*\|?\s*@\w+\s*$/, '').replace(/\s*\|\s*(Muse IN|Cartoon Network|Nickelodeon|Nick Jr\.)\s*$/i, '').replace(/#\w+/g, '').replace(/【Ani-One India】/g, '').replace(/[⟪⟫]/g, ' ').replace(/\s+/g, ' ').trim();
 
-export async function latest(k) {
+export async function latest(k, snap = SNAP) {
   const ck = 'yt:' + k;
   try { const c = JSON.parse(sessionStorage.getItem(ck)); if (c && Date.now() - c.t < 18e5) return c.d; } catch { /* none */ }
   let d;
@@ -43,7 +43,7 @@ export async function latest(k) {
     const r = await fetch('/api/yt?c=' + k, { signal: ctl.signal }); clearTimeout(to);
     if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error('api');
     d = { items: await r.json(), src: 'live' };
-  } catch { d = { items: SNAP[k] || [], src: 'saved' }; }
+  } catch { d = { items: snap[k] || [], src: 'saved' }; }
   try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d })); } catch { /* full */ }
   return d;
 }
