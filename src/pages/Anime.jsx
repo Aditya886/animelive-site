@@ -106,7 +106,7 @@ export function Detail({ m, kind = 'anime' }) {
       </aside>
     </Rv>
 
-    <div id="watch" className="anchor">{isM ? <Read t={t} links={m.externalLinks} country={m.countryOfOrigin} /> : <Watch t={t} links={m.externalLinks} />}</div>
+    <div id="watch" className="anchor">{isM ? <Read t={t} links={m.externalLinks} country={m.countryOfOrigin} /> : <Watch t={t} alt={m.title.romaji} links={m.externalLinks} />}</div>
     <Ad slot="detailA" kind="article" />
 
     {m.characters?.nodes.length > 0 && <Rv as="section" id="cast"><h2 className="sh">Characters</h2>

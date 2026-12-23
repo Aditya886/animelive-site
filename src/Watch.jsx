@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Player from './Player';
+import { CHANNELS, seriesFor, thumb } from './watchfree';
 import { ls } from './api';
 import { LANGS, PROVIDERS, REGIONS, defaultRegion } from './providers';
 import { Rv } from './ui';
 const LN = { hi: 'Hindi', en: 'English', ta: 'Tamil', te: 'Telugu' };
 
-export default function Watch({ t, links }) {
+export default function Watch({ t, alt, links }) {
+  const free = seriesFor(t, alt), [pv, setPv] = useState(null);
   const [r, setR] = useState(() => ls('region') || defaultRegion());
   const [lg, setLg] = useState(r === 'IN' ? 'hi' : 'en');
   const st = links.filter(l => l.type === 'STREAMING');
@@ -15,6 +18,11 @@ export default function Watch({ t, links }) {
   const groups = [['Free to watch', rows.filter(p => p.f)], ['Subscription and free tiers', rows.filter(p => !p.f)]];
   return (<Rv>
     <h2>Where to watch</h2>
+    {free.length > 0 && <div className="freeser"><h3 className="gh">Watch free on AnimeLive</h3><div className="vgrid">{free.map(s => (
+      <button key={s.list} className="vcard" onClick={() => setPv(s)} style={{ '--cc': s.lang === 'Hindi' ? '#ff7a1a' : CHANNELS[s.ch].color }}>
+        <span className="vth"><img loading="lazy" src={thumb(s.v)} alt="" /><span className="play">▶</span><span className="vlang">{s.lang}</span><span className="vfull">Full series</span></span>
+        <b>{s.t}</b><small className="mut">Official · {CHANNELS[s.ch].n}</small></button>))}</div></div>}
+    {pv && <Player v={pv} onClose={() => setPv(null)} />}
     <Link className="freecta wfcta" to="/watch-free"><span className="kick">Free &amp; official</span><b>Watch anime free on AnimeLive</b><small>Full episodes in Hindi, Tamil, Telugu and English from the official channels.</small><span className="go d">Watch free</span></Link>
     <div className="ctl">
       <div className="seg" role="group" aria-label="Audio language">{LANGS.map(([k, v]) => <button key={k} className={lg === k ? 'on' : ''} onClick={() => setLg(k)}>{v}</button>)}</div>

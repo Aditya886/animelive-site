@@ -450,3 +450,8 @@ div.card.ccard{cursor:default}
 .empty{padding:30px;border-radius:18px;background:var(--g);border:1px dashed var(--gb);text-align:center}.empty .dcta{justify-content:center}
 @media(max-width:700px){.myrow{grid-template-columns:48px 1fr auto}.myimg img{width:48px;height:66px}.myact{grid-column:1/-1;justify-content:flex-start}}
 .wfcta{margin:6px 0 18px}
+.vfull{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:700;background:#000b;color:#fff}
+.mini-seg{margin:0 0 14px}.freeser{margin:4px 0 18px}
+.ytp{animation:ytin .18s ease-out}@keyframes ytin{from{opacity:0}to{opacity:1}}
+.ytbar>span:first-child{min-width:0}
+.ytbar>span:first-child{display:grid;gap:2px}.ytbar small{font-size:.8rem}

@@ -36,3 +36,47 @@ export async function latest(k) {
   try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d })); } catch { /* full */ }
   return d;
 }
+
+// Complete series playlists on the official channels (checked December 2026). They play on our site as a playlist,
+// with YouTube's own next/previous episode controls. v = a video from the series, used for the thumbnail.
+export const SERIES = [
+  ['PLhpMvmtHsuqJOi2FOwdAiCNJpVKnES21j', 'Jujutsu Kaisen', 'Hindi', 'anione', 'ZCxGR5Smj3w'],
+  ['PLhpMvmtHsuqK0LqbMpsmx5vLhx5rtmaiM', 'Jujutsu Kaisen: Shibuya Incident', 'Hindi', 'anione', '7YUMJ03gd7s'],
+  ['PLhpMvmtHsuqKrA0ou_9w_SkBRotqqeB0v', 'Jujutsu Kaisen: Hidden Inventory', 'Hindi', 'anione', '-chjKrq4oM8'],
+  ['PLhpMvmtHsuqLAnGK-a9QsXamBuwWjPsmc', 'Blue Lock', 'Hindi', 'anione', 'Lk679OLhWKU'],
+  ['PLpm1VVK4UL16H1PewtveOnqL8QIV9F4S9', 'Attack on Titan', 'Hindi', 'museindia', 'tYDmIGow8RA'],
+  ['PLpm1VVK4UL16i-EZjQaCvu70OTtrOLkog', 'Re:ZERO -Starting Life in Another World-', 'Hindi', 'museindia', '74D96eGsTBk'],
+  ['PLpm1VVK4UL17sQvpyw2ou6aG43s3NU09W', 'That Time I Got Reincarnated as a Slime', 'Hindi', 'museindia', 'bg1W7R2d5W8'],
+  ['PLpm1VVK4UL1527GtQ-Un5MCIQ7HX8DhoH', 'Fairy Tail', 'Hindi', 'museindia', '7pqbj5lP3_c'],
+  ['PLpm1VVK4UL17x8mbfPIYWRjkCTlrqEWW5', 'Classroom of the Elite', 'Hindi', 'museindia', 'ryJHDRmLjgs'],
+  ['PLpm1VVK4UL17iReLWpJ2f1qeiKWmvPMUF', "JoJo's Bizarre Adventure: Golden Wind", 'Hindi', 'museindia', 'J9e2w-zrvso'],
+  ['PLpm1VVK4UL17_GoSaunqB9MFvvES607w7', 'Mushoku Tensei: Jobless Reincarnation', 'Hindi', 'museindia', 'OkIgXMWzpuM'],
+  ['PLhpMvmtHsuqK1vSR4rz8cqo87FisTHrqG', 'Overlord', 'Hindi', 'anione', 'X8Rr4toZPbQ'],
+  ['PLhpMvmtHsuqLxcblp1t_EJwcwILjegDyS', 'Overlord II', 'Hindi', 'anione', 'crlqYXpMlF4'],
+  ['PLhpMvmtHsuqLB_o3zcF9GCry-Rz-Z8C9Z', 'Overlord III', 'Hindi', 'anione', 'esnInyeAgQQ'],
+  ['PLhpMvmtHsuqJ5qjXPh3vMDEimPpiF69_i', 'Yowayowa Sensei', 'Hindi', 'anione', 'yDEaBlHGDPs'],
+  ['PLpm1VVK4UL15LIX8v2ZuagM549wtSVRzn', 'Hindi dub complete series collection', 'Hindi', 'museindia', 'eYQynxxf1Hc'],
+  ['PLwLSw1_eDZl2-3IJvnbF-_aRL-chrwcEh', 'Mushoku Tensei: Jobless Reincarnation', 'English sub', 'museasia', 'm7NTHYCOkHw'],
+  ['PLwLSw1_eDZl1LMA6zhohDzfoV-XXFxS9Z', 'Mushoku Tensei Season 3', 'English sub', 'museasia', 'GfaG9iWGIuM'],
+  ['PLwLSw1_eDZl0yarBY8H1zXi3Oz834aRhm', 'Goblin Slayer', 'English sub', 'museasia', 'Ma0EH4ouM_w'],
+  ['PLwLSw1_eDZl3C_LTcF5WnEAWUjILtXptk', 'Goblin Slayer II', 'English sub', 'museasia', 'ETwyIRqtT6U'],
+  ['PLwLSw1_eDZl1Sf_lALh99YZAJTp5IaRft', 'Welcome to Demon School! Iruma-kun', 'English sub', 'museasia', 'vpoNO_Erel8'],
+  ['PLwLSw1_eDZl125CuqMqbAfph7jPIt7sHd', 'Welcome to Demon School! Iruma-kun Season 2', 'English sub', 'museasia', 'fLoGNBwvxms'],
+  ['PLwLSw1_eDZl3qq9KSn9zKK_DpaXxSxiKA', 'Welcome to Demon School! Iruma-kun Season 3', 'English sub', 'museasia', 'kYrgQZAASU8'],
+  ['PLwLSw1_eDZl2FdlHjWSXxwE26q05wv6_K', 'Campfire Cooking in Another World with My Absurd Skill', 'English sub', 'museasia', 'tdRHdXLJKSQ'],
+  ['PLwLSw1_eDZl0fxMZfFjcKLnL0Hj6cw3Op', "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense", 'English sub', 'museasia', '-r8UmPMWOQM'],
+  ['PLwLSw1_eDZl0Kfd0S0D1PELpHYRUz-Owo', 'BOFURI Season 2', 'English sub', 'museasia', 'FtOuO0Agk0A'],
+  ['PLwLSw1_eDZl0hI_XedalMVIvHcVLOouiv', 'Cautious Hero: The Hero Is Overpowered but Overly Cautious', 'English sub', 'museasia', 'xrUi8spSrI8'],
+  ['PLwLSw1_eDZl3C3peDURtUL6yivoXKvuZ7', 'I Parry Everything', 'English sub', 'museasia', '0-gMNpEPEz8'],
+  ['PLwLSw1_eDZl3mx2NrmJSwHk-VtvhmGnZz', 'Black Torch', 'English sub', 'museasia', 'GH8XykV2zCk'],
+  ['PLpm1VVK4UL14RHglsFCRe_7YpxGBLji_1', 'The World Is Dancing', 'English sub', 'museindia', 'TOYxvHFtiA0'],
+  ['PLpm1VVK4UL16QfcFiq2UzWaorNLvu6KYO', 'Ace of the Diamond actII', 'English sub', 'museindia', 'q3q_Ij1OFmE'],
+  ['PLpm1VVK4UL17fIDrLeK82361KnS9sZ8oJ', 'Sasaki and Peeps', 'English sub', 'museindia', 'lLbG114HZPM'],
+  ['PLpm1VVK4UL14V-P45oeMIa0fDi-rwxBct', 'The Detective Is Already Dead', 'English sub', 'museindia', 'zyJLJ96F58I'],
+  ['PLhpMvmtHsuqLCHvCtl_6djxZBlJ_6H21M', 'The Classroom of a Black Cat and a Witch', 'English sub', 'anione', 'ETDmPvrA-5Q'],
+  ['PLhpMvmtHsuqLbhSfXzyLGA4ftJqqOjXwj', 'Akane-banashi', 'English sub', 'anione', 'n6409cMVLyE']
+].map(([list, t, lang, ch, v]) => ({ list, t, lang, ch, v }));
+// Series matching an anime title (for the anime pages).
+const norm = x => String(x || '').toLowerCase().replace(/season \d+|\b(ii|iii|2nd|3rd)\b|[^a-z0-9]/g, '');
+export const seriesFor = (...titles) => { const ts = titles.filter(Boolean).map(norm).filter(x => x.length > 3);
+  return SERIES.filter(s => { const n = norm(s.t); return ts.some(t => n === t || n.startsWith(t) || t.startsWith(n)); }); };
