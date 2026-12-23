@@ -52,8 +52,8 @@ export function Rv({ as: T = 'div', className = '', children, ...p }) {
 }
 // Plain poster image (used by the hero and the detail page).
 export const Poster = ({ src, alt = '', className = '' }) => <div className={'poster-img ' + className}><img loading="lazy" src={src} alt={alt} /></div>;
-export const Card = ({ m, tag }) => (
-  <Link className="card" to={`/anime/${m.id}`} style={m.coverImage.color ? { '--cc': m.coverImage.color } : undefined}>
+export const Card = ({ m, tag, to }) => (
+  <Link className="card" to={to || `/anime/${m.id}`} style={m.coverImage.color ? { '--cc': m.coverImage.color } : undefined}>
     {tag && <span className="ribbon">{tag}</span>}
     <img loading="lazy" src={m.coverImage.large} alt="" />
     <div className="cm"><b>{name(m)}</b><small>{m.averageScore ? `★ ${(m.averageScore / 10).toFixed(1)}` : '\u00a0'}</small></div>

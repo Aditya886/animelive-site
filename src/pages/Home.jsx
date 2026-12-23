@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MF, name, plain } from '../api';
 import Ad from '../Ad';
+import { mpath } from '../manga';
+import { useManga } from './Manga';
 import { Card, Logo, Msg, Ranked, Rv, Wide, useGql, useTheme, useTitle } from '../ui';
 
 const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
@@ -120,6 +122,15 @@ function Discover({ D, tr, season, year }) {
   </>);
 }
 
+function MangaRail() {
+  const s = useManga({ list: 'trend', n: 12 }, []);
+  if (s.error || (s.data && !s.data.items.length)) return null;
+  return (<Rv as="section" className="mrail">
+    <div className="rhd"><h2 className="sh">Trending manga</h2><Link className="btn" to="/manga">All manga</Link></div>
+    <Msg s={s}>{() => <div className="grid">{s.data.items.slice(0, 12).map(m => <Card key={m.id} m={m} to={mpath(m)} />)}</div>}</Msg>
+  </Rv>);
+}
+
 export default function Home() {
   useTitle('Anime Airing Schedule Today – Episode Times & Countdown | AnimeLive', 'Daily anime airing schedule in your local time with episode countdowns, trending anime, new seasons and where to watch in Hindi and English.');
   const d0 = new Date(), se = SEASON[d0.getMonth()];
@@ -141,6 +152,7 @@ export default function Home() {
         <aside className="schedcol" aria-label="Airing schedule"><Schedule /></aside>
         <section className="listcol"><Discover D={D} tr={tr} season={se[0] + se.slice(1).toLowerCase()} year={d0.getFullYear()} /></section>
       </div>
+      <MangaRail />
       <Ad slot="homeBanner" />
       <Rv as="h2" className="sh">Browse by genre</Rv>
       <Rv className="tiles">{GENRES.map((g, i) => <Link key={g} className="tile" to={`/genre/${encodeURIComponent(g)}`}><i>{String(i + 1).padStart(2, '0')}</i><b>{g}</b><em aria-hidden="true">{g[0]}</em></Link>)}</Rv>

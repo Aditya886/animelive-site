@@ -6,7 +6,7 @@ export default function Privacy() {
   useTitle('Privacy Policy | AnimeLive', 'How AnimeLive handles information, cookies and Google advertising, and the choices available to you.');
   return (<div className="prose legal">
     <h1>Privacy Policy</h1>
-    <p className="note">Last updated: 20 December 2026</p>
+    <p className="note">Last updated: 23 December 2026</p>
     <p>This policy explains what information is handled when you visit animelive.cc (“AnimeLive”, “we”, “us”), how it is used, and the choices you have. By using the site you agree to this policy.</p>
 
     <h2>1. Information we collect</h2>
@@ -23,7 +23,7 @@ export default function Privacy() {
     <p>Visitors in the European Economic Area, the United Kingdom and Switzerland are shown a consent message so that you can choose whether to allow cookies for personalised advertising.</p>
 
     <h2>4. Third-party services</h2>
-    <p>To show anime information, your browser requests data directly from the <a href="https://anilist.co" rel="noopener noreferrer">AniList</a> API, and images are loaded from AniList's servers. These providers may receive your IP address as part of the request and handle it under their own privacy policies. Links to streaming services and other sites are provided for convenience; we are not responsible for their content or privacy practices.</p>
+    <p>To show anime information, your browser requests data directly from the <a href="https://anilist.co" rel="noopener noreferrer">AniList</a> API, and images are loaded from AniList's servers. If AniList is unavailable, manga information is requested from Kitsu (kitsu.app) instead. Pages of the free Pepper&amp;Carrot comic are loaded from peppercarrot.com. These providers may receive your IP address as part of the request and handle it under their own privacy policies. Links to streaming services and other sites are provided for convenience; we are not responsible for their content or privacy practices.</p>
 
     <h2>5. How we use information</h2>
     <p>Information is used only to operate, secure and improve the site, to show advertising, and to respond to messages sent to us. We do not sell personal information.</p>
