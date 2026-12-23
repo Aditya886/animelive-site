@@ -59,8 +59,8 @@ export function Detail({ m, kind = 'anime' }) {
   const tags = (m.tags || []).filter(x => !x.isMediaSpoiler).slice(0, 8);
   const aired = [fmtD(m.startDate), fmtD(m.endDate) || (m.status === 'RELEASING' ? 'ongoing' : null)].filter(Boolean).join(' to ');
   const rel = (m.relations?.edges || []).filter(e => e.node);
-  const src = rel.find(e => e.relationType === 'SOURCE' && e.node.type === 'MANGA')?.node;
-  const adapt = rel.find(e => e.relationType === 'ADAPTATION' && e.node.type === 'ANIME')?.node;
+  const link = (type, fmt) => { const c = rel.filter(e => /SOURCE|ADAPTATION/.test(e.relationType) && e.node.type === type); return (c.find(e => e.node.format === fmt) || c[0])?.node; };
+  const src = !isM && link('MANGA', 'MANGA'), adapt = isM && link('ANIME', 'TV');
   const staff = (m.staff?.edges || []).filter(e => /story|art/i.test(e.role)).map(e => e.node.name.full).filter((v, i, a) => a.indexOf(v) === i).join(', ');
   const specs = isM ? [['Type', KIND[m.countryOfOrigin] || 'Manga'], ['Format', m.format && nice(m.format)], ['Status', m.status && nice(m.status)], ['Chapters', m.chapters], ['Volumes', m.volumes], ['Author', staff], ['Published', aired]].filter(([, v]) => v) : [['Format', m.format && m.format.replace(/_/g, ' ')], ['Status', m.status && nice(m.status)], ['Episodes', m.episodes], ['Length', m.duration && m.duration + ' min'],
     ['Season', m.season && `${nice(m.season)} ${m.seasonYear || ''}`], ['Studio', m.studios.nodes[0]?.name], ['Source', m.source && nice(m.source)], ['Aired', aired]].filter(([, v]) => v);
@@ -120,7 +120,7 @@ export function Detail({ m, kind = 'anime' }) {
 
 export default function Anime() {
   const { id } = useParams();
-  const s = useGql(`query($id:Int){Media(id:$id,type:ANIME){${MF} title{native} description bannerImage coverImage{extraLarge} genres episodes status format season seasonYear isAdult duration source popularity favourites startDate{year month day} endDate{year month day} tags{name rank isMediaSpoiler} studios(isMain:true){nodes{name}} trailer{id site} nextAiringEpisode{episode airingAt} externalLinks{site url type} relations{edges{relationType node{id type}}} characters(perPage:10,sort:[ROLE,FAVOURITES_DESC]){nodes{id name{full} image{large}}} recommendations(perPage:6,sort:RATING_DESC){nodes{mediaRecommendation{${MF}}}}}}`, { id: +id }, [id]);
+  const s = useGql(`query($id:Int){Media(id:$id,type:ANIME){${MF} title{native} description bannerImage coverImage{extraLarge} genres episodes status format season seasonYear isAdult duration source popularity favourites startDate{year month day} endDate{year month day} tags{name rank isMediaSpoiler} studios(isMain:true){nodes{name}} trailer{id site} nextAiringEpisode{episode airingAt} externalLinks{site url type} relations{edges{relationType node{id type format}}} characters(perPage:10,sort:[ROLE,FAVOURITES_DESC]){nodes{id name{full} image{large}}} recommendations(perPage:6,sort:RATING_DESC){nodes{mediaRecommendation{${MF}}}}}}`, { id: +id }, [id]);
   const m = s.data?.Media;
   useTheme(m?.coverImage.color);
   useTitle(m ? `${name(m)} – release info & where to watch | AnimeLive` : 'Anime | AnimeLive', m && plain(m.description).slice(0, 155));

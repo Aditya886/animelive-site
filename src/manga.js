@@ -47,14 +47,20 @@ export const LISTS = {
   done: { a: { sort: ['POPULARITY_DESC'], status: 'FINISHED' }, k: '/manga?filter[status]=finished&sort=-userCount', label: 'Completed' }
 };
 
-const LQ = `query($s:[MediaSort],$st:MediaStatus,$c:CountryCode,$g:String,$q:String,$p:Int,$n:Int){Page(perPage:$n){media(type:MANGA,sort:$s,status:$st,countryOfOrigin:$c,genre:$g,search:$q,popularity_greater:$p,isAdult:false){${MMF}}}}`;
+// Only send the filters that are set: AniList rejects some null filter combinations.
+const ARGS = { st: ['MediaStatus', 'status'], c: ['CountryCode', 'countryOfOrigin'], g: ['String', 'genre'], q: ['String', 'search'], p: ['Int', 'popularity_greater'] };
+const buildQ = v => {
+  const k = Object.keys(ARGS).filter(x => v[x] != null);
+  return `query($s:[MediaSort],$n:Int${k.map(x => `,$${x}:${ARGS[x][0]}`).join('')}){Page(perPage:$n){media(type:MANGA,sort:$s,isAdult:false${k.map(x => `,${ARGS[x][1]}:$${x}`).join('')}){${MMF}}}}`;
+};
 
 // opts: { list } or { genre } or { q }. Returns { items, source }.
 export async function mangaList({ list, genre, q, n = 24 }) {
   const L = list ? LISTS[list] : null;
   const v = { s: q ? ['SEARCH_MATCH'] : L?.a.sort || ['POPULARITY_DESC'], st: L?.a.status || null, c: L?.a.country || null, g: genre || null, q: q || null, p: L?.a.pop || null, n };
   try {
-    const d = await gql(LQ, v);
+    const used = Object.fromEntries(Object.entries(v).filter(([, x]) => x != null));
+    const d = await gql(buildQ(used), used);
     return { items: d.Page.media, source: 'anilist' };
   } catch (e) {
     const path = q ? `/manga?filter[text]=${encodeURIComponent(q)}` : genre ? `/manga?filter[categories]=${encodeURIComponent(genre.toLowerCase())}&sort=-userCount` : L.k;
