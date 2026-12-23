@@ -380,3 +380,16 @@ footer .note a{color:inherit;text-decoration:underline;text-underline-offset:3px
 @media(max-width:600px){.freecta{grid-template-columns:1fr}.freecta .go{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}.msf,.msf input,.msf input:focus{width:100%}.rnav{grid-template-columns:1fr 1fr}.rnav>:nth-child(2){display:none}.epgrid{grid-template-columns:1fr 1fr;gap:12px}.ep b{font-size:.9rem}}
 .nl{display:contents}
 @media(max-width:760px){.nl{display:flex}}
+/* free comics library */
+.kick.back{text-decoration:none}.kick.back:hover{text-decoration:underline}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-bottom:28px}
+.ser{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;text-decoration:none;padding:12px;border-radius:18px;background:var(--g);border:1px solid var(--gb);transition:transform .25s,border-color .25s,box-shadow .25s}
+.ser:hover{transform:translateY(-3px);border-color:var(--sc);box-shadow:0 16px 36px -22px var(--sc)}
+.ser .sc{width:120px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:color-mix(in oklab,var(--sc) 30%,#0006);display:grid;place-items:center;text-align:center;font-weight:700;padding:0}
+.ser .sc img{width:100%;height:100%;object-fit:cover}.ser .sc span{padding:8px}
+.ser>div:last-child{display:grid;gap:4px;min-width:0}.ser .kick{color:var(--sc)}.ser b{font-size:1.15rem}.ser small{line-height:1.5}
+.issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.iss{display:grid;gap:8px;text-decoration:none}.iss img,.iss .nocov{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--g);border:1px solid var(--gb);transition:transform .25s,border-color .25s}
+.iss .nocov{display:grid;place-items:center;font-size:1.6rem;color:var(--mut)}
+.iss:hover img{transform:translateY(-4px);border-color:var(--a)}.iss b{font-size:.95rem}
+@media(max-width:600px){.ser{grid-template-columns:92px 1fr;gap:12px}.ser .sc{width:92px}.issues{grid-template-columns:repeat(3,1fr);gap:10px}}

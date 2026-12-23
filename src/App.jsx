@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { TMDB_KEY } from './config';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Manga from './pages/Manga';
 import MangaDetail from './pages/MangaDetail';
-import { Comics, Reader } from './pages/Comics';
+import { PepperList, PepperReader } from './pages/Comics';
+import { Issue, Library, Series } from './pages/Library';
 import Anime from './pages/Anime';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
@@ -25,6 +26,8 @@ function Atmos() {
     <div className="petals" aria-hidden="true">{[...Array(14)].map((_, i) => <i key={i} style={{ left: `${(i * 37 + 5) % 100}%`, animationDuration: `${14 + (i % 5) * 3}s`, animationDelay: `-${i * 2.3}s`, scale: String(.6 + (i % 4) * .3) }} />)}</div>
   </>);
 }
+
+function OldRead() { const { n } = useParams(); return <Navigate to={`/read/pc/${n}`} replace />; }
 
 export default function App() {
   const { pathname } = useLocation(), prog = useRef(), nav = useNavigate();
@@ -50,8 +53,12 @@ export default function App() {
         <Route path="/manga/genre/:g" element={<Manga />} />
         <Route path="/manga/k/:id" element={<MangaDetail k />} />
         <Route path="/manga/:id" element={<MangaDetail />} />
-        <Route path="/read" element={<Comics />} />
-        <Route path="/read/:n" element={<Reader />} />
+        <Route path="/read" element={<Library />} />
+        <Route path="/read/pc" element={<PepperList />} />
+        <Route path="/read/pc/:n" element={<PepperReader />} />
+        <Route path="/read/s/:slug" element={<Series />} />
+        <Route path="/read/s/:slug/:id" element={<Issue />} />
+        <Route path="/read/:n" element={<OldRead />} />
         <Route path="/genre/:g" element={<Browse />} />
         <Route path="/search" element={<Browse />} />
         <Route path="/about" element={<About />} />

@@ -40,7 +40,7 @@ export default function Manga() {
       </form>
     </section>
     {!g && !q && <>
-      <Link className="freecta" to="/read"><span className="kick">Free comic</span><b>Read Pepper&amp;Carrot free on AnimeLive</b><small>An open fantasy webcomic you can read right here, page by page.</small><span className="go d">Start reading</span></Link>
+      <Link className="freecta" to="/read"><span className="kick">Free comics</span><b>Read complete comics free on AnimeLive</b><small>Pepper&amp;Carrot plus classic superhero, horror and crime comics, page by page.</small><span className="go d">Start reading</span></Link>
       <div className="seg dtabs" role="tablist" aria-label="Manga lists">{Object.entries(LISTS).map(([k, v]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{v.label}</button>)}</div>
     </>}
     <div className="dbody" key={g + q + tab}><Grid s={s} /></div>

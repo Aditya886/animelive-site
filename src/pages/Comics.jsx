@@ -27,19 +27,19 @@ function Cover({ e }) {
   return i < srcs.length ? <img loading="lazy" src={srcs[i]} alt="" onError={() => setI(i + 1)} /> : <div className="nocov">Episode {e.n}</div>;
 }
 
-export function Comics() {
+export function PepperList() {
   useTheme('#e8a33d');
-  useTitle('Read Pepper&Carrot Free – Fantasy Webcomic | AnimeLive', 'Read the Pepper&Carrot fantasy webcomic free on AnimeLive, page by page, in English, Hindi, Japanese and more.');
+  useTitle('Pepper&Carrot – Read the Fantasy Webcomic Free | AnimeLive', 'Read the Pepper&Carrot fantasy webcomic free on AnimeLive, page by page, in English, Hindi, Japanese and more.');
   const s = useEpisodes(), [lang, setLang] = useLang();
   return (<>
     <section className="mhead">
-      <div><span className="kick">Free comic · Creative Commons</span><h1 className="gt">Pepper&amp;Carrot</h1>
+      <div><Link className="kick back" to="/read">‹ Free comics</Link><h1 className="gt">Pepper&amp;Carrot</h1>
         <p className="mut">A young witch, her cat and a world of potions and magic. A complete, free fantasy webcomic you can read right here, one episode at a time.</p></div>
       <LangPick lang={lang} set={setLang} />
     </section>
     <Msg s={s}>{() => <>
       <div className="epgrid">{s.data.list.map(e => (
-        <Link key={e.name} className="ep" to={`/read/${e.n}`}>
+        <Link key={e.name} className="ep" to={`/read/pc/${e.n}`}>
           <Cover e={e} />
           <div><span className="kick">Episode {e.n}</span><b>{e.title}</b><small className="mut">{e.pages} pages{pickLang(e, lang) !== lang ? ' · English' : ''}</small></div>
         </Link>))}</div>
@@ -59,21 +59,21 @@ function Page({ e, p, lang, hd }) {
   return <img className="pg" loading={p < 2 ? 'eager' : 'lazy'} src={srcs[i]} alt={`${e.title}, page ${p}`} onError={() => setI(i + 1)} />;
 }
 
-export function Reader() {
+export function PepperReader() {
   const { n } = useParams(), nav = useNavigate(), s = useEpisodes(), [lang, setLang] = useLang(), [hd, setHd] = useState(false);
   const list = s.data?.list || [], idx = list.findIndex(e => e.n === +n), e = list[idx];
   useTheme('#e8a33d');
   useTitle(e ? `Pepper&Carrot Episode ${e.n}: ${e.title} – Read Free | AnimeLive` : 'Pepper&Carrot | AnimeLive', e && `Read Pepper&Carrot episode ${e.n}, “${e.title}”, free online on AnimeLive.`);
   useEffect(() => {
-    const k = ev => { if (ev.target.tagName === 'SELECT') return; if (ev.key === 'ArrowRight' && list[idx + 1]) nav(`/read/${list[idx + 1].n}`); if (ev.key === 'ArrowLeft' && list[idx - 1]) nav(`/read/${list[idx - 1].n}`); };
+    const k = ev => { if (ev.target.tagName === 'SELECT') return; if (ev.key === 'ArrowRight' && list[idx + 1]) nav(`/read/pc/${list[idx + 1].n}`); if (ev.key === 'ArrowLeft' && list[idx - 1]) nav(`/read/pc/${list[idx - 1].n}`); };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, [idx, list.length]); // eslint-disable-line
   const Nav = () => (<div className="rnav">
-    {list[idx - 1] ? <Link className="btn" to={`/read/${list[idx - 1].n}`}>‹ Episode {list[idx - 1].n}</Link> : <span />}
-    <Link className="btn" to="/read">All episodes</Link>
-    {list[idx + 1] ? <Link className="btn p" to={`/read/${list[idx + 1].n}`}>Episode {list[idx + 1].n} ›</Link> : <span />}
+    {list[idx - 1] ? <Link className="btn" to={`/read/pc/${list[idx - 1].n}`}>‹ Episode {list[idx - 1].n}</Link> : <span />}
+    <Link className="btn" to="/read/pc">All episodes</Link>
+    {list[idx + 1] ? <Link className="btn p" to={`/read/pc/${list[idx + 1].n}`}>Episode {list[idx + 1].n} ›</Link> : <span />}
   </div>);
-  return <Msg s={s}>{() => !e ? <p>Episode not found. <Link to="/read">See all episodes</Link></p> : (<div className="reader" key={e.n}>
+  return <Msg s={s}>{() => !e ? <p>Episode not found. <Link to="/read/pc">See all episodes</Link></p> : (<div className="reader" key={e.n}>
     <div className="rhead">
       <div><span className="kick">Pepper&amp;Carrot · Episode {e.n}</span><h1>{e.title}</h1></div>
       <div className="ctl"><LangPick lang={lang} set={setLang} /><label className="mut hdt"><input type="checkbox" checked={hd} onChange={x => setHd(x.target.checked)} /> HD pages</label></div>
