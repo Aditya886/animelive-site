@@ -98,7 +98,7 @@ export function MovieDetail() {
         <h3 className="gh">Streaming services</h3>
         <div className="pl">{services(name).filter(x => !x.free).map(p => <a key={p.n} className="pr" href={p.href} target="_blank" rel="noopener noreferrer" style={{ '--bc': p.bc }}><span className="mono" aria-hidden="true">{p.n[0]}</span><span><b>{p.n}</b><small className="mut">{p.a}</small></span><span className="go">Search</span></a>)}</div>
         <h3 className="gh">Free and legal</h3>
-        <div className="pl">{services(name).filter(x => x.free).map(p => <a key={p.n} className="pr" href={p.href} target="_blank" rel="noopener noreferrer" style={{ '--bc': p.bc }}><span className="mono" aria-hidden="true">{p.n[0]}</span><span><b>{p.n}</b><small className="mut">{p.a}</small></span><span className="go">Search</span></a>)}
+        <div className="pl">{services(name).filter(x => x.free).map(p => <a key={p.n} className="pr" href={p.href} target="_blank" rel="noopener noreferrer" style={{ '--bc': p.bc }}><span className="mono" aria-hidden="true">{p.n[0]}</span><span><b>{p.n}</b><small className="mut">{p.a}</small></span><span className="go">{p.go || 'Search'}</span></a>)}
           <a className="pr" href={`https://www.google.com/search?q=${encodeURIComponent(name + ' movie showtimes')}`} target="_blank" rel="noopener noreferrer" style={{ '--bc': '#4285f4' }}><span className="mono" aria-hidden="true">G</span><span><b>Showtimes near you</b><small className="mut">Cinemas and tickets via Google</small></span><span className="go">Search</span></a>
 </div>
         <p className="note">We only link to official, licensed services. Each link searches that service; a title may not be on every one, and availability changes by country.</p></Rv>
