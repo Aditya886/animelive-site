@@ -29,11 +29,14 @@ function Ambient({ pic, sb, t }) {
     setLayers(ls => [...ls.slice(-1), layer]);
     if (f) { const nx = frameOf(sb, t + (sb.cols * sb.rows * sb.interval) / 1000); if (nx.src !== f.src) new Image().src = nx.src; } // preload next sheet
   }, [fk]); // eslint-disable-line
-  return (<div className={'ambi' + (f ? ' live' : '')} aria-hidden="true">
-    {layers.map(l => l.src
-      ? <span key={l.k} className="ambl"><img alt="" src={l.src} style={{ width: `${l.cols * 100}%`, marginLeft: `${-l.col * 100}%`, marginTop: `${-l.row * l.ratio * 100}%` }} /></span>
-      : l.pic ? <span key={l.k} className="ambl"><img alt="" src={`https://i.ytimg.com/vi/${l.pic}/mqdefault.jpg`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></span>
-        : <span key={l.k} className="ambl ambc" />)}
+  const draw = () => layers.map(l => l.src
+    ? <span key={l.k} className="ambl"><img alt="" src={l.src} style={{ width: `${l.cols * 100}%`, marginLeft: `${-l.col * 100}%`, marginTop: `${-l.row * l.ratio * 100}%` }} /></span>
+    : l.pic ? <span key={l.k} className="ambl"><img alt="" src={`https://i.ytimg.com/vi/${l.pic}/mqdefault.jpg`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></span>
+      : <span key={l.k} className="ambl ambc" />);
+  // Two copies of the picture: "far" spreads wide and soft; "near" continues the video just past its edges.
+  return (<div className={'ambw' + (f ? ' live' : '')} aria-hidden="true">
+    <div className="ambi far">{draw()}</div>
+    <div className="ambi near">{draw()}</div>
   </div>);
 }
 

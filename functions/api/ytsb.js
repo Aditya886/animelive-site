@@ -2,7 +2,8 @@
 // the progress bar). The player shows the frame for the current moment, blurred, behind the video. Free, no API key.
 export const parseSpec = (spec, len) => {
   const [base, ...lv] = spec.split('|'), levels = lv.map(s => s.split('#'));
-  const i = levels.length > 1 ? 1 : 0, [w, h, count, cols, rows, iv, name, sigh] = levels[i];
+  const i = levels.length > 2 ? 2 : levels.length - 1, // 160×90 frames: sharp enough for the edges
+    [w, h, count, cols, rows, iv, name, sigh] = levels[i];
   const n = +count, interval = +iv || Math.max(1000, Math.round((len * 1000) / n));
   return { url: base.replace('$L', i), name, sigh, w: +w, h: +h, count: n, cols: +cols, rows: +rows, interval };
 };
