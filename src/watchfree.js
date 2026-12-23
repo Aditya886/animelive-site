@@ -91,3 +91,21 @@ export const SERIES = [
 const norm = x => String(x || '').toLowerCase().replace(/season \d+|\b(ii|iii|2nd|3rd)\b|[^a-z0-9]/g, '');
 export const seriesFor = (...titles) => { const ts = titles.filter(Boolean).map(norm).filter(x => x.length > 3);
   return SERIES.filter(s => { const n = norm(s.t); return ts.some(t => n === t || n.startsWith(t) || t.startsWith(n)); }); };
+
+// Search one official channel through /api/ytsearch. Keeps results that mention the title (falls back to the top results).
+const STOP = new Set(['the', 'and', 'of', 'a', 'to', 'in', 'season', 'part', 'no', 'wa', 'ga', 'wo', 'show']);
+export async function findOnChannel(k, title) {
+  const ck = `yts:${k}:${title}`.toLowerCase();
+  try { const c = JSON.parse(sessionStorage.getItem(ck)); if (c && Date.now() - c.t < 36e5) return c.d; } catch { /* none */ }
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch(`/api/ytsearch?c=${k}&q=${encodeURIComponent(title)}`, { signal: ctl.signal });
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error('search unavailable');
+    const all = await r.json();
+    const words = title.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !STOP.has(w));
+    const hit = x => { const t = x.t.toLowerCase().replace(/[^a-z0-9 ]/g, ' '); return words.length && words.filter(w => t.includes(w)).length >= Math.max(1, Math.ceil(words.length * 0.6)); };
+    const d = all.filter(hit);
+    try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d })); } catch { /* full */ }
+    return d;
+  } finally { clearTimeout(to); }
+}

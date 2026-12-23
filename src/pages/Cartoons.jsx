@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ALL_IDS, CAT, NET_CH, search, show, shows, upcoming } from '../cartoons';
-import { TOONS, latest, nice, thumb } from '../watchfree';
+import { TOONS } from '../watchfree';
 import { titleStyle } from '../titleStyle';
 import { Title } from './Anime';
 import { Mini } from './Countdown';
 import Player from '../Player';
+import ChannelPlay from '../ChannelPlay';
 import Ad from '../Ad';
 import { Count, Fav, Msg, Rv, useTheme, useTitle } from '../ui';
 
@@ -62,14 +63,11 @@ export function Cartoons() {
   </>);
 }
 
-// Free official videos about this cartoon from its network's YouTube channel.
-function FreeClips({ name, netName, onPlay }) {
-  const k = NET_CH[netName], [items, set] = useState(null);
-  const words = name.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter(w => w.length > 2 && !['the', 'and', 'show'].includes(w));
-  useEffect(() => { if (!k) return; let ok = true; latest(k).then(d => ok && set(d.items.filter(v => words.length && words.every(w => v.t.toLowerCase().includes(w))))); return () => { ok = false; }; }, [k, name]); // eslint-disable-line
-  if (!k || !items?.length) return null;
-  return (<Rv as="section"><h2 className="sh">Watch free clips</h2><div className="vgrid">{items.slice(0, 8).map(v => (
-    <button key={v.id} className="vcard" onClick={() => onPlay(v)} style={{ '--cc': TOONS[k].color }}><span className="vth"><img loading="lazy" src={thumb(v.id)} alt="" /><span className="play">▶</span></span><b>{nice(v.t)}</b><small className="mut">Official · {TOONS[k].n}</small></button>))}</div></Rv>);
+// Free official videos of this cartoon from its network's YouTube channel, playing here.
+function FreeClips({ name, netName }) {
+  const k = NET_CH[netName]; if (!k) return null;
+  const ch = TOONS[k];
+  return (<Rv as="section"><h2 className="sh">Watch free</h2><ChannelPlay k={k} title={name} name={ch.n} color={ch.color} href={`https://www.youtube.com/${ch.handle}/search?query=${encodeURIComponent(name)}`} limit={8} /></Rv>);
 }
 
 export function CartoonShow() {
@@ -98,7 +96,7 @@ export function CartoonShow() {
         </div>
       </section>
       <Rv as="section" className="story"><div><h2 className="sh">Story</h2><p className="prose">{m.summary || 'No description yet.'}</p></div></Rv>
-      <FreeClips name={m.name} netName={m.net} onPlay={setPv} />
+      <FreeClips name={m.name} netName={m.net} />
       {ch && <Rv as="section"><div className="pl"><a className="pr" href={`https://www.youtube.com/${ch.handle}/videos`} target="_blank" rel="noopener noreferrer" style={{ '--bc': ch.color }}><span className="mono" aria-hidden="true">▶</span><span><b>{ch.n} on YouTube</b><small className="mut">Official channel with free clips and episodes</small></span><span className="go">Open</span></a></div></Rv>}
       <Ad slot="detailA" kind="article" />
       <Rv as="section" id="eps" className="anchor"><h2 className="sh">Episodes</h2>

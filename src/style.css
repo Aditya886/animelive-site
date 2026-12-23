@@ -464,3 +464,7 @@ a.eprow:hover{border-color:var(--a)}.eprow img{width:120px;aspect-ratio:16/9;obj
 .eprow.soon{border-color:color-mix(in oklab,var(--a) 55%,var(--gb))}.seasons{margin-bottom:12px}
 @media(max-width:600px){.eprow{grid-template-columns:84px 1fr}.eprow img,.eprow .epn{width:84px}.epw{grid-column:2;justify-items:start;text-align:left}}
 @media(min-width:761px) and (max-width:1199px){nav a{margin-left:12px;font-size:.86rem}.sf input{margin-left:12px;width:118px}.sf input:focus{width:160px}.logo .lt{font-size:.95em}}
+/* play here */
+button.pr{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.prwrap.on>.pr{border-color:var(--bc)}.cplay{padding:14px 4px 6px}
+.plth{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--cc),#000);color:#fff}
