@@ -8,7 +8,7 @@ import Manga from './pages/Manga';
 import MangaDetail from './pages/MangaDetail';
 import { PepperList, PepperReader } from './pages/Comics';
 import { Issue, Library, Series } from './pages/Library';
-import { ComicDetail, ComicsHub } from './pages/ComicsHub';
+import { ComicDetail, ComicsHub, ComicWiki } from './pages/ComicsHub';
 import Anime from './pages/Anime';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
@@ -55,6 +55,7 @@ export default function App() {
         <Route path="/manga/k/:id" element={<MangaDetail k />} />
         <Route path="/manga/:id" element={<MangaDetail />} />
         <Route path="/comics" element={<ComicsHub />} />
+        <Route path="/comics/w/:key/:title" element={<ComicWiki />} />
         <Route path="/comics/:slug" element={<ComicDetail />} />
         <Route path="/read" element={<Library />} />
         <Route path="/read/pc" element={<PepperList />} />

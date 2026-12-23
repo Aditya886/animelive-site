@@ -404,3 +404,5 @@ footer .note a{color:inherit;text-decoration:underline;text-underline-offset:3px
 .fwv{display:grid;gap:6px}.fwv iframe,.fwp{width:100%;aspect-ratio:4/3;border:0;border-radius:14px;background:#000;display:block}
 .fwp{position:relative;padding:0;cursor:pointer;overflow:hidden;border:1px solid var(--gb)}.fwp img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform .3s,opacity .3s}
 .fwp:hover img{transform:scale(1.04);opacity:1}.fwp .play{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:#fff;text-shadow:0 4px 20px #000}
+.pubjump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}.pubjump .btn{border-color:var(--bc)}
+.ctr{text-align:center;margin:18px 0}

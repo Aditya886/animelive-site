@@ -87,7 +87,7 @@ export const watchLink = title => `https://www.justwatch.com/in/search?q=${q(tit
 
 // Wikipedia summary, cached. Returns { text, img, url } or throws.
 export async function wiki(page) {
-  const k = 'wk:' + page;
+  const k = 'wk2:' + page;
   try { const c = JSON.parse(localStorage.getItem(k)); if (c && Date.now() - c.t < 7 * 864e5) return c.d; } catch { /* none */ }
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
   try {
@@ -95,7 +95,7 @@ export async function wiki(page) {
     if (!r.ok) throw new Error('wiki ' + r.status);
     const j = await r.json();
     if (j.type !== 'standard') throw new Error('wiki not found');
-    const d = { text: j.extract, img: j.originalimage?.source || j.thumbnail?.source || null, thumb: j.thumbnail?.source || null, url: j.content_urls?.desktop?.page };
+    const d = { qid: j.wikibase_item || null, title: j.title, desc: j.description || '', text: j.extract, img: j.originalimage?.source || j.thumbnail?.source || null, thumb: j.thumbnail?.source || null, url: j.content_urls?.desktop?.page };
     try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d })); } catch { /* full */ }
     return d;
   } finally { clearTimeout(to); }
@@ -109,3 +109,58 @@ export const FREE_WATCH = [
   { id: 'superman_eleventh_hour', t: 'Superman: Eleventh Hour', y: 1942 },
   { id: 'superman_terror_on_the_midway', t: 'Superman: Terror on the Midway', y: 1942 }
 ];
+
+// ===== Full catalogues: every title Wikipedia files under each publisher (thousands), most popular first =====
+export const CATS = {
+  marvel: { cat: 'Marvel Comics titles', name: 'Marvel', color: '#e23636', rp: 'marvel' },
+  dc: { cat: 'DC Comics titles', name: 'DC', color: '#0476f2', rp: 'dc' },
+  image: { cat: 'Image Comics titles', name: 'Image', color: '#f2a516', rp: 'indie', pub: 'Image Comics' },
+  darkhorse: { cat: 'Dark Horse Comics titles', name: 'Dark Horse', color: '#8b8f99', rp: 'indie', pub: 'Dark Horse Comics' },
+  idw: { cat: 'IDW Publishing titles', name: 'IDW', color: '#d6402f', rp: 'indie', pub: 'IDW Publishing' },
+  webtoon: { cat: 'Webtoons', name: 'Webtoons', color: '#00d564', rp: 'webtoon', loose: true },
+  manhwa: { cat: 'Manhwa titles', name: 'Manhwa', color: '#00b4d8', rp: 'webtoon', loose: true }
+};
+const WAPI = 'https://en.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&';
+async function wapi(params, ms = 10000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(WAPI + new URLSearchParams(params), { signal: c.signal }); if (!r.ok) throw new Error(r.status); const j = await r.json(); if (j.error) throw new Error(j.error.info); return j; } finally { clearTimeout(t); }
+}
+const SKIP = /^(List of|Lists of|Timeline of)|\(disambiguation\)|season \d/i;
+// Only comic pages: titles, characters, teams and story arcs (pages using a comics infobox).
+const TPL = 'hastemplate:"Infobox comic book title|Infobox comics character|Infobox comics team and organization|Infobox comics story arc|Infobox animanga/Header|Infobox webcomic|Infobox comics character and title"';
+// Webtoon/manhwa pages often lack those infoboxes, so they are filtered by their short description instead.
+const NOT_COMIC = /television|tv series|film|drama|company|website|platform|video game|cartoonist|writer|artist|illustrator|actor|actress|singer|director|businessman|born \d/i;
+const toItem = p => ({ title: p.title, img: p.thumbnail?.source || null, desc: p.description || '', qid: p.pageprops?.wikibase_item || null });
+
+// One page (40) of a publisher's titles. q = optional search words. Returns { items, next } (next = offset or null).
+export async function catalog(key, { q = '', offset = 0, n = 40 } = {}) {
+  const C = CATS[key], ck = `cat:${key}:${q}:${offset}`;
+  try { const c = JSON.parse(sessionStorage.getItem(ck)); if (c && Date.now() - c.t < 36e5) return c.d; } catch { /* none */ }
+  const j = await wapi({ action: 'query', generator: 'search', gsrsearch: `deepcat:"${C.cat}" ${C.loose ? '' : TPL} ${q}`.replace(/\s+/g, ' ').trim(), gsrlimit: n, gsroffset: offset,
+    ...(q ? {} : { gsrsort: 'incoming_links_desc' }), gsrnamespace: 0, prop: 'pageimages|description|pageprops', piprop: 'thumbnail', pithumbsize: 400, pilicense: 'any', pilimit: n, ppprop: 'wikibase_item' });
+  const items = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index).filter(p => !SKIP.test(p.title) && !(C.loose && NOT_COMIC.test(p.description || ''))).map(toItem);
+  const d = { items, next: j.continue?.gsroffset ?? null };
+  try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d })); } catch { /* full */ }
+  return d;
+}
+// More from the same publisher: popular titles, excluding the current one.
+export async function similar(key, title) {
+  const d = await catalog(key, { offset: 0 });
+  return d.items.filter(i => i.title !== title).slice(0, 12);
+}
+// Films and series based on this comic (Wikidata, CC0). Returns [[title, kind, year]].
+export async function adaptations(qid) {
+  if (!qid) return [];
+  const k = 'ad:' + qid;
+  try { const c = JSON.parse(localStorage.getItem(k)); if (c && Date.now() - c.t < 7 * 864e5) return c.d; } catch { /* none */ }
+  const sparql = `SELECT DISTINCT ?x ?xl (SAMPLE(?tl) AS ?type) (MIN(YEAR(?d)) AS ?y) WHERE { ?x wdt:P144 wd:${qid} ; wdt:P31 ?t . ?t rdfs:label ?tl FILTER(lang(?tl)='en') ?x rdfs:label ?xl FILTER(lang(?xl)='en') OPTIONAL { ?x wdt:P577 ?d } OPTIONAL { ?x wdt:P580 ?d } FILTER(REGEX(?tl, "film|series|television|anime|animated|OVA", "i")) } GROUP BY ?x ?xl ORDER BY DESC(?y) LIMIT 24`;
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+  try {
+    const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sparql), { signal: c.signal });
+    if (!r.ok) throw new Error(r.status);
+    const d = (await r.json()).results.bindings.map(b => [b.xl.value, b.type.value, b.y?.value || '']);
+    try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d })); } catch { /* full */ }
+    return d;
+  } finally { clearTimeout(t); }
+}
+export const isAnim = kind => /anim|anime|cartoon|OVA/i.test(kind);

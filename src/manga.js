@@ -48,25 +48,25 @@ export const LISTS = {
 };
 
 // Only send the filters that are set: AniList rejects some null filter combinations.
-const ARGS = { st: ['MediaStatus', 'status'], c: ['CountryCode', 'countryOfOrigin'], g: ['String', 'genre'], q: ['String', 'search'], p: ['Int', 'popularity_greater'] };
+const ARGS = { pg: ['Int', '__page'], st: ['MediaStatus', 'status'], c: ['CountryCode', 'countryOfOrigin'], g: ['String', 'genre'], q: ['String', 'search'], p: ['Int', 'popularity_greater'] };
 const buildQ = v => {
-  const k = Object.keys(ARGS).filter(x => v[x] != null);
-  return `query($s:[MediaSort],$n:Int${k.map(x => `,$${x}:${ARGS[x][0]}`).join('')}){Page(perPage:$n){media(type:MANGA,sort:$s,isAdult:false${k.map(x => `,${ARGS[x][1]}:$${x}`).join('')}){${MMF}}}}`;
+  const k = Object.keys(ARGS).filter(x => v[x] != null), f = k.filter(x => x !== 'pg');
+  return `query($s:[MediaSort],$n:Int${k.map(x => `,$${x}:${ARGS[x][0]}`).join('')}){Page(perPage:$n${v.pg ? ',page:$pg' : ''}){pageInfo{hasNextPage} media(type:MANGA,sort:$s,isAdult:false${f.map(x => `,${ARGS[x][1]}:$${x}`).join('')}){${MMF}}}}`;
 };
 
 // opts: { list } or { genre } or { q }. Returns { items, source }.
-export async function mangaList({ list, genre, q, n = 24 }) {
+export async function mangaList({ list, genre, q, n = 24, page = 1 }) {
   const L = list ? LISTS[list] : null;
-  const v = { s: q ? ['SEARCH_MATCH'] : L?.a.sort || ['POPULARITY_DESC'], st: L?.a.status || null, c: L?.a.country || null, g: genre || null, q: q || null, p: L?.a.pop || null, n };
+  const v = { pg: page > 1 ? page : null, s: q ? ['SEARCH_MATCH'] : L?.a.sort || ['POPULARITY_DESC'], st: L?.a.status || null, c: L?.a.country || null, g: genre || null, q: q || null, p: L?.a.pop || null, n };
   try {
     const used = Object.fromEntries(Object.entries(v).filter(([, x]) => x != null));
     const d = await gql(buildQ(used), used);
-    return { items: d.Page.media, source: 'anilist' };
+    return { items: d.Page.media, more: d.Page.pageInfo.hasNextPage, source: 'anilist' };
   } catch (e) {
     const path = q ? `/manga?filter[text]=${encodeURIComponent(q)}` : genre ? `/manga?filter[categories]=${encodeURIComponent(genre.toLowerCase())}&sort=-userCount` : L.k;
     const sep = path.includes('?') ? '&' : '?';
-    const j = await kitsu(path + (path.startsWith('/trending') ? '' : `${sep}page[limit]=20`));
-    return { items: j.data.map(fromKitsu).filter(m => !m.nsfw), source: 'kitsu' };
+    const j = await kitsu(path + (path.startsWith('/trending') ? '' : `${sep}page[limit]=20&page[offset]=${(page - 1) * 20}`));
+    return { items: j.data.map(fromKitsu).filter(m => !m.nsfw), more: !!j.links?.next && !path.startsWith('/trending'), source: 'kitsu' };
   }
 }
 
