@@ -114,7 +114,7 @@ export default function App() {
         <div className="flogo"><img className="lgi" src="/logo-round-128.png" width="96" height="96" alt="" /><b className="lt">Anime<span>Live</span></b></div>
         <div className="fgrid">
           <p>Your daily anime schedule, trending shows and legal places to watch in Hindi, English and more.</p>
-          <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/manga">Manga</Link><Link to="/watch-free">Watch anime free</Link><Link to="/countdown">Release countdowns</Link><Link to="/my-list">My List</Link><Link to="/movies">Movies</Link><Link to="/cartoons">Cartoons</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link></div>
+          <div><h4>Explore</h4><Link to="/">Airing schedule</Link><Link to="/manga">Manga</Link><Link to="/watch-free">Watch anime free</Link><Link to="/countdown">Release countdowns</Link><Link to="/my-list">My List</Link><Link to="/movies">Movies</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link></div>
           <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
         <p className="note">AnimeLive is an independent fan site. We do not host or stream any video. All titles and images belong to their respective owners.</p>

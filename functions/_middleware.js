@@ -4,6 +4,8 @@ import { SITE, esc, pageMeta } from '../lib/seo.js';
 
 export async function onRequest(ctx) {
   const { request, next } = ctx, url = new URL(request.url);
+  // One address for Google: www.animelive.cc and the pages.dev address move to animelive.cc.
+  if (url.hostname === 'www.animelive.cc' || url.hostname === 'animelive-ex1.pages.dev') return Response.redirect('https://animelive.cc' + url.pathname + url.search, 301);
   const res = await next();
   if (request.method !== 'GET' || /\.\w{2,5}$/.test(url.pathname) || url.pathname.startsWith('/api/') || !(res.headers.get('content-type') || '').includes('text/html')) return res;
   const path = url.pathname.replace(/\/+$/, '') || '/';
