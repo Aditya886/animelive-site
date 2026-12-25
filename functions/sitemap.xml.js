@@ -1,3 +1,3 @@
-// Sitemap index (instant, no outside data). Google reads the four parts listed in it.
-import { indexXml } from '../lib/sitemap.js';
-export const onRequestGet = () => indexXml();
+// Sitemap: one plain list of every page (see lib/sitemap.js). The part files /sitemap-*.xml still work too.
+import { allXml } from '../lib/sitemap.js';
+export const onRequestGet = ({ request, waitUntil }) => allXml(request, waitUntil);
