@@ -1,5 +1,26 @@
+# robots.txt for https://animelive.cc
+# Everything is open to search engines except data endpoints and personal pages.
+
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /search
+Disallow: /my-list
+
+# Google's crawlers (search, images, ads) may crawl the whole site, including icons and pictures.
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /search
+Disallow: /my-list
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
 
 Sitemap: https://animelive.cc/sitemap.xml
