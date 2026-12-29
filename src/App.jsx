@@ -19,7 +19,9 @@ const Movies = lazy(() => import('./pages/Movies').then(m => ({ default: m.Movie
 const Sections = lazy(() => import('./pages/Sections'));
 const WatchFree = lazy(() => import('./pages/WatchFree'));
 const Vlogs = lazy(() => import('./pages/Vlogs'));
+const Music = lazy(() => import('./pages/Music'));
 import { SeoAbout } from './SeoAbout';
+import { MusicProvider } from './MusicPlayer';
 const CartoonShow = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.CartoonShow })));
 const Cartoons = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.Cartoons })));
 const Countdown = lazy(() => import('./pages/Countdown'));
@@ -44,7 +46,7 @@ function Atmos() {
   </>);
 }
 
-const MORE = [['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
+const MORE = [['/music', 'Music'], ['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
 function MoreMenu() {
   const [open, setOpen] = useState(false), box = useRef(), { pathname } = useLocation(), n = useMyList().length;
   const active = MORE.some(([to]) => pathname.startsWith(to)) || pathname.startsWith('/my-list');
@@ -72,7 +74,7 @@ export default function App() {
     addEventListener('scroll', sc, { passive: true });
     return () => removeEventListener('scroll', sc);
   }, []);
-  return (<>
+  return (<MusicProvider>
     {pathname === '/' ? <Atmos /> : !/^\/(anime|manga)\/(k\/)?\d|^\/(comics|movies|cartoons)\/./.test(pathname) && <div className="calm" aria-hidden="true" />}
     <div className="prog" ref={prog} aria-hidden="true" />
     <header><div>
@@ -108,6 +110,7 @@ export default function App() {
         <Route path="/genre/:g" element={<Browse />} />
         <Route path="/search" element={<Browse />} />
         <Route path="/vlogs" element={<Vlogs />} />
+        <Route path="/music/*" element={<Music />} />
         <Route path="/vlogs/:cat" element={<Vlogs />} />
         <Route path="/sections" element={<Sections />} />
         <Route path="/about" element={<About />} />
@@ -127,7 +130,7 @@ export default function App() {
             <p className="fbadges"><span>Free</span><span>Official</span><span>Legal</span><span>No sign-up</span></p>
             <p className="fpop"><b>Popular:</b> <Link to="/watch-free">Hindi dubbed anime</Link><Link to="/">Anime schedule today</Link><Link to="/cartoons">Cartoons in Hindi</Link><Link to="/vlogs/food">Food vlogs</Link><Link to="/movies">Upcoming movies</Link><Link to="/manga">Manhwa</Link><Link to="/read">Free comics</Link></p>
           </div>
-          <div><h4>Watch</h4><Link to="/">Airing schedule</Link><Link to="/watch-free">Watch anime free</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>
+          <div><h4>Watch &amp; listen</h4><Link to="/">Airing schedule</Link><Link to="/music">Music</Link><Link to="/watch-free">Watch anime free</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>
           <div><h4>Read &amp; more</h4><Link to="/manga">Manga</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link><Link to="/my-list">My List</Link></div>
           <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
@@ -137,5 +140,5 @@ export default function App() {
         <button className="btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top</button>
       </div>
     </footer>
-  </>);
+  </MusicProvider>);
 }

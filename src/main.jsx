@@ -9,5 +9,6 @@ import '@fontsource/outfit/latin-800.css';
 import '@fontsource/unbounded/latin-600.css';
 import '@fontsource/unbounded/latin-800.css';
 import './img';
+import './adgate';
 import './style.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>);
