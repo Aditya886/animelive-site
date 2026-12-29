@@ -24,4 +24,5 @@ const localFunctions = () => ({
     });
   }
 });
-export default defineConfig({ plugins: [react(), localFunctions()] });
+// A fresh build id gives every deploy new file names, so no browser can reuse an old or wrong cached copy.
+export default defineConfig({ plugins: [react(), localFunctions()], define: { __BUILD__: JSON.stringify(new Date().toISOString()) } });

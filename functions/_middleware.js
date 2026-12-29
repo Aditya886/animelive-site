@@ -7,6 +7,10 @@ export async function onRequest(ctx) {
   // One address for Google: www.animelive.cc and the pages.dev address move to animelive.cc.
   if (url.hostname === 'www.animelive.cc' || url.hostname === 'animelive-ex1.pages.dev') return Response.redirect('https://animelive.cc' + url.pathname + url.search, 301);
   const res = await next();
+  // A missing file (e.g. /assets/x.js right after a deploy) must not get the site's HTML page:
+  // browsers would keep that wrong answer for a year under the /assets/ cache rule.
+  if (/\.\w{2,5}$/.test(url.pathname) && !url.pathname.endsWith('.html') && (res.headers.get('content-type') || '').includes('text/html'))
+    return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' } });
   if (request.method !== 'GET' || /\.\w{2,5}$/.test(url.pathname) || url.pathname.startsWith('/api/') || !(res.headers.get('content-type') || '').includes('text/html')) return res;
   const path = url.pathname.replace(/\/+$/, '') || '/';
   let meta = null;
