@@ -2,7 +2,7 @@
 // as verified or as an official artist, plus YouTube's auto-made "Artist - Topic" channels for licensed music.
 // Fan re-uploads, slowed/reverb edits, karaoke and mp3 channels are left out. Cached at the edge for a day.
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'en-IN,en;q=0.9', Cookie: 'CONSENT=YES+1; SOCS=CAI' };
-const JUNK = /slowed|reverb|sped ?up|nightcore|8d audio|karaoke|instrumental cover|\bremake by\b|ringtone|status video|whatsapp status|#shorts|\bshorts\b|reaction|tutorial|how to (play|sing)/i;
+const JUNK = /slowed|reverb|sped ?up|nightcore|8d audio|karaoke|instrumental cover|\bremake by\b|ringtone|status video|whatsapp status|#shorts|\bshorts\b|reaction|tutorial|how to (play|sing)|\bcover\b|choreograph|dance video by|\bmashup by\b/i;
 const secs = s => (s || '').split(':').reduce((a, x) => a * 60 + +x, 0);
 export function parse(html) {
   const m = html.match(/var ytInitialData = (\{.*?\});<\/script>/s); if (!m) return [];
@@ -38,7 +38,7 @@ export async function onRequestGet({ request, waitUntil }) {
   const json = (d, s = 200, cc = 'public, max-age=86400') => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cc } });
   if (u.searchParams.get('ids')) return titles(u.searchParams.get('ids'), json);
   if (q.length < 2) return json({ error: 'bad request' }, 400, 'no-store');
-  const cache = caches.default, key = new Request(`${u.origin}/api/ytmusic?q=${encodeURIComponent(q.toLowerCase())}`);
+  const cache = caches.default, key = new Request(`${u.origin}/api/ytmusic?v=2&q=${encodeURIComponent(q.toLowerCase())}`);
   const hit = await cache.match(key); if (hit) return hit;
   try {
     // sp=EgIQAQ%3D%3D limits results to videos
