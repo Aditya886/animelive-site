@@ -21,3 +21,8 @@ export const ADS = {
   detailB: '',        // Display ad on the anime page, between "Characters" and "More like this"
   browse: '',         // Display ad at the bottom of genre / search result pages
 };
+
+// Cloudflare Image Transformations (free plan: 5,000 unique resizes a month). When true, AniList/Kitsu pictures are
+// served resized and as WebP/AVIF from animelive.cc/cdn-cgi/image/. Turn on only after enabling it in the Cloudflare
+// dashboard: Images > Transformations > animelive.cc > Enable. If it ever fails, the original picture loads instead.
+export const IMG_CDN = false;

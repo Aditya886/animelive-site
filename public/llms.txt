@@ -1,0 +1,30 @@
+# AnimeLive
+
+> AnimeLive (https://animelive.cc) is a free guide to anime, manga, comics, cartoons, YouTube vlogs and movies for viewers in India and worldwide. It shows today's anime airing schedule in the visitor's time zone, countdowns to new episodes, official Hindi dubbed anime to watch free and legally, and where to watch or read everything.
+
+All videos on AnimeLive play from official, licensed YouTube channels (Muse India, Ani-One India, Muse Asia, Pogo, Cartoon Network and others). AnimeLive does not host or link to pirated content.
+
+## Main sections
+
+- [Anime schedule today](https://animelive.cc/): airing times in your local time zone, trending and top-rated anime
+- [Watch anime free in Hindi](https://animelive.cc/watch-free): full official Hindi, Tamil, Telugu and English dubbed episodes
+- [Cartoons in Hindi](https://animelive.cc/cartoons): every season and episode of old and new cartoons, with free official videos
+- [Top YouTube vloggers](https://animelive.cc/vlogs): food, gaming, study, outdoor, daily-life, travel, tech and comedy vlogs
+- [Manga and manhwa](https://animelive.cc/manga): trending and top manga, manhwa and manhua, and where to read
+- [Comics](https://animelive.cc/comics): Marvel, DC, Image, Dark Horse, webtoons and manhwa
+- [Read comics free](https://animelive.cc/read): complete public-domain comics and the Pepper&Carrot webcomic
+- [Upcoming movies](https://animelive.cc/movies): Hollywood, Marvel, DC and animated movies with release dates and where to watch
+- [Anime countdown](https://animelive.cc/countdown): countdowns to the next episode and upcoming premieres
+- [All sections](https://animelive.cc/sections)
+
+## Page types
+
+- Anime: https://animelive.cc/anime/{AniList ID}
+- Manga: https://animelive.cc/manga/{AniList ID}
+- Cartoons: https://animelive.cc/cartoons/{TVmaze ID}
+- Movies: https://animelive.cc/movies/{Wikipedia title}
+
+## More
+
+- [Sitemap](https://animelive.cc/sitemap.xml)
+- [About and contact](https://animelive.cc/about)

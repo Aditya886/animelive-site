@@ -1,16 +1,7 @@
 // Top YouTube vloggers, grouped by kind of vlog. Every channel is the creator's own verified or official channel
 // (checked December 2026). Latest videos come from /api/yt (the channel's public feed); SNAP is the backup.
-export const VCATS = [
-  ['top', 'Top vloggers', 'The biggest creators on YouTube right now'],
-  ['food', 'Food vlogs', 'Street food tours, recipes and food challenges'],
-  ['gaming', 'Gaming & streaming', 'Live streams, gameplay and gaming vlogs'],
-  ['study', 'Study vlogs', 'Study with me, productivity and student life'],
-  ['outdoor', 'Outdoor games & sports', 'Trick shots, sports challenges and outdoor games'],
-  ['personal', 'Personal & daily vlogs', 'Daily life, family and day-in-the-life vlogs'],
-  ['travel', 'Travel vlogs', 'Countries, road trips and adventures'],
-  ['tech', 'Tech vlogs', 'Phones, gadgets and reviews'],
-  ['comedy', 'Comedy & challenges', 'Sketches, challenges and entertainment'],
-];
+import { VCATS } from './vlogcats.js';
+export { VCATS };
 const V = (n, id, handle, color, a, c, top = false, inn = false) => ({ n, id, handle, color, a, c, top, in: inn });
 export const VLOGGERS = {
   mrbeast: V('MrBeast', 'UCX6OQ3DkcsbYNE6H8uQQuVA', '@MrBeast', '#3ea6ff', "YouTube's biggest creator: huge challenges and giveaways", ['comedy'], true),

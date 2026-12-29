@@ -10,6 +10,7 @@ import Watch from '../Watch';
 import Read from '../Read';
 import { KIND, mpath } from '../manga';
 import { Card, Count, Logo, Msg, Poster, Ring, Rv, Tilt, useGql, useScramble, useTheme, useTitle, Fav } from '../ui';
+import { px } from '../img';
 
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const nice = s => cap(String(s).replace(/_/g, ' ').toLowerCase());
@@ -59,14 +60,14 @@ export function Detail({ m, kind = 'anime' }) {
     ['Season', m.season && `${nice(m.season)} ${m.seasonYear || ''}`], ['Studio', m.studios.nodes[0]?.name], ['Source', m.source && nice(m.source)], ['Aired', aired]].filter(([, v]) => v);
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   return (<>
-    <Backdrop img={m.coverImage.large} />
+    <Backdrop img={px(m.coverImage.large, 400)} />
     <section className="dh">
       <div className="dbanner brk">
-        <div className={'dbimg' + (m.bannerImage ? '' : ' nob')} style={{ backgroundImage: `url(${m.bannerImage || m.coverImage.large})` }} />
+        <div className={'dbimg' + (m.bannerImage ? '' : ' nob')} style={{ backgroundImage: `url(${px(m.bannerImage || m.coverImage.large, 1600)})` }} />
         <i className="scan" />
       </div>
       <div className="dmain">
-        <div className="holow brk"><Poster className="hp" src={m.coverImage.extraLarge} alt={`Cover of ${t}`} /></div>
+        <div className="holow brk"><Poster className="hp" src={px(m.coverImage.extraLarge, 520)} alt={`Cover of ${t}`} /></div>
         <div className="dinfo">
           <div className="chips">{(m.genres || []).map(g => <span key={g}>{g}</span>)}</div>
           {isM ? <Title t={t} ts={ts} jp={m.title.native} /> : <Logo m={m} className="dl" fallback={<Title t={t} ts={ts} jp={m.title.native} />} />}

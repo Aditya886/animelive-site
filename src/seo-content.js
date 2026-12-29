@@ -2,7 +2,7 @@
 // (shown as an "About" block with common questions at the bottom of each section).
 // t = search title (about 60 characters), d = description (about 155), k = keywords, h = heading,
 // p = intro paragraphs, q = common questions [question, answer].
-import { VCATS } from './vlogs.js';
+import { VCATS } from './vlogcats.js';
 
 const S = {
   '/': {

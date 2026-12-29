@@ -522,3 +522,9 @@ button.eprow:hover .epplay,button.eprow.on .epplay{opacity:1}
 .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';color:var(--a);font-size:1.2em;line-height:1}.faq details[open] summary::after{content:'–'}.faq details p{margin:10px 0 0}
 .seolinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.9rem}.seolinks a{color:var(--mut)}.seolinks a:hover{color:var(--a)}
+/* hero picture as a real image (can load first, at the right size) + a placeholder that holds its space while it loads */
+.hero .bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero.hskel{background:linear-gradient(110deg,rgb(255 255 255/.03) 30%,rgb(255 255 255/.07) 50%,rgb(255 255 255/.03) 70%) 0 0/300% 100%;animation:hsk 1.6s linear infinite}
+@keyframes hsk{to{background-position:-150% 0}}
+.rload{min-height:70vh}
+.railph{min-height:340px}

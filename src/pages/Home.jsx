@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MF, name, plain } from '../api';
 import Ad from '../Ad';
 import { mpath } from '../manga';
 import { useManga } from './Manga';
-import { MovieRail } from './Movies';
-import { Explore } from './Sections';
+// Below-the-fold rails load separately, so the first screen needs less code.
+const MovieRail = lazy(() => import('./Movies').then(m => ({ default: m.MovieRail })));
+const Explore = lazy(() => import('./Sections').then(m => ({ default: m.Explore })));
 import { Card, Logo, Msg, Ranked, Rv, Wide, useGql, useTheme, useTitle } from '../ui';
+import { px, pxSet } from '../img';
 
 const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -51,7 +53,7 @@ function Hero({ slides }) {
   return (
     <section className={'hero' + (hold ? ' hold' : '')} tabIndex={0} aria-roledescription="carousel" aria-label="Featured anime" onKeyDown={key}
       onMouseEnter={() => setHold(true)} onMouseLeave={() => { setHold(false); drag.current = null; }} onMouseMove={mv} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { drag.current = null; }}>
-      <div className="hclip"><div className="bgp"><div className="bg" key={'b' + f.id} style={{ backgroundImage: `url(${f.bannerImage})` }} /></div><div className="shade" /></div>
+      <div className="hclip"><div className="bgp"><div className="bg" key={'b' + f.id}><img src={px(f.bannerImage, 1600)} srcSet={pxSet(f.bannerImage, [800, 1280, 1900])} sizes="100vw" alt="" fetchpriority={i === 0 ? 'high' : 'auto'} decoding="async" /></div></div><div className="shade" /></div>
       <div className="hc" key={f.id}>
         <p className="kick">{slides[i].tag}</p>
         <Logo m={f} as="h2" className="hl" fallback={<h2 className="gt">{name(f)}</h2>} />
@@ -65,7 +67,7 @@ function Hero({ slides }) {
       <div className="stack" aria-live="off">
         {slides.map(({ m }, k) => {
           const p = (k - i + n) % n, vis = p < 3;
-          const body = <img loading={p < 3 ? 'eager' : 'lazy'} src={m.coverImage.extraLarge || m.coverImage.large} alt={p === 0 ? name(m) : ''} draggable="false" />;
+          const body = <img loading={p < 3 ? 'eager' : 'lazy'} src={px(m.coverImage.extraLarge || m.coverImage.large, p === 0 ? 460 : 240)} width="230" height="325" alt={p === 0 ? name(m) : ''} draggable="false" />;
           return p === 0
             ? <Link key={m.id} className="scard" style={{ '--p': 0 }} to={`/anime/${m.id}`} aria-label={name(m)}>{body}</Link>
             : <button key={m.id} className="scard" style={{ '--p': vis ? p : 3 }} tabIndex={vis ? 0 : -1} aria-label={'Show ' + name(m)} aria-hidden={!vis} onClick={() => setI(k)}>{body}</button>;
@@ -96,7 +98,7 @@ function Schedule() {
         const cd = diff > 0 ? 'in ' + (diff > 36e5 ? Math.floor(diff / 36e5) + 'h ' : '') + Math.floor(diff % 36e5 / 6e4) + 'm' : 'aired';
         return (<Link key={s.airingAt + '-' + m.id} className={'ti' + (diff <= 0 ? ' past' : '') + (k === next && sel === 0 ? ' next' : '')} to={`/anime/${m.id}`} style={cc(m)}>
           <span className="dot" /><time>{new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time>
-          <span className="tc"><img loading="lazy" src={m.coverImage.large} alt="" /><span><b>{name(m)}</b><span className="mut">Episode {s.episode}</span></span><span className="badge">{k === next && sel === 0 ? 'Next up · ' : ''}{cd}</span></span>
+          <span className="tc"><img loading="lazy" decoding="async" src={px(m.coverImage.large, 120)} width="40" height="56" alt="" /><span><b>{name(m)}</b><span className="mut">Episode {s.episode}</span></span><span className="badge">{k === next && sel === 0 ? 'Next up · ' : ''}{cd}</span></span>
         </Link>);
       })}</div>;
     }}</Msg>
@@ -148,19 +150,19 @@ export default function Home() {
   return <Msg s={hm}>{() => {
     const D = hm.data, tr = D.trend.media, names = tr.slice(0, 12).map(name);
     return (<>
-      {slides.length > 0 && <Hero key={slides[0].m.id + slides.length} slides={slides} />}
+      {slides.length > 0 ? <Hero key={slides[0].m.id + slides.length} slides={slides} /> : hs.loading ? <section className="hero hskel" aria-hidden="true"><div className="hclip"><div className="shade" /></div></section> : null}
       <div className="marq" aria-hidden="true"><div>{[...names, ...names].map((n, k) => <span key={k}>{n}</span>)}</div></div>
       <h1 className="hh1">Anime airing schedule today, trending anime, manga, comics &amp; movies</h1>
       <div className="split">
         <aside className="schedcol" aria-label="Airing schedule"><Schedule /></aside>
         <section className="listcol"><Discover D={D} tr={tr} season={se[0] + se.slice(1).toLowerCase()} year={d0.getFullYear()} /></section>
       </div>
-      <MovieRail />
+      <Suspense fallback={<div className="railph" />}><MovieRail /></Suspense>
       <MangaRail />
       <Ad slot="homeBanner" />
       <Rv as="h2" className="sh">Browse by genre</Rv>
       <Rv className="tiles">{GENRES.map((g, i) => <Link key={g} className="tile" to={`/genre/${encodeURIComponent(g)}`}><i>{String(i + 1).padStart(2, '0')}</i><b>{g}</b><em aria-hidden="true">{g[0]}</em></Link>)}</Rv>
-      <Explore />
+      <Suspense fallback={<div className="railph" />}><Explore /></Suspense>
     </>);
   }}</Msg>;
 }

@@ -1,27 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { TMDB_KEY } from './config';
-import About from './pages/About';
-import Privacy from './pages/Privacy';
-import Terms from './pages/Terms';
-import Manga from './pages/Manga';
-import MangaDetail from './pages/MangaDetail';
-import { PepperList, PepperReader } from './pages/Comics';
-import { Issue, Library, Series } from './pages/Library';
-import { ComicDetail, ComicsHub, ComicWiki } from './pages/ComicsHub';
-import { MovieDetail, Movies } from './pages/Movies';
-import Sections from './pages/Sections';
-import WatchFree from './pages/WatchFree';
-import Vlogs from './pages/Vlogs';
+const About = lazy(() => import('./pages/About'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Manga = lazy(() => import('./pages/Manga'));
+const MangaDetail = lazy(() => import('./pages/MangaDetail'));
+const PepperList = lazy(() => import('./pages/Comics').then(m => ({ default: m.PepperList })));
+const PepperReader = lazy(() => import('./pages/Comics').then(m => ({ default: m.PepperReader })));
+const Issue = lazy(() => import('./pages/Library').then(m => ({ default: m.Issue })));
+const Library = lazy(() => import('./pages/Library').then(m => ({ default: m.Library })));
+const Series = lazy(() => import('./pages/Library').then(m => ({ default: m.Series })));
+const ComicDetail = lazy(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicDetail })));
+const ComicsHub = lazy(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicsHub })));
+const ComicWiki = lazy(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicWiki })));
+const MovieDetail = lazy(() => import('./pages/Movies').then(m => ({ default: m.MovieDetail })));
+const Movies = lazy(() => import('./pages/Movies').then(m => ({ default: m.Movies })));
+const Sections = lazy(() => import('./pages/Sections'));
+const WatchFree = lazy(() => import('./pages/WatchFree'));
+const Vlogs = lazy(() => import('./pages/Vlogs'));
 import { SeoAbout } from './SeoAbout';
-import { CartoonShow, Cartoons } from './pages/Cartoons';
-import Countdown from './pages/Countdown';
-import MyList from './pages/MyList';
+const CartoonShow = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.CartoonShow })));
+const Cartoons = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.Cartoons })));
+const Countdown = lazy(() => import('./pages/Countdown'));
+const MyList = lazy(() => import('./pages/MyList'));
 import { useMyList } from './mylist';
-import Anime from './pages/Anime';
+const Anime = lazy(() => import('./pages/Anime'));
 import Home from './pages/Home';
-import Quiz from './pages/Quiz';
-import Browse from './pages/Browse';
+const Quiz = lazy(() => import('./pages/Quiz'));
+const Browse = lazy(() => import('./pages/Browse'));
 
 function Atmos() {
   const glow = useRef();
@@ -73,6 +80,7 @@ export default function App() {
       <nav><span className="nl"><NavLink to="/" end>Home</NavLink><NavLink to="/watch-free">Watch free</NavLink><MoreMenu /></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
     </div></header>
     <main><div className="page" key={pathname}>
+      <Suspense fallback={<div className="rload" aria-busy="true"><div className="skels"><i /><i /><i /><i /><i /><i /></div></div>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/anime/:id" element={<Anime />} />
@@ -107,6 +115,7 @@ export default function App() {
         <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<p>Page not found. <Link to="/">Back to the schedule</Link></p>} />
       </Routes>
+      </Suspense>
       <SeoAbout path={pathname.replace(/\/+$/, '') || '/'} />
     </div></main>
     <footer>

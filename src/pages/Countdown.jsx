@@ -4,6 +4,7 @@ import { gql, name } from '../api';
 import { decorate, fmtDate, mvpath, schedule, clean } from '../movies';
 import Ad from '../Ad';
 import { Count, Msg, Rv, useTheme, useTitle } from '../ui';
+import { px } from '../img';
 
 // Short live countdown for cards: "12d 04h 33m".
 export function Mini({ t }) {
@@ -42,11 +43,11 @@ export default function Countdown() {
     {first && <Rv as="section" className="cdhero"><span className="kick">Next big episode</span><h2>{name(first)} · Episode {first.nextAiringEpisode.episode}</h2>
       <Count t={first.nextAiringEpisode.airingAt * 1000} /><Link className="btn p" to={`/anime/${first.id}`}>Details &amp; where to watch</Link></Rv>}
     <Rv as="h2" className="sh">Next episodes</Rv>
-    <Msg s={ep}>{() => !ep.data.length ? <p className="mut">No episodes are scheduled right now.</p> : <div className="grid">{ep.data.slice(0, 18).map(m => <CCard key={m.id} to={`/anime/${m.id}`} img={m.coverImage.large} color={m.coverImage.color} title={name(m)} sub={`Episode ${m.nextAiringEpisode.episode} · ${new Date(m.nextAiringEpisode.airingAt * 1000).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}`} t={m.nextAiringEpisode.airingAt * 1000} />)}</div>}</Msg>
+    <Msg s={ep}>{() => !ep.data.length ? <p className="mut">No episodes are scheduled right now.</p> : <div className="grid">{ep.data.slice(0, 18).map(m => <CCard key={m.id} to={`/anime/${m.id}`} img={px(m.coverImage.large, 320)} color={m.coverImage.color} title={name(m)} sub={`Episode ${m.nextAiringEpisode.episode} · ${new Date(m.nextAiringEpisode.airingAt * 1000).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}`} t={m.nextAiringEpisode.airingAt * 1000} />)}</div>}</Msg>
     <Rv as="h2" className="sh">Upcoming anime</Rv>
     <Msg s={up}>{() => <div className="grid">{up.data.map(m => { const sd = m.startDate || {}, t = m.nextAiringEpisode ? m.nextAiringEpisode.airingAt * 1000 : at(sd.year, sd.month, sd.day);
       const label = sd.year ? (sd.month ? fmtDate(`${sd.year}-${String(sd.month).padStart(2, '0')}-01`, { month: 'short', year: 'numeric' }) : String(sd.year)) : 'TBA';
-      return <CCard key={m.id} to={`/anime/${m.id}`} img={m.coverImage.large} color={m.coverImage.color} title={name(m)} sub={t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : `Expected ${label}`} t={t} label={label} />; })}</div>}</Msg>
+      return <CCard key={m.id} to={`/anime/${m.id}`} img={px(m.coverImage.large, 320)} color={m.coverImage.color} title={name(m)} sub={t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : `Expected ${label}`} t={t} label={label} />; })}</div>}</Msg>
     <Ad slot="browse" />
     <Rv as="h2" className="sh">Upcoming movies</Rv>
     <Msg s={mv}>{() => <div className="grid">{mv.data.map(m => <CCard key={m.t + m.date} to={mvpath(m.page)} img={m.img} title={clean(m.t)} sub={fmtDate(m.date)} t={new Date(m.date + 'T00:00:00').getTime()} color="#f5c518" />)}</div>}</Msg>

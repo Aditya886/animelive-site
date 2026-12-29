@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { gql, name } from './api';
 import { useLogo } from './logo';
 import { seoFor } from './seo-content';
+import { px, pxSet } from './img';
 
 export function useGql(query, vars, deps = []) {
   const [s, set] = useState({ loading: true });
@@ -73,7 +74,7 @@ export const Card = ({ m, tag, to }) => (
   <Link className="card" to={to || `/anime/${m.id}`} style={m.coverImage.color ? { '--cc': m.coverImage.color } : undefined}>
     {tag && <span className="ribbon">{tag}</span>}
     <Fav item={{ key: (to && to.startsWith('/manga') ? 'manga:' : 'anime:') + (m.kitsu ? 'k' : '') + m.id, k: to && to.startsWith('/manga') ? 'manga' : 'anime', t: name(m), img: m.coverImage.large, to: to || `/anime/${m.id}`, aid: !m.kitsu && !(to && to.startsWith('/manga')) ? m.id : undefined }} />
-    <img loading="lazy" src={m.coverImage.large} alt="" />
+    <img loading="lazy" decoding="async" src={px(m.coverImage.large, 320)} srcSet={pxSet(m.coverImage.large, [220, 320, 460])} sizes="(max-width: 600px) 45vw, 220px" width="230" height="325" alt="" />
     <div className="cm"><b>{name(m)}</b><small>{m.averageScore ? `★ ${(m.averageScore / 10).toFixed(1)}` : '\u00a0'}</small></div>
   </Link>
 );
@@ -92,11 +93,11 @@ export const Ring = ({ v }) => (
 
 const cc = m => m.coverImage.color ? { '--cc': m.coverImage.color } : undefined;
 export const Ranked = ({ m, i }) => (
-  <Link className="rk" to={`/anime/${m.id}`} style={cc(m)}><span className="no">{i + 1}</span><Tilt className="rkp"><img loading="lazy" src={m.coverImage.large} alt={name(m)} /></Tilt></Link>
+  <Link className="rk" to={`/anime/${m.id}`} style={cc(m)}><span className="no">{i + 1}</span><Tilt className="rkp"><img loading="lazy" decoding="async" src={px(m.coverImage.large, 260)} width="230" height="325" alt={name(m)} /></Tilt></Link>
 );
 export const Wide = ({ m }) => (
   <Tilt as={Link} className="wide" to={`/anime/${m.id}`} style={cc(m)}>
-    <img loading="lazy" src={m.bannerImage || m.coverImage.large} alt="" />
+    <img loading="lazy" decoding="async" src={px(m.bannerImage || m.coverImage.large, 640)} alt="" />
     <div><b>{name(m)}</b><small>{(m.genres || []).slice(0, 3).join(', ')}{m.averageScore ? ` · ★ ${(m.averageScore / 10).toFixed(1)}` : ''}</small></div>
   </Tilt>
 );
