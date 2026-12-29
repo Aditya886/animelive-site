@@ -38,7 +38,7 @@ function TrackList({ songs, onRemove, onMove, numbered = true }) {
 }
 function SongRail({ songs }) {
   const m = useMusic();
-  return (<div className="mrail">{songs.map(s => <article key={s.id} className="mcard">
+  return (<div className="msrail">{songs.map(s => <article key={s.id} className="mcard">
     <button className="mart" onClick={() => m.play(s, songs)} aria-label={'Play ' + cleanTitle(s.t)}><img src={thumb(s.id)} alt="" width="320" height="180" loading="lazy" decoding="async" /><span className="mplayb" aria-hidden="true">▶</span></button>
     <b title={s.t}>{cleanTitle(s.t)}</b><small>{s.ch}</small><SongActions song={s} compact />
   </article>)}</div>);
