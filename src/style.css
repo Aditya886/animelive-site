@@ -528,3 +528,10 @@ button.eprow:hover .epplay,button.eprow.on .epplay{opacity:1}
 @keyframes hsk{to{background-position:-150% 0}}
 .rload{min-height:70vh}
 .railph{min-height:340px}
+/* footer: balanced columns */
+.fgrid{grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:28px 40px}
+.fabout p{margin:0 0 14px;line-height:1.7}
+.fbadges{display:flex;flex-wrap:wrap;gap:8px}.fbadges span{padding:4px 12px;border-radius:999px;border:1px solid var(--gb);background:var(--g);color:var(--tx);font-size:.8rem;font-weight:600}
+.fpop{font-size:.9rem}.fpop b{color:var(--tx);margin-right:4px}.fgrid .fpop a{display:inline;padding:0}.fpop a:not(:last-child)::after{content:' · ';color:var(--mut)}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fabout{grid-column:1/-1}}
+@media(max-width:560px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
