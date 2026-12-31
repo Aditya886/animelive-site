@@ -73,6 +73,15 @@ const S = {
       'Every title shows its story, characters, anime adaptation and official places to read it online.'],
     q: [['Where can I read manga legally?', 'MANGA Plus, VIZ and other official apps; each manga page links to the right one.']],
   },
+  '/schedule': {
+    t: "Anime Schedule Today & This Week \u2013 Episode Release Times (IST)",
+    d: "Anime schedule today and for the whole week: which new anime episodes air, on what day and at what time, in Indian time (IST) or your own time zone.",
+    k: ["anime schedule", "anime schedule today", "anime release schedule today", "anime airing today", "anime today", "anime air times", "anime release times", "anime new episode today", "what anime comes out today", "anime weekly schedule", "anime calendar", "anime live schedule", "anime tv schedule"],
+    h: 'Anime schedule today and this week',
+    p: ['Every new anime episode for the next seven days, with the exact time it airs. Open a title for its story, episode count and official places to watch.'],
+    q: [['What time do new anime episodes come out in India?', 'Japan is 3 hours 30 minutes ahead of India, so late-night anime in Japan usually airs in the evening in India, mostly between 7 PM and 10 PM.'],
+      ['Do episodes stream at the same time as on TV?', 'Often within an hour or so on Crunchyroll and other official sites, but some shows arrive later.']],
+  },
   '/countdown': {
     t: "Anime Release Date Countdown \u2013 Next Episode & New Anime 2026\u20132027",
     d: "Anime release date countdown: the next episode of popular anime, new anime 2026 and 2027 premieres, and upcoming movie release dates, all in Indian time (IST) or your own time zone.",

@@ -15,6 +15,7 @@ All videos on AnimeLive play from official, licensed YouTube channels (Muse Indi
 - [Comics](https://animelive.cc/comics): Marvel, DC, Image, Dark Horse, webtoons and manhwa
 - [Read comics free](https://animelive.cc/read): complete public-domain comics and the Pepper&Carrot webcomic
 - [Upcoming movies](https://animelive.cc/movies): Hollywood, Marvel, DC and animated movies with release dates and where to watch
+- [Anime schedule](https://animelive.cc/schedule): anime airing today and this week with episode release times in IST
 - [Anime countdown](https://animelive.cc/countdown): countdowns to the next episode and upcoming premieres
 - [All sections](https://animelive.cc/sections)
 

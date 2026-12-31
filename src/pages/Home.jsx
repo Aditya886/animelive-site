@@ -87,7 +87,7 @@ function Schedule() {
   const a = Math.floor(days[sel] / 1000) - 1, now = Date.now();
   const sch = useGql(`query($a:Int,$b:Int){Page(perPage:50){airingSchedules(airingAt_greater:$a,airingAt_lesser:$b,sort:TIME){airingAt episode media{${MF} isAdult countryOfOrigin}}}}`, { a, b: a + 86401 }, [sel]);
   return (<>
-    <h2 className="sh">Airing schedule</h2>
+    <h2 className="sh">Airing schedule <Link className="schall" to="/schedule">Full week</Link></h2>
     <div className="days">{days.map((d, i) => <button key={i} className={'dayt' + (i === sel ? ' on' : '')} onClick={() => setSel(i)}><span>{i ? d.toLocaleDateString([], { weekday: 'short' }) : 'Today'}</span><b>{d.getDate()}</b></button>)}</div>
     <Msg s={sch}>{() => {
       const items = sch.data.Page.airingSchedules.filter(s => !s.media.isAdult && s.media.countryOfOrigin === 'JP');

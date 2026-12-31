@@ -645,3 +645,5 @@ body.has-dock{padding-bottom:150px}
 
 /* server-written page text, shown if live data can't load */
 .ssrfb main{padding:10px 0!important;max-width:900px!important}.ssrfb nav{display:none}.ssrfb img{border-radius:12px}.ssrfb a{color:var(--acc,#7cf)}.ssrfb h2{margin-top:22px}
+
+.schall{font-size:14px;font-weight:600;margin-left:12px;color:var(--acc,#7cf);letter-spacing:0}.schday{margin-bottom:26px}

@@ -5,7 +5,7 @@ import { LISTS } from '../movies';
 import { Rv, useTheme, useTitle } from '../ui';
 
 export const SECTIONS = [
-  { to: '/', n: 'Anime airing schedule', d: "Which anime episodes air today and this week, in your own time zone, with countdowns.", k: 'Anime' },
+  { to: '/schedule', n: 'Anime airing schedule', d: "Which anime episodes air today and this week, in your own time zone, with countdowns.", k: 'Anime' },
   { to: '/', n: 'Trending anime', d: 'The anime everyone is watching right now, ranked.', k: 'Anime' },
   { to: '/search', n: 'Search anime', d: 'Find any anime and see where to watch it legally in Hindi and English.', k: 'Anime' },
   { to: '/watch-free', n: 'Watch anime free', d: 'Official full episodes in Hindi, Tamil, Telugu and English, free and legal, playing right here.', k: 'Watch' },
