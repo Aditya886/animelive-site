@@ -19,6 +19,7 @@ const Movies = lazy(() => import('./pages/Movies').then(m => ({ default: m.Movie
 const Sections = lazy(() => import('./pages/Sections'));
 const WatchFree = lazy(() => import('./pages/WatchFree'));
 const Vlogs = lazy(() => import('./pages/Vlogs'));
+const Games = lazy(() => import('./pages/Games')), RaceGame = lazy(() => import('./pages/RaceGame')), SpellShow = lazy(() => import('./pages/SpellShow'));
 const Schedule = lazy(() => import('./pages/Schedule'));
 const Music = lazy(() => import('./pages/Music'));
 import { SeoAbout } from './SeoAbout';
@@ -47,7 +48,7 @@ function Atmos() {
   </>);
 }
 
-const MORE = [['/schedule', 'Anime schedule'], ['/music', 'Music'], ['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
+const MORE = [['/schedule', 'Anime schedule'], ['/games', 'Games'], ['/music', 'Music'], ['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
 function MoreMenu() {
   const [open, setOpen] = useState(false), box = useRef(), { pathname } = useLocation(), n = useMyList().length;
   const active = MORE.some(([to]) => pathname.startsWith(to)) || pathname.startsWith('/my-list');
@@ -95,6 +96,9 @@ export default function App() {
         <Route path="/watch-free" element={<WatchFree />} />
         <Route path="/cartoons" element={<Cartoons />} />
         <Route path="/cartoons/:id" element={<CartoonShow />} />
+        <Route path="/games" element={<Games />} />
+        <Route path="/games/hanakaze-pass" element={<RaceGame />} />
+        <Route path="/games/hollow-comet" element={<SpellShow />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/countdown" element={<Countdown />} />
         <Route path="/my-list" element={<MyList />} />
@@ -132,7 +136,7 @@ export default function App() {
             <p className="fbadges"><span>Free</span><span>Official</span><span>Legal</span><span>No sign-up</span></p>
             <p className="fpop"><b>Popular:</b> <Link to="/watch-free">Hindi dubbed anime</Link><Link to="/">Anime schedule today</Link><Link to="/cartoons">Cartoons in Hindi</Link><Link to="/vlogs/food">Food vlogs</Link><Link to="/movies">Upcoming movies</Link><Link to="/manga">Manhwa</Link><Link to="/read">Free comics</Link></p>
           </div>
-          <div><h4>Watch &amp; listen</h4><Link to="/schedule">Anime schedule</Link><Link to="/music">Music</Link><Link to="/watch-free">Watch anime free</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>
+          <div><h4>Watch &amp; listen</h4><Link to="/schedule">Anime schedule</Link><Link to="/music">Music</Link><Link to="/games">Games</Link><Link to="/watch-free">Watch anime free</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>
           <div><h4>Read &amp; more</h4><Link to="/manga">Manga</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link><Link to="/my-list">My List</Link></div>
           <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
