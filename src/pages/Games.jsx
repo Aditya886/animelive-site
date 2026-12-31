@@ -3,7 +3,7 @@ import Ad from '../Ad';
 import { useTheme, useTitle } from '../ui';
 import '../games/games.css';
 
-const L = [['/games/hanakaze-pass', '/gamecards/hanakaze-pass.webp', 'Hanakaze Pass', '3D racing in a Japanese mountain valley: five rivals, free drive, changing weather and a car studio.'], ['/games/hollow-comet', '/gamecards/hollow-comet.webp', 'Hollow Comet', 'An interactive 3D fantasy ability with lightning, smoke and a shattering impact. Control the camera and time.'], ['/quiz', '/gamecards/quiz.webp', 'Anime quiz', 'Guess the anime from its picture and see how many you know.']];
+const L = [['/games/animelive-horizon', '/gamecards/animelive-horizon.webp', 'AnimeLive Horizon', '3D racing in a Japanese mountain valley: a V12 hybrid, five rivals, free drive, changing weather and a car studio.'], ['/games/hollow-comet', '/gamecards/hollow-comet.webp', 'Hollow Comet', 'An interactive 3D fantasy ability with lightning, smoke and a shattering impact. Control the camera and time.'], ['/quiz', '/gamecards/quiz.webp', 'Anime quiz', 'Guess the anime from its picture and see how many you know.']];
 export default function Games() {
   useTheme('#e8365d'); useTitle('Games | AnimeLive');
   return (<><section className="mhead"><div><span className="kick">Play in your browser</span><h1 className="gt">Free games</h1><p className="mut">Original games made for AnimeLive. No download and no sign-up.</p></div></section>

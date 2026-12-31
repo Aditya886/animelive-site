@@ -97,7 +97,7 @@ export default function App() {
         <Route path="/cartoons" element={<Cartoons />} />
         <Route path="/cartoons/:id" element={<CartoonShow />} />
         <Route path="/games" element={<Games />} />
-        <Route path="/games/hanakaze-pass" element={<RaceGame />} />
+        <Route path="/games/animelive-horizon" element={<RaceGame />} />
         <Route path="/games/hollow-comet" element={<SpellShow />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/countdown" element={<Countdown />} />

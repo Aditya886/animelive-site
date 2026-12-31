@@ -75,19 +75,19 @@ const S = {
   },
   '/games': {
     t: "Free Games Online \u2013 3D Racing Game & Anime Quiz, No Download",
-    d: "Play free original browser games: Hanakaze Pass, a 3D Japanese mountain racing game, an interactive fantasy ability scene and an anime quiz. No download, no sign-up.",
+    d: "Play free original browser games: AnimeLive Horizon, a 3D Japanese mountain racing game, an interactive fantasy ability scene and an anime quiz. No download, no sign-up.",
     k: ["free games online", "browser games", "3d racing game online", "car racing game online", "car game online play", "anime games online", "anime quiz", "games without download"],
     h: 'Free games',
     p: ['Original games made for AnimeLive that run in your browser on a computer or phone. Race through a Japanese mountain valley, explore an interactive fantasy scene, or test yourself in the anime quiz.'],
     q: [['Are the games free?', 'Yes. They are free, with no download and no sign-up.'], ['Do the games work on a phone?', 'Yes, on most recent phones. The racing game has on-screen buttons and a low graphics setting.']],
   },
-  '/games/hanakaze-pass': {
-    t: "Hanakaze Pass \u2013 3D Japanese Mountain Racing Game Online (Free)",
+  '/games/animelive-horizon': {
+    t: "AnimeLive Horizon \u2013 3D Japanese Mountain Racing Game Online (Free)",
     d: "Race a sports car through cherry trees and mountain bends in your browser. Five rivals, free drive, rain, storms, sunset and night. Free, no download.",
     k: ["car racing game online", "3d racing game online", "car game online play", "japanese racing game", "mountain racing game", "drift game online", "racing game no download", "browser racing game"],
-    h: 'Hanakaze Pass',
-    p: ['Hanakaze Pass is a free 3D racing game. Drive the Hayate RS around a 4.6 km mountain loop lined with cherry trees, cedar forest and a lake, against five rivals or on your own.', 'Choose sunny, cloudy, misty, rainy or stormy weather and any time from sunrise to night. The car studio lets you look at the car up close and change its paint.'],
-    q: [['How do I drive?', 'Use the arrow keys or WASD, and Space to drift. On a phone, use the on-screen buttons. Gamepads also work.'], ['The game is slow. What can I do?', 'Choose Low graphics in the menu, and close other heavy tabs.']],
+    h: 'AnimeLive Horizon',
+    p: ['AnimeLive Horizon is a free 3D racing game. Drive the Hayate RS, an original V12 hybrid with an eight-speed gearbox, around a 4.6 km mountain loop lined with cherry trees, cedar forest and a lake, against five rivals or on your own.', 'Choose sunny, cloudy, misty, rainy or stormy weather and any time from sunrise to night. Five driving modes change how the car responds. In the car studio you can pick any paint colour, a metallic, pearl or matte finish, wheels, brake calipers, window tint and seats, and open the doors.'],
+    q: [['How do I drive?', 'Use the arrow keys or WASD, and Space to drift. C changes the camera, M the driving mode, and Q and Shift change gear. On a phone, use the on-screen buttons. Gamepads also work.'], ['The game is slow. What can I do?', 'Choose Low graphics in the menu, and close other heavy tabs.']],
   },
   '/games/hollow-comet': {
     t: "Hollow Comet \u2013 Interactive 3D Anime Style Ability Scene",

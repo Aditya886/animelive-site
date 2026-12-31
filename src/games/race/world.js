@@ -1,6 +1,7 @@
 // Hanakaze Pass: an invented Japanese mountain valley. Terrain, road, forest, lake and roadside details, all generated here.
 import * as THREE from 'three';
 import { at, canvasTex, clamp, fbm, lerp, makeSet, merge, noise, ridged, rng, sstep, worley } from '../util';
+import { MIRROR_GLSL, Mirror } from './gfx';
 import { G, patch } from './sky';
 
 const V = THREE.Vector3, V2 = THREE.Vector2;
@@ -54,7 +55,8 @@ function buildTree(kind, seed, dens) {
   const wg = merge(wood); return { leaves: g, wood: wg, h: conif ? 17.4 : kind === 'cherry' ? 9.6 : 11.5, w: conif ? 8.6 : 11.4 };
 }
 const SWAY = 'float sw=max(transformed.y-1.5,0.)*.0045*uWind; vec3 ipos=vec3(0.);\n#ifdef USE_INSTANCING\nipos=instanceMatrix[3].xyz;\n#endif\ntransformed.x+=sin(uTime*1.7+ipos.x*.3+transformed.y*.7)*sw*2.; transformed.z+=cos(uTime*1.3+ipos.z*.3+transformed.x)*sw*1.6;';
-const TRANS = k => `{ vec3 vd=normalize(cameraPosition-vW); float tr=pow(max(dot(-vd,uSunDir),0.),3.)*${k}; totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*tr*cloudShade(vW)*.35; }`;
+// Subsurface scattering for thin leaves, petals and grass: sunlight wraps around them and shines through from behind.
+const TRANS = k => `{ vec3 vd=normalize(cameraPosition-vW),wn=normalize((vec4(normalize(vNormal),0.)*viewMatrix).xyz); float back=pow(clamp(dot(-vd,normalize(uSunDir+wn*.35)),0.,1.),3.); float wrap=clamp((dot(wn,uSunDir)+.6)/1.6,0.,1.)-max(dot(wn,uSunDir),0.); vec3 thin=diffuseColor.rgb*mix(vec3(1.),diffuseColor.rgb*2.2,.4); totalEmissiveRadiance+=thin*uSunCol*(back*.42+max(wrap,0.)*.2)*${k}*cloudShade(vW); }`;
 
 export class World {
   constructor(renderer, q, step) {
@@ -123,8 +125,8 @@ export class World {
     for (let i = 0; i < T.n; i += seg) { const e = Math.min(i + seg, T.n); add(flip(this.strip([[-6.2, -.02], [-3, .03], [0, .06], [3, .03], [6.2, -.02]], i, e)), this.mRoad); add(flip(this.strip([[6.1, -.03], [7.5, -.12], [10, -.6], [14.5, -1.5]], i, e)), this.mGround); add(flip(this.strip([[-14.5, -1.5], [-10, -.6], [-7.5, -.12], [-6.1, -.03]], i, e)), this.mGround); }
   }
   water() {
-    const m = patch(new THREE.MeshStandardMaterial({ color: 0x0b1f22, roughness: .06, metalness: 0 }), 'water', { uniforms: { tWn: { value: this.tex.water.nor } }, fPars: 'uniform sampler2D tWn; vec3 wN;', map: 'vec3 a=texture2D(tWn,vW.xz*.045+uTime*.012).xyz*2.-1.,b=texture2D(tWn,vW.zx*.021-uTime*.009).xyz*2.-1.,c=texture2D(tWn,vW.xz*.19+vec2(-uTime,uTime)*.03).xyz*2.-1.; float dl=length(vW-cameraPosition); float am=(.1+.09*uWind)/(1.+dl*.004); wN=normalize(vec3((a.x+b.x+c.x*.7)*am,1.,(a.y+b.y+c.y*.7)*am)); diffuseColor.rgb=mix(vec3(.012,.045,.045),vec3(.03,.08,.07),texture2D(uN,vW.xz*.002).r);', normal: 'normal=normalize((viewMatrix*vec4(wN,0.)).xyz);', end: 'gl_FragColor.a=.12;' });
-    const g = new THREE.CircleGeometry(620, 64); g.rotateX(-Math.PI / 2); const w = new THREE.Mesh(g, m); w.position.y = WATER; w.receiveShadow = true; this.scene.add(w);
+    const m = patch(new THREE.MeshStandardMaterial({ color: 0x0b1f22, roughness: .06, metalness: 0 }), 'water', { uniforms: { tWn: { value: this.tex.water.nor }, ...(this.mirror = new Mirror(this.q.mirror || 4)).U }, fPars: 'uniform sampler2D tWn; vec3 wN;' + MIRROR_GLSL, pre: 'if(uMir>.5){ vec3 vv=normalize(cameraPosition-vW); float F=.03+.97*pow(1.-clamp(dot(vv,wN),0.,1.),5.); gl_FragColor.rgb=mix(gl_FragColor.rgb,mirror(vW,wN.xz*.16,.6),F*.96); }', map: 'vec3 a=texture2D(tWn,vW.xz*.045+uTime*.012).xyz*2.-1.,b=texture2D(tWn,vW.zx*.021-uTime*.009).xyz*2.-1.,c=texture2D(tWn,vW.xz*.19+vec2(-uTime,uTime)*.03).xyz*2.-1.; float dl=length(vW-cameraPosition); float am=(.1+.09*uWind)/(1.+dl*.004); wN=normalize(vec3((a.x+b.x+c.x*.7)*am,1.,(a.y+b.y+c.y*.7)*am)); diffuseColor.rgb=mix(vec3(.012,.045,.045),vec3(.03,.08,.07),texture2D(uN,vW.xz*.002).r);', normal: 'normal=normalize((viewMatrix*vec4(wN,0.)).xyz);', end: 'gl_FragColor.a=uMir>.5?1.:.12;' });
+    const g = new THREE.CircleGeometry(620, 64); g.rotateX(-Math.PI / 2); const w = new THREE.Mesh(g, m); w.position.y = WATER; w.receiveShadow = true; this.lake = w; this.lakeS = new THREE.Sphere(new V(0, WATER, 0), 430); this.scene.add(w);
   }
   impostor(tree, map, avg) {
     const r = this.r, S = 256, rt = new THREE.WebGLRenderTarget(S, S, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, samples: 4 }), sc = new THREE.Scene(), W = tree.w / 2, cam = new THREE.OrthographicCamera(-W, W, tree.h, -.1, .1, 60); cam.position.set(0, 0, 30);

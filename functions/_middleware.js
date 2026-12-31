@@ -4,7 +4,7 @@ import { SITE, esc, graph, pageMeta } from '../lib/seo.js';
 
 
 // Every address the site has. Anything else gets a real 404 (not a copy of the home page).
-const KNOWN = [/^\/$/, /^\/anime\/\d+$/, /^\/quiz$/, /^\/manga$/, /^\/manga\/genre\/[^/]+$/, /^\/manga\/k\/[^/]+$/, /^\/manga\/\d+$/, /^\/watch-free$/, /^\/cartoons$/, /^\/cartoons\/\d+$/, /^\/countdown$/, /^\/schedule$/, /^\/games(\/(hanakaze-pass|hollow-comet))?$/,
+const KNOWN = [/^\/$/, /^\/anime\/\d+$/, /^\/quiz$/, /^\/manga$/, /^\/manga\/genre\/[^/]+$/, /^\/manga\/k\/[^/]+$/, /^\/manga\/\d+$/, /^\/watch-free$/, /^\/cartoons$/, /^\/cartoons\/\d+$/, /^\/countdown$/, /^\/schedule$/, /^\/games(\/(animelive-horizon|hollow-comet))?$/,
   /^\/my-list$/, /^\/movies$/, /^\/movies\/[^/]+$/, /^\/comics$/, /^\/comics\/w\/[^/]+\/[^/]+$/, /^\/comics\/[^/]+$/, /^\/read$/, /^\/read\/pc$/, /^\/read\/pc\/\d+$/, /^\/read\/s\/[^/]+$/, /^\/read\/s\/[^/]+\/[^/]+$/,
   /^\/read\/[^/]+$/, /^\/genre\/[^/]+$/, /^\/search$/, /^\/vlogs$/, /^\/vlogs\/[^/]+$/, /^\/music(\/.*)?$/, /^\/sections$/, /^\/about$/, /^\/privacy$/, /^\/terms$/, /^\/index\.html$/];
 
