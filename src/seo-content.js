@@ -45,7 +45,7 @@ const S = {
     q: [["Where can I watch cartoons in Hindi for free?", "Pogo, Discovery Kids India, Chhota Bheem and Cartoon Network post official Hindi cartoon videos, and they play free on this page."], ["Which old Cartoon Network shows of the 90s and 2000s are here?", "Tom and Jerry, Dexter\u2019s Laboratory, Powerpuff Girls, Johnny Bravo, Ben 10, Courage the Cowardly Dog and more, with every season and episode."], ["Can I watch a specific episode?", "Open a cartoon and tap any episode. If it is free on an official channel, it plays here; if not, we show where to stream it."]],
   },
   '/movies': {
-    t: "Upcoming Movies 2026 & 2027 with Release Dates \u2013 Hollywood Movies List",
+    t: "Upcoming Movies 2026 & 2027 \u2013 Release Dates, Hollywood Movies in Hindi & Marvel",
     d: "Upcoming Hollywood movies 2026 and 2027 with release dates, trailers and posters: Marvel, DC and animated movies, plus new movies on OTT \u2013 Netflix, Prime Video, JioHotstar.",
     k: ["upcoming movies 2026", "upcoming movies 2027", "upcoming movies 2026 with release date", "upcoming movies in december 2026", "hollywood movies 2026", "hollywood movies 2026 list", "hollywood movies 2027", "hollywood movies list", "new movies on ott", "new movies on netflix", "new movies 2026", "marvel movies", "dc movies", "animated movies", "movie trailers", "movie release date"],
     h: 'Hollywood movies: release dates and where to watch',
@@ -137,13 +137,35 @@ S['/music'] = { t: 'Listen to Songs Online Free – New Hindi, Punjabi & English
 const MG = { bollywood: ['New Hindi Songs 2026 – Latest Bollywood Songs List', 'new hindi songs 2026, latest Bollywood songs and romantic Hindi songs from T-Series, Sony Music India, Zee Music, Saregama, Tips and YRF.', ['new hindi songs 2026', 'new hindi songs 2026 list', 'bollywood songs', 'latest bollywood songs', 'hindi songs new', 'romantic songs hindi', 'romantic songs of 90s bollywood', 'arijit singh songs']],
   punjabi: ['Latest Punjabi Songs 2026 List – New Punjabi Songs', 'latest Punjabi songs 2026 from Speed Records, Desi Music Factory, T-Series Apna Punjab, Karan Aujla, Diljit Dosanjh and AP Dhillon, plus wedding and bhangra hits.', ['latest punjabi songs 2026', 'latest punjabi songs 2026 list', 'new punjabi songs', 'latest punjabi songs playlist', 'latest punjabi songs for wedding dance', 'karan aujla songs', 'diljit dosanjh songs']],
   south: ['New Tamil & Telugu Songs 2026 – Kannada Songs Too', 'new Tamil, Telugu and Kannada songs from Aditya Music, Sony Music South, Think Music, Lahari Music and Anirudh Ravichander.', ['tamil songs new', 'telugu songs new', 'new songs tamil hits 2026', 'kannada songs', 'anirudh songs', 'a r rahman songs']],
-  bhojpuri: ['New Bhojpuri Songs – Latest Bhojpuri Video Songs', 'latest Bhojpuri songs from Wave Music, including Pawan Singh and Khesari Lal Yadav hits.', ['bhojpuri songs new', 'bhojpuri songs latest', 'bhojpuri songs video', 'bhojpuri songs of pawan singh', 'khesari lal yadav songs']],
-  devotional: ['Bhajans, Aarti & Hanuman Chalisa – Devotional Songs', 'bhajans, aartis, mantras and Hanuman Chalisa from T-Series Bhakti Sagar and Saregama Bhakti.', ['bhajan', 'bhajan song', 'bhajan hindi', 'hanuman chalisa', 'krishna bhajan', 'shiv bhajan', 'aarti']],
-  lofi: ['Lo-fi Songs – Hindi Lo-fi, Chill & Study Music', 'lo-fi, chill and study music including Hindi lo-fi and Lofi Girl.', ['lofi songs', 'lofi songs hindi', 'lofi songs arijit singh', 'study music', 'chill music']],
+  bhojpuri: ['Bhojpuri Songs – New Bhojpuri Video Songs 2026', 'latest Bhojpuri songs from Wave Music, including Pawan Singh and Khesari Lal Yadav hits.', ['bhojpuri songs new', 'bhojpuri songs latest', 'bhojpuri songs video', 'bhojpuri songs of pawan singh', 'khesari lal yadav songs']],
+  devotional: ['Bhakti Songs – Bhajan, Aarti & Hanuman Chalisa', 'bhajans, aartis, mantras and Hanuman Chalisa from T-Series Bhakti Sagar and Saregama Bhakti.', ['bhajan', 'bhajan song', 'bhajan hindi', 'hanuman chalisa', 'krishna bhajan', 'shiv bhajan', 'aarti']],
+  lofi: ['Lofi Songs – Hindi Lofi, Chill & Study Music', 'lo-fi, chill and study music including Hindi lo-fi and Lofi Girl.', ['lofi songs', 'lofi songs hindi', 'lofi songs arijit singh', 'study music', 'chill music']],
   global: ['Top English Songs – Popular English & Global Hits', 'popular English songs and global hits from The Weeknd, Taylor Swift, Ed Sheeran, Billie Eilish, Dua Lipa, Coldplay and K-pop.', ['english songs popular', 'english songs famous', 'top english songs', 'pop songs', 'k-pop songs', 'taylor swift songs']] };
 for (const [k, [t, d, kw]] of Object.entries(MG)) S['/music/' + k] = { t: `${t} | AnimeLive`, d: `Listen free: ${d}`, k: kw, h: t.split(' – ')[0], p: [`Listen free to ${d} Every song plays from an official channel. Add songs to your own playlists and play them one after another.`], q: [] };
 S['/music/upcoming'] = { t: 'Upcoming Albums 2027 & New Bollywood Movie Songs | AnimeLive', d: 'Upcoming albums 2026 and 2027 with release dates, plus upcoming Bollywood movies whose songs are coming soon. Add any release to your calendar.', k: ['upcoming albums 2026', 'upcoming albums 2027', 'upcoming albums releases', 'upcoming bollywood songs', 'new movie songs'], h: 'Upcoming music', p: ['Upcoming albums from artists around the world and upcoming Bollywood movies, whose songs usually arrive a few weeks before release, with dates and calendar reminders.'], q: [] };
 S['/music/search'] = { t: 'Search Songs | AnimeLive Music', d: 'Search any song and listen free from official channels.', k: [], h: 'Search songs', p: [], q: [], noindex: true };
 S['/music/playlists'] = { t: 'Your Playlists | AnimeLive Music', d: 'Your playlists, saved on this device.', k: [], h: 'Your playlists', p: [], q: [], noindex: true };
+// Searches with high volume in India and lower difficulty (Semrush, India, December 2026), placed first.
+const MORE = {
+  '/': ['anime dub hindi', 'anime hindi dub', 'anime hindi dubbed', 'hindi anime', 'anime online', 'hindi sub anime', 'anime movies in hindi', 'best anime', 'top anime', 'anime list'],
+  '/watch-free': ['anime streaming site', 'anime online', 'anime dub hindi', 'anime hindi dub', 'hindi sub anime', 'anime movies in hindi', 'hindi anime', 'watch anime in hindi'],
+  '/manga': ['manhwa', 'read manga', 'manga online', 'read manhwa', 'best manhwa'],
+  '/cartoons': ['cartoon video', 'hindi cartoon', 'cartoon in hindi', 'doraemon new episode', 'shinchan in hindi', 'chhota bheem', 'motu patlu', 'oggy and the cockroaches', 'tom and jerry'],
+  '/movies': ['upcoming movies', 'upcoming movies 2027', 'hollywood movies in hindi', 'marvel movies', 'upcoming marvel movies'],
+  '/music': ['new song', 'hindi song', 'punjabi song', 'arijit singh songs', 'romantic songs', 'old hindi songs', 'bhakti song', 'lofi songs', 'bhojpuri song'],
+  '/music/bollywood': ['hindi song', 'arijit singh songs', 'romantic songs', 'old hindi songs'],
+  '/music/punjabi': ['punjabi song', 'new punjabi song 2026'],
+  '/music/bhojpuri': ['bhojpuri song', 'bhojpuri video song'],
+  '/music/devotional': ['bhakti song', 'bhakti songs'],
+  '/music/lofi': ['lofi songs', 'lofi song'],
+  '/countdown': ['anime countdown', 'anime release date', 'upcoming anime'],
+  '/quiz': ['anime quiz'],
+  '/comics': ['marvel comics', 'dc comics'],
+};
+for (const [p, k] of Object.entries(MORE)) if (S[p]) S[p].k = [...new Set([...k, ...S[p].k])];
 export const SEO = S;
-export const seoFor = path => S[path] || null;
+// Years in titles stay current on their own: "2026" means this year and "2027" next year.
+const yr = (v, Y) => typeof v === 'string' ? v.replace(/\b2027\b/g, '\u0000').replace(/\b2026\b/g, String(Y)).replace(/\u0000/g, String(Y + 1))
+  : Array.isArray(v) ? v.map(x => yr(x, Y)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, yr(x, Y)])) : v;
+const memo = {};
+export const seoFor = path => { if (!S[path]) return null; const Y = new Date().getFullYear(), key = Y + path; return memo[key] || (memo[key] = yr(S[path], Y)); };

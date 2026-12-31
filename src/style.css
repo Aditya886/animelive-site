@@ -642,3 +642,6 @@ body.has-dock{padding-bottom:150px}
   .mghead.art{grid-template-columns:1fr}.mrow img{width:64px;height:36px}.mrow{gap:10px;padding:8px 6px}.mlen{display:none}.mno{width:18px}
 }
 .mqh>span{display:flex;align-items:center}
+
+/* server-written page text, shown if live data can't load */
+.ssrfb main{padding:10px 0!important;max-width:900px!important}.ssrfb nav{display:none}.ssrfb img{border-radius:12px}.ssrfb a{color:var(--acc,#7cf)}.ssrfb h2{margin-top:22px}

@@ -15,7 +15,9 @@ export function useGql(query, vars, deps = []) {
   }, deps); // eslint-disable-line
   return s;
 }
-export const Msg = ({ s, children }) => s.loading ? <div className="skels"><i /><i /><i /><i /><i /><i /></div> : s.error ? <p className="mut">Could not load data right now. Please refresh in a minute.</p> : children();
+const ssrFallback = () => { const x = typeof window !== 'undefined' && window.__SSR; return x && x.html && x.path === location.pathname ? x.html : ''; };
+export const Msg = ({ s, children }) => s.loading ? <div className="skels"><i /><i /><i /><i /><i /><i /></div>
+  : s.error ? (ssrFallback() ? <div className="ssrfb" dangerouslySetInnerHTML={{ __html: ssrFallback() }} /> : <p className="mut">Could not load data right now. Please refresh in a minute.</p>) : children();
 // Turns an anime's cover color into a vivid, readable accent and picks text color to sit on it.
 export function palette(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
