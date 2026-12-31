@@ -30,3 +30,5 @@
 @media (pointer:coarse){.gx-ind{display:none}.gx-slow{top:60px}}
 @media (max-width:700px){.gx-menu.gar{max-height:62%;top:auto;padding-top:26px}}
 .gx-menu,.gx-menu.low{justify-content:flex-start}.gx-menu>:first-child{margin-top:auto}.gx-menu:not(.low)>:last-child{margin-bottom:auto}@media (max-width:700px){.gx-menu>:last-child{margin-bottom:0!important}}@media (max-height:480px){.gx-menu.gar .gx-sw{width:32px;height:32px}.gx-menu.gar h2,.gx-menu.gar h2+p{display:none}.gx-menu.gar .tabs{margin-top:auto}}
+.gx-hint{position:absolute;left:0;right:0;bottom:22%;text-align:center;font:800 24px Unbounded,sans-serif;color:#ff6a5c}.gx-tl small.num{color:#c6ccd6}.gx-cover .tabs{justify-content:center}
+.gx-menu>*{flex:none}

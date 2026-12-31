@@ -17,25 +17,25 @@ vec3 air(vec3 c,vec3 w){ vec3 d=w-cameraPosition; float L=length(d); d/=max(L,1e
  return mix(c,mix(uHaze,uHazeSun,s),a); }
 `;
 // Soft shadows that get blurrier with distance from the object that casts them, like real sunlight.
-export const SOFT = { on: true, span: { value: 120 } };
-const PCSS = `
+export const SOFT = { on: true, span: { value: 120 }, use: { value: 1 }, sss: { value: 1 }, a: 5, b: 9 };
+const PCSS = () => `
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
-uniform float uShSpan;
-float softSun(sampler2D m,vec2 sz,float bias,vec4 c){ vec3 p=c.xyz/c.w; p.z+=bias; if(p.x<0.||p.x>1.||p.y<0.||p.y>1.||p.z>1.) return 1.; float a0=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),b=0.,n=0.; float br=.55/uShSpan;
- for(int i=0;i<7;i++){ float a=a0+float(i)*2.39996,k=sqrt((float(i)+.5)/7.)*br; float z=unpackRGBAToDepth(texture2D(m,p.xy+vec2(cos(a),sin(a))*k)); if(z<p.z){ b+=z; n+=1.; } } if(n<.5) return 1.;
- float w=clamp((p.z-b/n)*699.*.028/uShSpan,1.15/sz.x,1.1/uShSpan),s=0.; for(int i=0;i<14;i++){ float a=a0+float(i)*2.39996,k=sqrt((float(i)+.5)/14.)*w; s+=step(p.z,unpackRGBAToDepth(texture2D(m,p.xy+vec2(cos(a),sin(a))*k))); } vec2 e=smoothstep(0.,.06,p.xy)*smoothstep(1.,.94,p.xy); return mix(1.,s/14.,e.x*e.y); }
+uniform float uShSpan,uSoft;
+float softSun(sampler2D m,vec2 sz,float bias,vec4 c){ vec3 p=c.xyz/c.w; p.z+=bias; if(p.x<0.||p.x>1.||p.y<0.||p.y>1.||p.z>1.) return 1.; float a0=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),b=0.,n=0.; float br=.55/uShSpan; if(uSoft<.5||length(vW-cameraPosition)>45.){ float s=0.; vec2 e=.8/sz; s+=step(p.z,unpackRGBAToDepth(texture2D(m,p.xy+e)))+step(p.z,unpackRGBAToDepth(texture2D(m,p.xy-e)))+step(p.z,unpackRGBAToDepth(texture2D(m,p.xy+vec2(e.x,-e.y))))+step(p.z,unpackRGBAToDepth(texture2D(m,p.xy+vec2(-e.x,e.y)))); vec2 q=smoothstep(0.,.06,p.xy)*smoothstep(1.,.94,p.xy); return mix(1.,s*.25,q.x*q.y); }
+ for(int i=0;i<${SOFT.a};i++){ float a=a0+float(i)*2.39996,k=sqrt((float(i)+.5)/${SOFT.a}.)*br; float z=unpackRGBAToDepth(texture2D(m,p.xy+vec2(cos(a),sin(a))*k)); if(z<p.z){ b+=z; n+=1.; } } if(n<.5) return 1.;
+ float w=clamp((p.z-b/n)*699.*.028/uShSpan,1.15/sz.x,1.1/uShSpan),s=0.; for(int i=0;i<${SOFT.b};i++){ float a=a0+float(i)*2.39996,k=sqrt((float(i)+.5)/${SOFT.b}.)*w; s+=step(p.z,unpackRGBAToDepth(texture2D(m,p.xy+vec2(cos(a),sin(a))*k))); } vec2 e=smoothstep(0.,.06,p.xy)*smoothstep(1.,.94,p.xy); return mix(1.,s/${SOFT.b}.,e.x*e.y); }
 #endif
 `;
 // Adds shared lighting effects (cloud shadows, atmosphere, wetness, wind) plus custom snippets to a standard material.
 export function patch(mat, key, o = {}) {
   mat.fog = false; mat.customProgramCacheKey = () => key;
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, G, { uShSpan: SOFT.span }, o.uniforms || {});
+    Object.assign(sh.uniforms, G, { uShSpan: SOFT.span, uSoft: SOFT.use, uSSS: SOFT.sss }, o.uniforms || {});
     sh.vertexShader = 'varying vec3 vW;\nuniform float uTime,uWind;\n' + (o.vPars || '') + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vert || ''))
       .replace('#include <project_vertex>', o.project || '#include <project_vertex>').replace('#include <fog_vertex>', 'vW=cameraPosition+(vec4(mvPosition.xyz,0.)*viewMatrix).xyz;\n' + (o.vEnd || ''));
     let f = sh.fragmentShader; const C = THREE.ShaderChunk;
     f = f.replace('#include <lights_fragment_begin>', C.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); directLight.color*=cloudShade(vW);').replace('getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] )', SOFT.on ? 'softSun( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, vDirectionalShadowCoord[ i ] )' : 'getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] )'));
-    if (SOFT.on) f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + PCSS);
+    if (SOFT.on) f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + PCSS());
     if (o.flatBack) f = f.replace('#include <normal_fragment_begin>', C.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'));
     f = f.replace('#include <fog_fragment>', (o.pre || '') + 'gl_FragColor.rgb=air(gl_FragColor.rgb,vW);\n' + (o.end || ''));
     if (o.map) f = f.replace('#include <map_fragment>', (o.keepMap ? '#include <map_fragment>\n' : '') + o.map);
@@ -44,7 +44,7 @@ export function patch(mat, key, o = {}) {
     if (o.normal) f = f.replace('#include <normal_fragment_maps>', o.normal);
     if (o.emis) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + o.emis);
     if (o.phys) f = f.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n' + o.phys);
-    sh.fragmentShader = 'varying vec3 vW;\n' + GLSL + (o.fPars || '') + '\n' + f;
+    sh.fragmentShader = 'varying vec3 vW; uniform float uSSS;\n' + GLSL + (o.fPars || '') + '\n' + f;
   };
   return mat;
 }
@@ -111,7 +111,7 @@ void main(){ vec3 d=normalize(vD); float y=max(d.y,0.); float sa=acos(clamp(dot(
     this.dome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), dome(false)); this.dome.frustumCulled = false; this.dome.renderOrder = 5;
     this.envScene = new THREE.Scene(); const ed = new THREE.Mesh(new THREE.SphereGeometry(5, 48, 32), dome(true)); ed.frustumCulled = false; this.envScene.add(ed);
     this.pm = new THREE.PMREMGenerator(renderer); this.env = null;
-    this.sun = new THREE.DirectionalLight(0xffffff, 1); this.sun.castShadow = true; this.sun.shadow.mapSize.set(q.shadow, q.shadow); this.sun.shadow.bias = -.0004; this.sun.shadow.normalBias = .05; const c = this.sun.shadow.camera, R = this.R = q.shadowR; SOFT.on = q.soft; SOFT.span.value = R * 2; c.left = c.bottom = -R; c.right = c.top = R; c.near = 1; c.far = 700; this.sun.shadow.radius = 2.5;
+    this.sun = new THREE.DirectionalLight(0xffffff, 1); this.sun.castShadow = true; this.sun.shadow.mapSize.set(q.shadow, q.shadow); this.sun.shadow.bias = -.0004; this.sun.shadow.normalBias = .05; const c = this.sun.shadow.camera, R = this.R = q.shadowR; SOFT.on = q.soft; [SOFT.a, SOFT.b] = q.taps || [5, 9]; SOFT.span.value = R * 2; c.left = c.bottom = -R; c.right = c.top = R; c.near = 1; c.far = 700; this.sun.shadow.radius = 2.5;
     this.fill = new THREE.HemisphereLight(0xffffff, 0x445533, .1);
     // rain: long thin streaks in a box that follows the camera
     const n = q.rain, off = new Float32Array(n * 4), rr = this.rand; for (let i = 0; i < n * 4; i++) off[i] = rr(); const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('o', new THREE.InstancedBufferAttribute(off, 4)); g.instanceCount = n;
