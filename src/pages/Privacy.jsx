@@ -16,6 +16,7 @@ export default function Privacy() {
     <h2>2. Data stored in your browser</h2>
     <p>The site stores small amounts of non-personal data in your browser, for example cached anime listings (to load pages faster) and display preferences. You can clear this at any time in your browser settings.</p>
 
+    <p>We use Google Tag Manager to load measurement and advertising tags. We may also show banners from other advertising networks, which can use cookies or similar technology to deliver and measure their ads.</p>
     <h2>3. Cookies and advertising</h2>
     <p>We use Google AdSense to display advertisements, which helps keep AnimeLive free. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
     <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to AnimeLive and/or other sites on the Internet. Google may also use identifiers such as the IP address and device information for ad delivery, measurement and fraud prevention.</p>

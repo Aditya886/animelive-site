@@ -1,10 +1,10 @@
-// Ads only for engaged visitors: banners appear after 30 minutes of active time on AnimeLive.
+// Ads only for engaged visitors: banners appear after ADS_AFTER_MINUTES (config.js) of active time on AnimeLive.
 // Active = the tab is visible and the visitor touched/scrolled/typed in the last 2 minutes, or music is playing.
 // Time adds up across visits (saved on this device). Google's ad script is loaded only after that.
 import { useEffect, useState } from 'react';
-import { ADSENSE_CLIENT } from './config';
+import { ADSENSE_CLIENT, ADS_AFTER_MINUTES } from './config';
 
-export const NEED_SECONDS = 30 * 60;
+export const NEED_SECONDS = ADS_AFTER_MINUTES * 60;
 const K = 'al:active', STEP = 5;
 let secs = 0, lastInput = Date.now(), loaded = false;
 try { secs = +localStorage.getItem(K) || 0; } catch { /* storage off */ }

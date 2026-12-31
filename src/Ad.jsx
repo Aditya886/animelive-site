@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ADSENSE_CLIENT, ADS } from './config';
+import { ADSENSE_CLIENT, ADS, ADSTERRA, ADS_AFTER_MINUTES } from './config';
 import { useAdsOn } from './adgate';
 
 // One Google ad slot. Shows nothing until ADSENSE_CLIENT and that slot's id are set in config.js.
@@ -13,6 +13,20 @@ const FORMAT = {
   article: { 'data-ad-format': 'fluid', 'data-ad-layout': 'in-article' },
   feed: { 'data-ad-format': 'fluid', 'data-ad-layout-key': ADS.feedLayoutKey }
 };
+
+// Second network: one Adsterra banner inside its own locked frame, so it can't redirect the page or open pop-ups by itself.
+const isKey = k => /^[a-z0-9]{16,64}$/i.test(k || ''), isHost = h => /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(h || '');
+function pickBanner(slot) {
+  if (!isHost(ADSTERRA.host)) return null;
+  const phone = innerWidth < 768;
+  const opts = [/^detail/.test(slot) && [ADSTERRA.box, 300, 250], phone ? [ADSTERRA.mobile, 320, 50] : [ADSTERRA.wide, 728, 90], [ADSTERRA.box, 300, 250]].filter(o => o && isKey(o[0]));
+  return opts[0] || null;
+}
+function Partner({ banner: [key, w, h], cls }) {
+  const doc = `<!doctype html><style>body{margin:0;overflow:hidden}</style><script>atOptions={key:'${key}',format:'iframe',height:${h},width:${w},params:{}}</script><script src="https://${ADSTERRA.host}/${key}/invoke.js"></script>`;
+  return (<aside className={cls} aria-label="Advertisement"><span className="adl">Advertisement</span>
+    <iframe title="Advertisement" srcDoc={doc} width={w} height={h} loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style={{ border: 0, display: 'block', margin: '0 auto', maxWidth: '100%' }} /></aside>);
+}
 
 export default function Ad({ slot, kind = 'banner', className = '' }) {
   const id = ADS[slot], box = useRef(), on = useAdsOn();
@@ -30,8 +44,10 @@ export default function Ad({ slot, kind = 'banner', className = '' }) {
     return () => o.disconnect();
   }, [live]);
   const cls = `adw ad-${kind} ${className}`;
+  const partner = on && !id && slot !== 'homeFeed' ? pickBanner(slot) : null;
+  if (partner) return <Partner banner={partner} cls={cls} />;
   if (!live) return import.meta.env.DEV
-    ? <aside className={cls + ' adph'} aria-hidden="true"><span className="adl">Advertisement</span><div>Banner “{slot}”: shows after 30 active minutes once its id is set in src/config.js</div></aside>
+    ? <aside className={cls + ' adph'} aria-hidden="true"><span className="adl">Advertisement</span><div>Banner “{slot}”: shows after {ADS_AFTER_MINUTES} active minutes once an ad id is set in src/config.js</div></aside>
     : null;
   return (
     <aside className={cls} ref={box} aria-label="Advertisement">

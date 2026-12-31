@@ -26,3 +26,19 @@ export const ADS = {
 // served resized and as WebP/AVIF from animelive.cc/cdn-cgi/image/. Turn on only after enabling it in the Cloudflare
 // dashboard: Images > Transformations > animelive.cc > Enable. If it ever fails, the original picture loads instead.
 export const IMG_CDN = false;
+
+// ===== WHEN ADS APPEAR =====
+// Minutes of active time before any banner shows (adds up across visits). 0 = straight away.
+export const ADS_AFTER_MINUTES = 30;
+
+// ===== SECOND AD NETWORK (Adsterra display banners) =====
+// Used only in places where no AdSense slot id is set above, so the two never compete for the same spot.
+// In Adsterra: Websites > animelive.cc > create "Banner 728x90", "Banner 320x50" and "Banner 300x250" (banners only; no
+// Popunder, Social Bar or Smartlink, and leave "Boost CPM" off). From each code copy the 'key' value, and the domain in front of
+// "/<key>/invoke.js" as host. Empty = off.
+export const ADSTERRA = {
+  host: '',          // e.g. 'www.example-ad-domain.com'
+  wide: '',          // key of the 728x90 banner (tablets and computers)
+  mobile: '',        // key of the 320x50 banner (phones)
+  box: '',           // key of the 300x250 banner (detail pages)
+};
