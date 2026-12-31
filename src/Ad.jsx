@@ -7,7 +7,7 @@ import { useAdsOn } from './adgate';
 // - Space is reserved up front and collapses if Google has no ad to show.
 // - Always labelled "Advertisement" (AdSense policy: ads must not be mistaken for site content).
 // kind: 'banner' (responsive display), 'article' (in-article), 'feed' (in-feed, blends into a card grid)
-// Banners only, and only after 30 active minutes (see adgate.js).
+// Banners only, and only after ADS_AFTER_MINUTES active minutes (config.js, adgate.js).
 const FORMAT = {
   banner: { 'data-ad-format': 'auto', 'data-full-width-responsive': 'true' },
   article: { 'data-ad-format': 'fluid', 'data-ad-layout': 'in-article' },

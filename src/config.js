@@ -29,7 +29,7 @@ export const IMG_CDN = false;
 
 // ===== WHEN ADS APPEAR =====
 // Minutes of active time before any banner shows (adds up across visits). 0 = straight away.
-export const ADS_AFTER_MINUTES = 30;
+export const ADS_AFTER_MINUTES = 3;
 
 // ===== SECOND AD NETWORK (Adsterra display banners) =====
 // Used only in places where no AdSense slot id is set above, so the two never compete for the same spot.
