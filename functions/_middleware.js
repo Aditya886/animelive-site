@@ -46,7 +46,7 @@ export async function onRequest(ctx) {
   let rw = new HTMLRewriter()
     .on('title', { element: e => e.setInnerContent(meta.title) })
     .on(...setAttr('meta[name="description"]', meta.desc))
-    .on(...setAttr('meta[name="keywords"]', [...new Set((meta.k || []).filter(Boolean).map(x => String(x).toLowerCase()))].join(', ') || 'anime, manga, comics, cartoons, movies'))
+    .on(...setAttr('meta[name="keywords"]', [...new Set((meta.k || []).filter(Boolean).map(x => String(x).toLowerCase()))].join(', ') || 'anime, manga, comics, movies'))
     .on(...setAttr('meta[name="robots"]', meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'))
     .on(...setAttr('meta[name="googlebot"]', meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'))
     .on('script[type="application/ld+json"]', { element: e => e.remove() })

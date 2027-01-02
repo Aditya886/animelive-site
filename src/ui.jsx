@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { toggle, useMyList } from './mylist';
 import { Link } from 'react-router-dom';
 import { gql, name } from './api';
@@ -16,8 +16,18 @@ export function useGql(query, vars, deps = []) {
   return s;
 }
 const ssrFallback = () => { const x = typeof window !== 'undefined' && window.__SSR; return x && x.html && x.path === location.pathname ? x.html : ''; };
+const NoData = () => <p className="mut">Could not load data right now. Please refresh in a minute.</p>;
+// Shown once per page, and without its heading when the page already has one.
+function Fallback() {
+  const ref = useRef(null), [again, setAgain] = useState(false), html = ssrFallback();
+  useLayoutEffect(() => { const el = ref.current; if (!el) return;
+    if (document.querySelector('.ssrfb') !== el) { setAgain(true); return; }
+    el.querySelector('nav')?.remove();
+    if ([...document.querySelectorAll('h1')].some(h => !el.contains(h))) el.querySelector('h1')?.remove(); }, []);
+  return html && !again ? <div ref={ref} className="ssrfb" dangerouslySetInnerHTML={{ __html: html }} /> : <NoData />;
+}
 export const Msg = ({ s, children }) => s.loading ? <div className="skels"><i /><i /><i /><i /><i /><i /></div>
-  : s.error ? (ssrFallback() ? <div className="ssrfb" dangerouslySetInnerHTML={{ __html: ssrFallback() }} /> : <p className="mut">Could not load data right now. Please refresh in a minute.</p>) : children();
+  : s.error ? <Fallback /> : children();
 // Turns an anime's cover color into a vivid, readable accent and picks text color to sit on it.
 export function palette(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
