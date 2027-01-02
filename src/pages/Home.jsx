@@ -6,6 +6,7 @@ import { mpath } from '../manga';
 import { useManga } from './Manga';
 // Below-the-fold rails load separately, so the first screen needs less code.
 const MovieRail = lazy(() => import('./Movies').then(m => ({ default: m.MovieRail })));
+const GuideRowL = lazy(() => import('./Guides').then(m => ({ default: m.GuideRow }))), GuideRow = () => <Suspense fallback={<div className="railph" />}><GuideRowL /></Suspense>;
 const Explore = lazy(() => import('./Sections').then(m => ({ default: m.Explore })));
 import { Card, Logo, Msg, Ranked, Rv, Wide, useGql, useTheme, useTitle } from '../ui';
 import { px, pxSet } from '../img';
@@ -157,6 +158,7 @@ export default function Home() {
         <aside className="schedcol" aria-label="Airing schedule"><Schedule /></aside>
         <section className="listcol"><Discover D={D} tr={tr} season={se[0] + se.slice(1).toLowerCase()} year={d0.getFullYear()} /></section>
       </div>
+      <GuideRow />
       <Suspense fallback={<div className="railph" />}><MovieRail /></Suspense>
       <MangaRail />
       <Ad slot="homeBanner" />

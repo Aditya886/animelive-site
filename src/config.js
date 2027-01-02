@@ -20,6 +20,7 @@ export const ADS = {
   detailA: '',        // In-article ad on the anime page, between "Where to watch" and "Characters"
   detailB: '',        // Display ad on the anime page, between "Characters" and "More like this"
   browse: '',         // Display ad at the bottom of genre / search result pages
+  guide: '',          // Display ad at the end of each guide (your best page for ads)
 };
 
 // Cloudflare Image Transformations (free plan: 5,000 unique resizes a month). When true, AniList/Kitsu pictures are

@@ -5,6 +5,7 @@ import { LISTS } from '../movies';
 import { Rv, useTheme, useTitle } from '../ui';
 
 export const SECTIONS = [
+  { to: '/guides', n: 'Guides', d: 'Our own articles: release times in India, sub or dub, how to read manga, and how our games are made.', k: 'Read' },
   { to: '/schedule', n: 'Anime airing schedule', d: "Which anime episodes air today and this week, in your own time zone, with countdowns.", k: 'Anime' },
   { to: '/', n: 'Trending anime', d: 'The anime everyone is watching right now, ranked.', k: 'Anime' },
   { to: '/search', n: 'Search anime', d: 'Find any anime and see where to watch it legally in Hindi and English.', k: 'Anime' },
@@ -47,6 +48,6 @@ export default function Sections() {
     <h2>Comics by publisher</h2><p className="links">{Object.entries(CATS).map(([k, v]) => <Link key={k} to={`/comics?tab=${k}`}>{v.name} comics</Link>)}</p>
     <h2>Movies</h2><p className="links"><Link to="/movies">Upcoming movies</Link><Link to="/movies?tab=recent">Recently released</Link>{Object.entries(LISTS).map(([k, v]) => <Link key={k} to={`/movies?tab=${k}`}>{v.label} movies</Link>)}</p>
     <h2>Free comics</h2><p className="links"><Link to="/read/pc">Pepper&amp;Carrot</Link>{SERIES.map(s => <Link key={s.slug} to={`/read/s/${s.slug}`}>{s.title}</Link>)}</p>
-    <h2>About</h2><p className="links"><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></p>
+    <h2>About</h2><p className="links"><Link to="/about">About us</Link><Link to="/contact">Contact</Link><Link to="/editorial-policy">How we work</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></p>
   </div>);
 }

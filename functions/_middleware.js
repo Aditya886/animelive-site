@@ -1,12 +1,13 @@
 // Adds per-page SEO (title, description, canonical, social tags, structured data and readable content)
 // to the HTML before it reaches Google or a visitor. React then takes over as usual.
 import { SITE, esc, graph, pageMeta } from '../lib/seo.js';
+import { lean } from '../src/site.js';
 
 
 // Every address the site has. Anything else gets a real 404 (not a copy of the home page).
 const KNOWN = [/^\/$/, /^\/anime\/\d+$/, /^\/quiz$/, /^\/manga$/, /^\/manga\/genre\/[^/]+$/, /^\/manga\/k\/[^/]+$/, /^\/manga\/\d+$/, /^\/watch-free$/, /^\/cartoons$/, /^\/cartoons\/\d+$/, /^\/countdown$/, /^\/schedule$/, /^\/games(\/(animelive-horizon|hollow-comet))?$/,
   /^\/my-list$/, /^\/movies$/, /^\/movies\/[^/]+$/, /^\/comics$/, /^\/comics\/w\/[^/]+\/[^/]+$/, /^\/comics\/[^/]+$/, /^\/read$/, /^\/read\/pc$/, /^\/read\/pc\/\d+$/, /^\/read\/s\/[^/]+$/, /^\/read\/s\/[^/]+\/[^/]+$/,
-  /^\/read\/[^/]+$/, /^\/genre\/[^/]+$/, /^\/search$/, /^\/vlogs$/, /^\/vlogs\/[^/]+$/, /^\/music(\/.*)?$/, /^\/sections$/, /^\/about$/, /^\/privacy$/, /^\/terms$/, /^\/index\.html$/];
+  /^\/read\/[^/]+$/, /^\/genre\/[^/]+$/, /^\/search$/, /^\/vlogs$/, /^\/vlogs\/[^/]+$/, /^\/music(\/.*)?$/, /^\/sections$/, /^\/about$/, /^\/contact$/, /^\/editorial-policy$/, /^\/guides(\/[a-z0-9-]+)?$/, /^\/privacy$/, /^\/terms$/, /^\/index\.html$/];
 
 export async function onRequest(ctx) {
   const { request, next } = ctx, url = new URL(request.url);
@@ -32,9 +33,11 @@ export async function onRequest(ctx) {
   try { meta = await Promise.race([pageMeta(path), new Promise(r => setTimeout(() => r(null), 4000))]); } catch { meta = null; }
   if (meta?.gone) return noindex(res, 404);
   if (meta?.soft || path === '/search') return noindex(res); // a title with no details anywhere, or search results: not for Google's index
+  if (lean(path) && (!meta || meta.retry)) return noindex(res);
   if (!meta || meta.retry) { // details briefly unavailable: keep the page indexable, pointing to itself (never to the home page), and don't cache it
     const out = new HTMLRewriter().on('link[rel="canonical"]', { element: e => e.setAttribute('href', SITE + (path === '/' ? '/' : path)) }).transform(res);
     const h = new Headers(out.headers); h.set('cache-control', 'no-store'); return new Response(out.body, { status: out.status, headers: h }); }
+  if (lean(path)) meta.noindex = true;
   const canon = SITE + (meta.canonical || (path === '/' ? '/' : path)), img = meta.img || SITE + '/og-image.jpg';
   const ld = JSON.stringify(graph(path, meta)).replace(/</g, '\\u003c');
   const setAttr = (sel, v) => [sel, { element: e => e.setAttribute('content', v) }];
@@ -52,7 +55,7 @@ export async function onRequest(ctx) {
     .on(...setAttr('meta[name="twitter:image"]', img))
     .on('link[rel="canonical"]', { element: e => e.setAttribute('href', canon) })
     .on('head', { element: e => e.append(`<meta property="og:image:alt" content="${esc(meta.h1 + ' – AnimeLive')}"><meta name="twitter:title" content="${esc(meta.title)}"><meta name="twitter:description" content="${esc(meta.desc)}"><script type="application/ld+json">${ld}</script>`, { html: true }) })
-    .on('div#root', { element: e => e.setInnerContent(`<main data-ssr="1" style="max-width:860px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#cfd6e4;line-height:1.6"><nav><a href="/">AnimeLive</a> · <a href="/watch-free">Watch free</a> · <a href="/cartoons">Cartoons</a> · <a href="/vlogs">Vlogs</a> · <a href="/manga">Manga</a> · <a href="/comics">Comics</a> · <a href="/movies">Movies</a> · <a href="/read">Free comics</a> · <a href="/countdown">Countdown</a></nav><h1>${esc(meta.h1)}</h1>${meta.img ? `<img src="${esc(meta.img)}" alt="${esc(meta.h1)}" width="230" style="max-width:40%;float:right;margin:0 0 12px 16px;border-radius:12px">` : ''}${meta.body}</main>`, { html: true }) });
+    .on('div#root', { element: e => e.setInnerContent(`<main data-ssr="1" style="max-width:860px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#cfd6e4;line-height:1.6"><nav><a href="/">AnimeLive</a> · <a href="/guides">Guides</a> · <a href="/games">Games</a> · <a href="/watch-free">Watch free</a> · <a href="/cartoons">Cartoons</a> · <a href="/vlogs">Vlogs</a> · <a href="/manga">Manga</a> · <a href="/comics">Comics</a> · <a href="/movies">Movies</a> · <a href="/read">Free comics</a> · <a href="/countdown">Countdown</a></nav><h1>${esc(meta.h1)}</h1>${meta.img ? `<img src="${esc(meta.img)}" alt="${esc(meta.h1)}" width="230" style="max-width:40%;float:right;margin:0 0 12px 16px;border-radius:12px">` : ''}${meta.body}</main>`, { html: true }) });
   const out = rw.transform(res);
   const h = new Headers(out.headers); h.set('cache-control', 'public, max-age=0, must-revalidate');
   return new Response(out.body, { status: out.status, headers: h });

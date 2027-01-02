@@ -1,19 +1,16 @@
 import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../config';
+import { ABOUT, CONTACT, POLICY } from '../seo-content';
+import { AUTHOR } from '../site';
 import { useTheme, useTitle } from '../ui';
+// The words live in seo-content.js, so visitors and Google read the same text.
+const mail = t => t.split(CONTACT_EMAIL).flatMap((x, i) => i ? [<a key={i} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, x] : [x]);
+const Lead = ({ x }) => { const i = x.indexOf(':'); return i > 0 && i < 20 ? <p><strong>{x.slice(0, i)}.</strong> {x.slice(i + 2).replace(/^./, c => c.toUpperCase())}</p> : <p>{mail(x)}</p>; };
 export default function About() {
-  useTheme();
-  useTitle('About AnimeLive & Contact', 'AnimeLive is a free anime airing schedule, trending list and where-to-watch guide. Learn what we do and how to contact us.');
-  return (<div className="prose">
-    <h1>About AnimeLive</h1>
-    <p>AnimeLive helps anime fans keep track of what is airing and where to watch it legally. Every day we show the airing schedule in your own time zone, what is trending, the season's new shows, top-rated series, upcoming releases and films.</p>
-    <h2>What you will find here</h2>
-    <p>Each anime has its own page with a synopsis, genres, score, characters, related titles and a “Where to watch” guide. That guide points to licensed streaming services and official sources, grouped by language such as Hindi and English where available. We also publish a character quiz for fun.</p>
-    <h2>Our approach</h2>
-    <p>AnimeLive does not host, stream or distribute video, and we do not link to unlicensed copies. We want to send viewers to the services that support the creators and studios behind the shows they love.</p>
-    <p>Anime information and images are supplied by <a href="https://anilist.co" rel="noopener noreferrer">AniList</a>. Titles, artwork and trademarks belong to their respective owners, and AnimeLive is not affiliated with or endorsed by AniList or any streaming service.</p>
-    <h2>Contact</h2>
-    <p>Questions, corrections, partnership enquiries or copyright concerns: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We aim to reply within a few business days.</p>
-    <p className="note">See also our <Link to="/privacy">Privacy Policy</Link> and <Link to="/terms">Terms &amp; Disclaimer</Link>.</p>
-  </div>);
+  useTheme(); useTitle('About AnimeLive', 'Who makes AnimeLive, what we write and build, and how we treat copyright.');
+  return (<div className="prose"><h1>About AnimeLive</h1>{AUTHOR && <p>AnimeLive is made by <strong>{AUTHOR}</strong>.</p>}{ABOUT.map(x => <p key={x}>{x}</p>)}
+    <h2>Start here</h2><p><Link to="/guides">Read our guides</Link>, <Link to="/schedule">see what airs this week</Link> or <Link to="/games">play our games</Link>.</p>
+    <h2>More about us</h2><p>Read <Link to="/editorial-policy">how we work</Link>, or <Link to="/contact">get in touch</Link>. Our <Link to="/privacy">Privacy Policy</Link> and <Link to="/terms">Terms</Link> explain the legal side.</p></div>);
 }
+export function Contact() { useTheme(); useTitle('Contact AnimeLive', 'How to reach AnimeLive about corrections, copyright, partnerships or a problem with the site.'); return <div className="prose"><h1>Contact</h1>{CONTACT.map(x => <Lead key={x} x={x} />)}</div>; }
+export function Policy() { useTheme(); useTitle('How We Write and Check Our Guides | AnimeLive', 'Who writes AnimeLive, how guides are checked and corrected, and how adverts are kept separate.'); return <div className="prose"><h1>How we work</h1>{POLICY.map(x => <Lead key={x} x={x} />)}<p>Questions? <Link to="/contact">Contact us</Link>.</p></div>; }

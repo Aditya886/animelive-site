@@ -20,6 +20,7 @@ const Sections = lazy(() => import('./pages/Sections'));
 const WatchFree = lazy(() => import('./pages/WatchFree'));
 const Vlogs = lazy(() => import('./pages/Vlogs'));
 const Games = lazy(() => import('./pages/Games')), RaceGame = lazy(() => import('./pages/RaceGame')), SpellShow = lazy(() => import('./pages/SpellShow'));
+const Guides = lazy(() => import('./pages/Guides')), Guide = lazy(() => import('./pages/Guides').then(m => ({ default: m.Guide }))), Contact = lazy(() => import('./pages/About').then(m => ({ default: m.Contact }))), Policy = lazy(() => import('./pages/About').then(m => ({ default: m.Policy })));
 const Schedule = lazy(() => import('./pages/Schedule'));
 const Music = lazy(() => import('./pages/Music'));
 import { SeoAbout } from './SeoAbout';
@@ -48,7 +49,7 @@ function Atmos() {
   </>);
 }
 
-const MORE = [['/schedule', 'Anime schedule'], ['/games', 'Games'], ['/music', 'Music'], ['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
+const MORE = [['/schedule', 'Anime schedule'], ['/guides', 'Guides'], ['/games', 'Games'], ['/music', 'Music'], ['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
 function MoreMenu() {
   const [open, setOpen] = useState(false), box = useRef(), { pathname } = useLocation(), n = useMyList().length;
   const active = MORE.some(([to]) => pathname.startsWith(to)) || pathname.startsWith('/my-list');
@@ -120,6 +121,10 @@ export default function App() {
         <Route path="/vlogs/:cat" element={<Vlogs />} />
         <Route path="/sections" element={<Sections />} />
         <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/editorial-policy" element={<Policy />} />
+        <Route path="/guides" element={<Guides />} />
+        <Route path="/guides/:slug" element={<Guide />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<p>Page not found. <Link to="/">Back to the schedule</Link></p>} />
@@ -132,13 +137,13 @@ export default function App() {
         <div className="flogo"><img className="lgi" src="/logo-round-128.png" width="96" height="96" alt="" /><b className="lt">Anime<span>Live</span></b></div>
         <div className="fgrid">
           <div className="fabout">
-            <p>AnimeLive is your free daily guide to anime, manga, comics, cartoons and movies. See today&rsquo;s anime schedule in your own time zone, count down to new episodes, and watch official Hindi dubbed anime, cartoons and top YouTube vlogs right here, free and legal.</p>
-            <p className="fbadges"><span>Free</span><span>Official</span><span>Legal</span><span>No sign-up</span></p>
+            <p>AnimeLive is your free daily guide to anime, manga, comics, cartoons and movies. See today&rsquo;s anime schedule in your own time zone, count down to new episodes, read our own guides, play our free games, and find official places to watch.</p>
+            <p className="fbadges"><span>Free</span><span>Original guides</span><span>Own games</span><span>No sign-up</span></p>
             <p className="fpop"><b>Popular:</b> <Link to="/watch-free">Hindi dubbed anime</Link><Link to="/">Anime schedule today</Link><Link to="/cartoons">Cartoons in Hindi</Link><Link to="/vlogs/food">Food vlogs</Link><Link to="/movies">Upcoming movies</Link><Link to="/manga">Manhwa</Link><Link to="/read">Free comics</Link></p>
           </div>
           <div><h4>Watch &amp; listen</h4><Link to="/schedule">Anime schedule</Link><Link to="/music">Music</Link><Link to="/games">Games</Link><Link to="/watch-free">Watch anime free</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>
-          <div><h4>Read &amp; more</h4><Link to="/manga">Manga</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link><Link to="/my-list">My List</Link></div>
-          <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About &amp; contact</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
+          <div><h4>Read &amp; more</h4><Link to="/guides">Guides</Link><Link to="/manga">Manga</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link><Link to="/my-list">My List</Link></div>
+          <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About us</Link><Link to="/contact">Contact</Link><Link to="/editorial-policy">How we work</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>
         <p className="note">AnimeLive is an independent fan site. We do not host or stream any video. All titles and images belong to their respective owners.</p>
         <p className="note">&copy; {new Date().getFullYear()} AnimeLive &middot; Anime information provided by <a href="https://anilist.co" rel="noopener noreferrer">AniList</a>.</p>

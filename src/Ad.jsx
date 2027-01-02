@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ADSENSE_CLIENT, ADS, ADSTERRA, ADS_AFTER_MINUTES } from './config';
+import { useLocation } from 'react-router-dom';
 import { useAdsOn } from './adgate';
+import { adPage } from './site';
 
 // One Google ad slot. Shows nothing until ADSENSE_CLIENT and that slot's id are set in config.js.
 // - Loads lazily: the ad is only requested when it is about to scroll into view (faster page, better ad viewability).
@@ -29,7 +31,7 @@ function Partner({ banner: [key, w, h], cls }) {
 }
 
 export default function Ad({ slot, kind = 'banner', className = '' }) {
-  const id = ADS[slot], box = useRef(), on = useAdsOn();
+  const id = ADS[slot], box = useRef(), { pathname } = useLocation(), on = useAdsOn() && adPage(pathname.replace(/\/+$/, '') || '/');
   kind = 'banner';
   const live = !!(on && ADSENSE_CLIENT && id);
   useEffect(() => {
@@ -46,7 +48,7 @@ export default function Ad({ slot, kind = 'banner', className = '' }) {
   const cls = `adw ad-${kind} ${className}`;
   const partner = on && !id && slot !== 'homeFeed' ? pickBanner(slot) : null;
   if (partner) return <Partner banner={partner} cls={cls} />;
-  if (!live) return import.meta.env.DEV
+  if (!live) return import.meta.env.DEV && adPage(pathname)
     ? <aside className={cls + ' adph'} aria-hidden="true"><span className="adl">Advertisement</span><div>Banner “{slot}”: shows after {ADS_AFTER_MINUTES} active minutes once an ad id is set in src/config.js</div></aside>
     : null;
   return (
