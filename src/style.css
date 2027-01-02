@@ -655,3 +655,4 @@ body.has-dock{padding-bottom:150px}
 .mbg{grid-area:bg;margin:0;font-size:.85rem;color:#a9b3c2;text-align:center}.mbg a{color:#9fe9d3;font-weight:600}.mdock.mini .mbg{display:none}
 @media (pointer:fine){.mbg{display:none}}
 .pipnote{margin:10px 0 0;font-size:.9rem;color:#b9c0cf}@media (pointer:fine){.pipnote{display:none}}
+@media (max-height:520px) and (orientation:landscape){.ytbox{width:min(100%,calc((100dvh - 150px)*16/9))!important;min-width:min(100%,430px)}.pipnote{margin-top:6px;font-size:.82rem}}

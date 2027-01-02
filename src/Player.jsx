@@ -77,7 +77,7 @@ export default function Player({ v, onClose }) {
       <div className="ytbar"><span><b>{nice(v.t)}</b>{v.list && <small className="mut">Full series: tap the playlist button in the player to pick an episode</small>}</span>
         <span><button className={'btn amt' + (amb ? ' on' : '')} onClick={toggle} aria-pressed={amb} title="Ambient light">✦ Ambient {amb ? 'on' : 'off'}</button><a className="btn" href={yt} target="_blank" rel="noopener noreferrer">Open on YouTube</a><button className="btn p" onClick={onClose}>✕ Close</button></span></div>
       {/* picture-in-picture belongs to the phone's browser; YouTube allows it without Premium for everything except music */}
-      <p className="pipnote">Small window while you use other apps: {/iPhone|iPad/.test(navigator.userAgent) ? 'go full screen, then tap the picture-in-picture button.' : 'go full screen, then press Home.'} Works in most phone browsers.</p>
+      <p className="pipnote">Small window while you use other apps: {/iPhone|iPad/.test(navigator.userAgent) ? 'go full screen, then tap the picture-in-picture button.' : 'go full screen, then press Home.'} It depends on your phone’s browser.</p>
     </div>
   </div>, document.body);
 }
