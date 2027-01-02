@@ -138,7 +138,7 @@ function Dock({ api: m, frame, src }) {
         <button className="ib" onClick={m.close} title="Close player" aria-label="Close player">✕</button>
       </div>
       <p className="mbg">Screen off? <a href={`https://music.youtube.com/watch?v=${m.cur.id}`} target="_blank" rel="noopener noreferrer" onClick={m.pause}>Open in YouTube Music</a> <span>(needs Premium)</span></p>
-      <p className="mprem">Short ads before some songs come from YouTube and pay the artists. <a href="https://www.youtube.com/premium" target="_blank" rel="noopener noreferrer">YouTube Premium</a> removes them here too.</p>
+      <p className="mprem">Short ads before some songs come from YouTube and pay the artists. <a href="https://www.youtube.com/premium" target="_blank" rel="noopener noreferrer">YouTube Premium</a> removes them in YouTube’s own apps.</p>
     </div>
   </div>);
 }

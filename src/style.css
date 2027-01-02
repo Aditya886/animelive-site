@@ -654,3 +654,4 @@ body.has-dock{padding-bottom:150px}
 .gtab{overflow-x:auto;margin:6px 0 22px}.gtab table{border-collapse:collapse;width:100%;font-size:.98rem;min-width:430px}.gtab th,.gtab td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--gb);vertical-align:top}.gtab th{color:var(--mut);font-weight:600}
 .mbg{grid-area:bg;margin:0;font-size:.85rem;color:#a9b3c2;text-align:center}.mbg a{color:#9fe9d3;font-weight:600}.mdock.mini .mbg{display:none}
 @media (pointer:fine){.mbg{display:none}}
+.pipnote{margin:10px 0 0;font-size:.9rem;color:#b9c0cf}@media (pointer:fine){.pipnote{display:none}}
