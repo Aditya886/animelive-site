@@ -55,6 +55,10 @@ export function MusicProvider({ children }) {
     return () => { removeEventListener('message', msg); clearInterval(ping); };
   }, [on, cmd]);
 
+  // Phones pause YouTube when you leave the page. If a song was playing, carry on from the same place when you come back.
+  useEffect(() => { if (!on) return; let was = false; const vis = () => { if (document.hidden) was = window.__alMusicPlaying; else if (was && !mini && matchMedia('(pointer:coarse)').matches) { was = false; setTimeout(() => cmd('playVideo'), 250); } };
+    document.addEventListener('visibilitychange', vis); return () => document.removeEventListener('visibilitychange', vis); }, [on, mini, cmd]);
+
   const api = {
     q, i, cur, on, playing, shuffle, repeat, t, dur, showQ, mini,
     playList(list, start = 0) { if (!list.length) return; const l = list.map(s => ({ id: s.id, t: s.t, ch: s.ch })); setQ(l); setI(start); setMini(false); if (on) { loadSong(l[start].id); if (mini) cmd('playVideo'); } else { ready.current = false; pending.current = null; setOn(true); } setPlaying(true); },
@@ -67,6 +71,7 @@ export function MusicProvider({ children }) {
     next: () => go(1), prev: () => { if (t > 4) cmd('seekTo', [0, true]); else go(-1); },
     seek(s) { cmd('seekTo', [s, true]); setT(s); },
     setShuffle, cycleRepeat: () => setRepeat(r => r === 'all' ? 'one' : r === 'one' ? 'off' : 'all'),
+    pause() { cmd('pauseVideo'); setPlaying(false); },
     setShowQ, minimise() { cmd('pauseVideo'); setPlaying(false); setMini(true); },
     close() { cmd('pauseVideo'); setOn(false); setPlaying(false); setMini(false); setShowQ(false); ready.current = false; },
   };
@@ -132,6 +137,7 @@ function Dock({ api: m, frame, src }) {
         <Link className="ib" to="/music" title="Music">♫</Link>
         <button className="ib" onClick={m.close} title="Close player" aria-label="Close player">✕</button>
       </div>
+      <p className="mbg">Screen off? <a href={`https://music.youtube.com/watch?v=${m.cur.id}`} target="_blank" rel="noopener noreferrer" onClick={m.pause}>Open in YouTube Music</a> <span>(needs Premium)</span></p>
       <p className="mprem">Short ads before some songs come from YouTube and pay the artists. <a href="https://www.youtube.com/premium" target="_blank" rel="noopener noreferrer">YouTube Premium</a> removes them here too.</p>
     </div>
   </div>);

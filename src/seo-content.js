@@ -4,14 +4,15 @@
 // p = intro paragraphs, q = common questions [question, answer].
 import { VCATS } from './vlogcats.js';
 
+import { GAMES_LIVE } from './site.js';
 export const ABOUT = ['AnimeLive is an independent website from India for people who like anime, manga and comics. It started with a simple annoyance: Japanese release times are hard to follow from here, and it is hard to tell which places to watch are legal.',
-  'We do three things. We show when episodes air, in your own time zone. We write guides that explain how anime and manga work, in plain language. And we build our own free games that run in the browser, with every car, road, tree and sound made by our own code.',
+  'We do three things. We show when episodes air, in your own time zone. We write guides that explain how anime and manga work, in plain language. ' + (GAMES_LIVE ? 'And we build' : 'And we are building') + ' our own free games that run in the browser, with every car, road, tree and sound made by our own code.',
   'AnimeLive does not upload or host episodes. Where a show can be watched, we point to the licensed service or play the rights holder\u2019s own official YouTube video. We do not link to unlicensed copies.',
   'Schedules, titles and cover pictures come from public anime databases, including AniList and Kitsu, and belong to their owners. The guides, the games and the design of the site are our own work. AnimeLive is not connected to or endorsed by any studio, publisher or streaming service.'];
 export const CONTACT = ['Write to cheeku99918@gmail.com. One person reads every message, and we aim to reply within a few working days.',
   'Found a mistake? Tell us the page and what is wrong. If you can, add a link that shows the right information, and we will correct it and change the date on the page.',
   'Copyright: if you own something shown here and did not agree to it, send the address of the page, what you own, and how to reach you. We remove it while we check.',
-  'Ideas, partnerships and bug reports for the games are welcome too. For a bug, please mention your phone or computer and your browser.'];
+  'Ideas, partnerships and bug reports are welcome too. For a bug, please mention your phone or computer and your browser.'];
 export const POLICY = ['Guides: each one starts from a question that fans really ask. Facts such as dates, episode counts and magazine names are checked before publishing, and the date at the top changes when we make a real correction. We may use software, including AI tools, to help draft and edit. A person reads, corrects and approves every guide before it goes online, and is responsible for it.',
   'Automatic pages: the schedule, countdowns and title pages are filled from public databases and update by themselves. They can contain mistakes from the source, so please tell us when you see one.',
   'Opinions: when we recommend a show, it is because we think it suits the reader described. Nobody pays to be on a list.',
@@ -150,7 +151,7 @@ const S = {
     h: 'All sections', p: ['Everything on AnimeLive in one place.'], q: [],
   },
   '/about': { t: 'About AnimeLive & Contact', d: 'AnimeLive is a free anime schedule, manga, comics, cartoons and movie guide that points to legal places to watch and read.', k: ['about animelive'], h: 'About AnimeLive', p: ABOUT, q: [] },
-  '/guides': { t: 'Anime & Manga Guides \u2013 Plain Answers for Fans in India | AnimeLive', d: 'Original guides by AnimeLive: anime release times in India, seasons and cours, sub or dub, how to read manga, what filler is, and how we build our games.', k: ['anime guide', 'anime for beginners', 'anime release time in india', 'what is a cour', 'sub or dub', 'how to read manga', 'shonen meaning', 'anime filler meaning'], h: 'Guides', p: ['Clear answers to the questions anime and manga fans ask most, written for AnimeLive with viewers in India in mind. We also write about how we build our own games.'], q: [] },
+  '/guides': { t: 'Anime & Manga Guides \u2013 Plain Answers for Fans in India | AnimeLive', d: 'Original guides by AnimeLive: anime release times in India, seasons and cours, sub or dub, how to read manga, what filler is, and more.', k: ['anime guide', 'anime for beginners', 'anime release time in india', 'what is a cour', 'sub or dub', 'how to read manga', 'shonen meaning', 'anime filler meaning'], h: 'Guides', p: ['Clear answers to the questions anime and manga fans ask most, written for AnimeLive with viewers in India in mind.'], q: [] },
   '/contact': { t: 'Contact AnimeLive', d: 'How to reach AnimeLive about corrections, copyright, partnerships or a problem with the site.', k: ['contact animelive'], h: 'Contact', p: CONTACT, q: [] },
   '/editorial-policy': { t: 'How We Write and Check Our Guides | AnimeLive', d: 'Who writes AnimeLive, how guides are checked and corrected, where our data comes from, and how adverts are kept separate.', k: [], h: 'How we work', p: POLICY, q: [] },
   '/privacy': { t: 'Privacy Policy | AnimeLive', d: 'How AnimeLive handles information, cookies and advertising.', k: [], h: 'Privacy Policy', p: [], q: [] },
@@ -212,6 +213,11 @@ const MORE = {
   '/comics': ['marvel comics', 'dc comics'],
 };
 for (const [p, k] of Object.entries(MORE)) if (S[p]) S[p].k = [...new Set([...k, ...S[p].k])];
+// Until the 3D games are live, their pages say so.
+if (!GAMES_LIVE) { const n = { noindex: true, q: [] };
+  Object.assign(S['/games'], n, { t: 'Games – Anime Quiz and 3D Games Coming Soon | AnimeLive', d: 'Play the anime quiz now. Our own 3D racing game and a fantasy ability scene are coming soon.', h: 'Games', p: ['You can play the anime quiz now. Our own 3D games, AnimeLive Horizon and Hollow Comet, are still being tested and will open here soon.'] });
+  Object.assign(S['/games/animelive-horizon'], n, { t: 'AnimeLive Horizon – Coming Soon', d: 'Our own 3D mountain racing game for the browser. Coming soon.', p: ['AnimeLive Horizon is our own 3D racing game on a Japanese mountain road. We are still testing it, and it will open here soon.'] });
+  Object.assign(S['/games/hollow-comet'], n, { t: 'Hollow Comet – Coming Soon', d: 'An interactive 3D fantasy ability scene. Coming soon.', p: ['Hollow Comet is an interactive 3D scene with an original character and ability. It will open here soon.'] }); }
 export const SEO = S;
 // Years in titles stay current on their own: "2026" means this year and "2027" next year.
 const yr = (v, Y) => typeof v === 'string' ? v.replace(/\b2027\b/g, '\u0000').replace(/\b2026\b/g, String(Y)).replace(/\u0000/g, String(Y + 1))

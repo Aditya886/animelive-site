@@ -1,8 +1,8 @@
 // Original guides written for AnimeLive. Shared by the server (Google reads them in the page HTML) and the site.
 // Blocks: 'text' = paragraph, ['h', heading], ['l', [items]], ['t', [[head], [row]...]], ['i', file, alt, caption].
 // Inline: [[/path|words]] makes a link, **words** makes bold. Edit freely: nothing else needs changing.
-import { AUTHOR } from './site.js';
-export const GUIDES = [
+import { AUTHOR, GAMES_OPEN } from './site.js';
+const ALL = [
   { slug: 'anime-release-time-in-india', cat: 'Watching', date: '2027-01-02', t: 'What time do new anime episodes come out in India?', d: 'How to turn a Japanese TV slot into Indian time, why some shows air at 25:30, and why the episode you want may arrive a day later than you expect.',
     b: ['Japan is three and a half hours ahead of India. Neither country changes its clocks in summer, so that gap is the same all year. If a show airs at 11:00 pm in Tokyo, it is 7:30 pm in Delhi, Mumbai or Chennai. Once you know that one number, most release times stop being confusing.',
       ['h', 'A quick conversion table'], ['t', [['Japan (JST)', 'India (IST)', 'Typical shows'], ['5:00 pm', '1:30 pm', 'Family shows on weekend afternoons'], ['9:30 am, Sunday', '6:00 am, Sunday', 'Long-running morning series'], ['11:00 pm', '7:30 pm', 'Popular action and drama'], ['12:30 am', '9:00 pm, the day before', 'Late-night anime'], ['1:30 am', '10:00 pm, the day before', 'Late-night anime']]],
@@ -90,7 +90,7 @@ export const GUIDES = [
       ['h', 'Give it three episodes'], 'Anime often spends its first episode on the world and its second on the cast. The third is where many shows reveal what they are about. If you are bored after three, stop. Nobody is marking you.',
       ['h', 'What to leave for later'], 'Long series such as One Piece, Naruto and Bleach are loved for good reasons, but they reward people who already know they enjoy the style. Shows that joke about other anime also land better once you have seen a few.', 'When you find one you like, save it to [[/my-list|My List]] to see when new episodes arrive. Not sure which audio to pick? Read [[/guides/sub-or-dub|sub or dub]]. And if you want to test what you have learned, there is a [[/quiz|character quiz]].'] },
 
-  { slug: 'making-animelive-horizon', cat: 'Behind the scenes', date: '2027-01-02', img: '/guides/horizon-race.webp', t: 'How we built a 3D racing game that runs in a browser tab', d: 'The real numbers behind AnimeLive Horizon: why version one was blurry, what we measured, and how a frame went from 22 to 13 milliseconds.',
+  { slug: 'making-animelive-horizon', game: true, cat: 'Behind the scenes', date: '2027-01-02', img: '/guides/horizon-race.webp', t: 'How we built a 3D racing game that runs in a browser tab', d: 'The real numbers behind AnimeLive Horizon: why version one was blurry, what we measured, and how a frame went from 22 to 13 milliseconds.',
     b: ['[[/games/animelive-horizon|AnimeLive Horizon]] is our own racing game. There is nothing to install: the car, the mountain road, the cherry trees and the weather are all created by code when you press Play. This is the story of how it nearly did not work.',
       ['i', '/guides/horizon-race.webp', 'The red Hayate RS behind rival cars on Hanakaze Pass, with cherry trees and mountains', 'A race on Hanakaze Pass, on the High setting.'],
       ['h', 'No downloaded models'], 'Most 3D games ship with gigabytes of models and textures. A web page cannot. So every surface is calculated. The asphalt is made of layered noise, with small stones, cracks and oil stains. The mountains come from a formula that folds noise into ridges. Trees are grown branch by branch, and the far ones are replaced by flat pictures of themselves, taken by the game while it loads.',
@@ -101,7 +101,7 @@ export const GUIDES = [
       ['i', '/guides/horizon-studio.webp', 'The car studio with both doors open, green paint and a carbon roof', 'The studio, where paint, finish, wheels and seats can be changed.'],
       ['h', 'What we would tell a beginner'], ['l', ['Measure before you optimise. We were sure the pixels were the problem. It was the shapes.', 'Fix the controls before the clouds.', 'Test at full screen. Problems that are invisible in a small window become obvious.']], 'If you like sound more than graphics, read [[/guides/engine-sound-from-maths|how we made the engine roar with maths]].'] },
 
-  { slug: 'engine-sound-from-maths', cat: 'Behind the scenes', date: '2027-01-02', t: 'How to make a V8 roar using only maths', d: 'Our first engine sounded like a toy. Here is what we changed, explained without equations: firing order, pipes, echoes and noise.',
+  { slug: 'engine-sound-from-maths', game: true, cat: 'Behind the scenes', date: '2027-01-02', t: 'How to make a V8 roar using only maths', d: 'Our first engine sounded like a toy. Here is what we changed, explained without equations: firing order, pipes, echoes and noise.',
     b: ['There is not a single recording in [[/games/animelive-horizon|AnimeLive Horizon]]. The engine, the tyres, the wind and the music are all calculated while you play. We did it that way so that every sound would be ours to use. It also meant learning why a real engine sounds the way it does.',
       ['h', 'Version one: a toy'], 'We began with a smooth tone that rose with the revs, plus a few electric whines. The first honest review was that it sounded like a children’s car. It was right. The pitch was correct and everything else was wrong.',
       ['h', 'An engine is a drum kit, not a flute'], 'An engine does not hum. It makes separate bangs, so quickly that you hear them as a note. In a V8 each cylinder fires once every two turns. At 3,000 turns a minute that is 200 bangs a second. At 6,000 it is 400.', 'If all the bangs were identical and evenly spaced, you would get a clean buzz. Real ones are not. So in our version each cylinder is a little louder or quieter than its neighbour, and each bang arrives a fraction early or late.',
@@ -120,6 +120,7 @@ export const GUIDES = [
       ['h', 'How we choose what goes in the library'], ['l', ['We use American titles from the 1940s and 1950s that are also hosted by the Digital Comic Museum, which only accepts books its volunteers believe are in the public domain, and comics that carry an open licence.', 'We show the publisher and the years with each series.', 'If a rights holder tells us something is wrong, we remove it while we look. The address is on the [[/contact|contact page]].']],
       ['h', 'A note on the old ones'], 'Comics from the 1940s carry the attitudes of their time, including stereotypes that are unpleasant to read now. We leave the pages as printed, because changing them would hide the history, but parents may want to look first.'] }
 ];
+export const GUIDES = ALL.filter(g => !g.game || GAMES_OPEN); // guides about the games wait until the games are live
 export const guide = slug => GUIDES.find(g => g.slug === slug);
 export const AUTHOR_NAME = AUTHOR || 'AnimeLive';
 const text = g => g.b.flatMap(x => typeof x === 'string' ? [x] : x[0] === 'h' ? [x[1]] : x[0] === 'i' ? [] : x[1].flat()).join(' ');

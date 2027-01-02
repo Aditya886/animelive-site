@@ -19,11 +19,12 @@ const Movies = lazy(() => import('./pages/Movies').then(m => ({ default: m.Movie
 const Sections = lazy(() => import('./pages/Sections'));
 const WatchFree = lazy(() => import('./pages/WatchFree'));
 const Vlogs = lazy(() => import('./pages/Vlogs'));
-const Games = lazy(() => import('./pages/Games')), RaceGame = lazy(() => import('./pages/RaceGame')), SpellShow = lazy(() => import('./pages/SpellShow'));
+const Games = lazy(() => import('./pages/Games')), RaceGame = lazy(() => import('./pages/RaceGame')), SpellShow = lazy(() => import('./pages/SpellShow')), Soon = lazy(() => import('./pages/Games').then(m => ({ default: m.Soon })));
 const Guides = lazy(() => import('./pages/Guides')), Guide = lazy(() => import('./pages/Guides').then(m => ({ default: m.Guide }))), Contact = lazy(() => import('./pages/About').then(m => ({ default: m.Contact }))), Policy = lazy(() => import('./pages/About').then(m => ({ default: m.Policy })));
 const Schedule = lazy(() => import('./pages/Schedule'));
 const Music = lazy(() => import('./pages/Music'));
 import { SeoAbout } from './SeoAbout';
+import { GAMES_LIVE, GAMES_OPEN } from './site';
 import { MusicProvider } from './MusicPlayer';
 const CartoonShow = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.CartoonShow })));
 const Cartoons = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.Cartoons })));
@@ -98,8 +99,8 @@ export default function App() {
         <Route path="/cartoons" element={<Cartoons />} />
         <Route path="/cartoons/:id" element={<CartoonShow />} />
         <Route path="/games" element={<Games />} />
-        <Route path="/games/animelive-horizon" element={<RaceGame />} />
-        <Route path="/games/hollow-comet" element={<SpellShow />} />
+        <Route path="/games/animelive-horizon" element={GAMES_OPEN ? <RaceGame /> : <Soon />} />
+        <Route path="/games/hollow-comet" element={GAMES_OPEN ? <SpellShow /> : <Soon />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/countdown" element={<Countdown />} />
         <Route path="/my-list" element={<MyList />} />
@@ -137,8 +138,8 @@ export default function App() {
         <div className="flogo"><img className="lgi" src="/logo-round-128.png" width="96" height="96" alt="" /><b className="lt">Anime<span>Live</span></b></div>
         <div className="fgrid">
           <div className="fabout">
-            <p>AnimeLive is your free daily guide to anime, manga, comics, cartoons and movies. See today&rsquo;s anime schedule in your own time zone, count down to new episodes, read our own guides, play our free games, and find official places to watch.</p>
-            <p className="fbadges"><span>Free</span><span>Original guides</span><span>Own games</span><span>No sign-up</span></p>
+            <p>AnimeLive is your free daily guide to anime, manga, comics, cartoons and movies. See today&rsquo;s anime schedule in your own time zone, count down to new episodes, read our own guides, and find official places to watch.</p>
+            <p className="fbadges"><span>Free</span><span>Original guides</span>{GAMES_LIVE && <span>Own games</span>}<span>No sign-up</span></p>
             <p className="fpop"><b>Popular:</b> <Link to="/watch-free">Hindi dubbed anime</Link><Link to="/">Anime schedule today</Link><Link to="/cartoons">Cartoons in Hindi</Link><Link to="/vlogs/food">Food vlogs</Link><Link to="/movies">Upcoming movies</Link><Link to="/manga">Manhwa</Link><Link to="/read">Free comics</Link></p>
           </div>
           <div><h4>Watch &amp; listen</h4><Link to="/schedule">Anime schedule</Link><Link to="/music">Music</Link><Link to="/games">Games</Link><Link to="/watch-free">Watch anime free</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>

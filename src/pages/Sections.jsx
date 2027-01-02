@@ -2,17 +2,18 @@ import { Link } from 'react-router-dom';
 import { CATS } from '../comicdb';
 import { SERIES } from '../library';
 import { LISTS } from '../movies';
+import { GAMES_LIVE } from '../site';
 import { Rv, useTheme, useTitle } from '../ui';
 
 export const SECTIONS = [
-  { to: '/guides', n: 'Guides', d: 'Our own articles: release times in India, sub or dub, how to read manga, and how our games are made.', k: 'Read' },
+  { to: '/guides', n: 'Guides', d: 'Our own articles: release times in India, sub or dub, how to read manga and more.', k: 'Read' },
   { to: '/schedule', n: 'Anime airing schedule', d: "Which anime episodes air today and this week, in your own time zone, with countdowns.", k: 'Anime' },
   { to: '/', n: 'Trending anime', d: 'The anime everyone is watching right now, ranked.', k: 'Anime' },
   { to: '/search', n: 'Search anime', d: 'Find any anime and see where to watch it legally in Hindi and English.', k: 'Anime' },
   { to: '/watch-free', n: 'Watch anime free', d: 'Official full episodes in Hindi, Tamil, Telugu and English, free and legal, playing right here.', k: 'Watch' },
   { to: '/vlogs', n: 'Vlogs', d: 'Top YouTube vloggers by kind: food, gaming and streaming, study, outdoor games, daily life, travel, tech and comedy.', k: 'Watch' },
   { to: '/cartoons', n: 'Cartoons', d: 'Every season and episode of old and new cartoons, with new episodes this week and free videos.', k: 'Watch' },
-  { to: '/games', n: 'Games', d: 'Original free 3D games you can play in the browser, and the anime quiz.', k: 'Anime' },
+  { to: '/games', n: 'Games', d: GAMES_LIVE ? 'Original free 3D games you can play in the browser, and the anime quiz.' : 'The anime quiz, with our own 3D games coming soon.', k: 'Anime' },
   { to: '/countdown', n: 'Release countdowns', d: 'Live countdowns to new episodes, upcoming anime and movies.', k: 'Anime' },
   { to: '/my-list', n: 'My List', d: 'Save shows, see your own episode schedule and add calendar reminders.', k: 'You' },
   { to: '/manga', n: 'Manga, manhwa & manhua', d: 'Trending, top-rated and ongoing manga with official places to read.', k: 'Manga' },

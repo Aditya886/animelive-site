@@ -9,7 +9,7 @@ export function GuideRow() { return (<section className="gdsec" aria-labelledby=
 export default function Guides() {
   useTheme();
   useTitle('Anime & Manga Guides – Plain Answers for Fans in India | AnimeLive', 'Original guides by AnimeLive: release times in India, seasons and cours, sub or dub, how to read manga and more.');
-  return (<div className="gdp"><h1>Guides</h1><p className="gdlead">Clear answers to the questions anime and manga fans ask most, written with viewers in India in mind. We also write about how we build our own games.</p>
+  return (<div className="gdp"><h1>Guides</h1><p className="gdlead">Clear answers to the questions anime and manga fans ask most, written with viewers in India in mind.</p>
     {[...new Set(GUIDES.map(g => g.cat))].map(c => <section key={c}><h2 className="sh">{c}</h2><div className="gds">{GUIDES.filter(g => g.cat === c).map(g => <Item key={g.slug} g={g} />)}</div></section>)}
     <p className="mut">Want to know who writes these and how we check them? See <Link to="/editorial-policy">how we work</Link>.</p></div>);
 }

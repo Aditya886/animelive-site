@@ -3,7 +3,7 @@ import { seoFor } from './seo-content';
 
 // "About this section" block with common questions, shown at the bottom of each main section.
 // The same words are in the page HTML for Google (see lib/seo.js), so search engines and visitors see one text.
-const LINKS = [['/guides', 'Anime and manga guides'], ['/games', 'Free games'], ['/watch-free', 'Watch anime free in Hindi'], ['/cartoons', 'Cartoons in Hindi'], ['/vlogs', 'Top YouTube vloggers'], ['/manga', 'Manga & manhwa'], ['/comics', 'Marvel & DC comics'], ['/read', 'Read comics free'], ['/movies', 'Upcoming movies'], ['/countdown', 'Anime countdown']];
+const LINKS = [['/guides', 'Anime and manga guides'], ['/games', 'Games'], ['/watch-free', 'Watch anime free in Hindi'], ['/cartoons', 'Cartoons in Hindi'], ['/vlogs', 'Top YouTube vloggers'], ['/manga', 'Manga & manhwa'], ['/comics', 'Marvel & DC comics'], ['/read', 'Read comics free'], ['/movies', 'Upcoming movies'], ['/countdown', 'Anime countdown']];
 export function SeoAbout({ path }) {
   const s = seoFor(path);
   if (!s || !s.p?.length || s.noindex || /^\/(about|privacy|terms|sections|contact|editorial-policy|guides)$/.test(path)) return null;

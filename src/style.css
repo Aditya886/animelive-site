@@ -617,7 +617,7 @@ button.eprow:hover .epplay,button.eprow.on .epplay{opacity:1}
 .mqh{display:flex;justify-content:space-between;align-items:center;padding:0 4px 6px}.mq ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .mq li{display:flex;align-items:center;border-radius:10px}.mq li.on{background:#1ed7a01f}.mqs{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px;cursor:pointer}
 .mqs img{width:64px;height:36px;object-fit:cover;border-radius:6px;flex:none}.mqs span{min-width:0;display:grid}.mqs b{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mqs small{font-size:.75rem;color:#8b95a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mq li.on b{color:#1ed7a0}
-.mbar{--m1:#1ed7a0;--m2:#00c2ff;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:'prog prog prog' 'now ctl side' 'prem prem prem';align-items:center;gap:6px 16px;padding:8px 18px 8px;background:#0b0e14f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1a;box-shadow:0 -10px 40px #0008}
+.mbar{--m1:#1ed7a0;--m2:#00c2ff;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:'prog prog prog' 'now ctl side' 'bg bg bg' 'prem prem prem';align-items:center;gap:6px 16px;padding:8px 18px 8px;background:#0b0e14f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1a;box-shadow:0 -10px 40px #0008}
 .mprog{grid-area:prog;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;font-size:.75rem;color:#8b95a4;font-variant-numeric:tabular-nums}
 .mprog input{grid-column:1;width:100%;height:4px;appearance:none;-webkit-appearance:none;border-radius:4px;background:linear-gradient(90deg,var(--m1),var(--m2)) 0/var(--p,0%) 100% no-repeat,#ffffff22;cursor:pointer;margin:0}
 .mprog input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #1ed7a044}.mprog input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
@@ -634,7 +634,7 @@ body.has-dock{padding-bottom:150px}
 @media(max-width:700px){
   .mvid{left:50%;right:auto;transform:translateX(-50%);width:min(356px,calc(100vw - 24px));height:200px}
   .mq{left:12px;right:12px;width:auto;bottom:calc(100% + 224px);max-height:40vh}
-  .mbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:'prog prog prog' 'now ctl side' 'prem prem prem';gap:4px 8px;padding:6px 10px}
+  .mbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:'prog prog prog' 'now ctl side' 'bg bg bg' 'prem prem prem';gap:4px 8px;padding:6px 10px}
   .mnow img{width:40px;height:40px}.mnow .sact{display:none}.mctl{gap:0}.mctl .ib.ibs{display:none}.mplay{width:42px;height:42px}
   .mbar .mside .ib[href]{display:none}.mbar .mside{gap:0}.mprem{font-size:.66rem;line-height:1.3}
   .mvid{bottom:calc(100% + 8px)}.mq{bottom:calc(100% + 216px)}
@@ -652,3 +652,5 @@ body.has-dock{padding-bottom:150px}
 .gdsec{margin:44px 0}.gdp h1{text-wrap:balance}.gdlead{font-size:1.15rem;max-width:62ch;color:var(--mut)}.art{max-width:760px;margin:0 auto}.gdback{margin-bottom:0}.gdby{font-size:.95rem;padding-bottom:18px;border-bottom:1px solid var(--gb)}
 .gdbody{font-size:1.06rem;line-height:1.75}.gdbody h2{font-size:1.35rem;margin:36px 0 8px;line-height:1.3}.gdbody p{margin:0 0 16px}.gdbody ul{padding-left:22px;margin:0 0 18px}.gdbody li{margin:0 0 9px}.gdbody a{color:var(--a);text-underline-offset:3px}.gdbody figure{margin:24px 0}.gdbody figure img{width:100%;height:auto;border-radius:14px;display:block}.gdbody figcaption{color:var(--mut);font-size:.92rem;margin-top:8px}
 .gtab{overflow-x:auto;margin:6px 0 22px}.gtab table{border-collapse:collapse;width:100%;font-size:.98rem;min-width:430px}.gtab th,.gtab td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--gb);vertical-align:top}.gtab th{color:var(--mut);font-weight:600}
+.mbg{grid-area:bg;margin:0;font-size:.85rem;color:#a9b3c2;text-align:center}.mbg a{color:#9fe9d3;font-weight:600}.mdock.mini .mbg{display:none}
+@media (pointer:fine){.mbg{display:none}}
