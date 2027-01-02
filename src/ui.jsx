@@ -21,7 +21,8 @@ const NoData = () => <p className="mut">Could not load data right now. Please re
 function Fallback() {
   const ref = useRef(null), [again, setAgain] = useState(false), html = ssrFallback();
   useLayoutEffect(() => { const el = ref.current; if (!el) return;
-    if (document.querySelector('.ssrfb') !== el) { setAgain(true); return; }
+    if ([...document.querySelectorAll('.ssrfb[data-on]')].some(x => x !== el)) { setAgain(true); return; }
+    el.dataset.on = '1';
     el.querySelector('nav')?.remove();
     if ([...document.querySelectorAll('h1')].some(h => !el.contains(h))) el.querySelector('h1')?.remove(); }, []);
   return html && !again ? <div ref={ref} className="ssrfb" dangerouslySetInnerHTML={{ __html: html }} /> : <NoData />;
