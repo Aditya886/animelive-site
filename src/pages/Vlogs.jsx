@@ -21,7 +21,7 @@ export default function Vlogs() {
   useTitle(seo.t, seo.d);
   if (old && VCATS.some(([k]) => k === old)) return <Navigate to={old === 'top' ? '/vlogs' : '/vlogs/' + old} replace />;
   return (<>
-    <section className="mhead"><div><span className="kick">Vlogs · Official creator channels</span><h1 className="gt">{cat === 'top' ? 'Top YouTube vloggers' : `${label}: top YouTubers`}</h1>
+    <section className="mhead"><div><span className="kick">Vlogs · Official creator channels</span><h1 className="gt">{cat === 'top' ? 'Top YouTubers in India' : `${label}: top YouTubers`}</h1>
       <p className="mut">The latest videos from the most-loved food, gaming, study, sports, travel and daily-life vloggers. Press play to watch right here.</p></div></section>
     <div className="seg dtabs ctabs" role="tablist" aria-label="Kinds of vlog">{VCATS.map(([k, l]) => <Link key={k} role="tab" aria-selected={cat === k} className={'seg1' + (cat === k ? ' on' : '')} to={k === 'top' ? '/vlogs' : '/vlogs/' + k} replace>{l}</Link>)}</div>
     <div className="vtool"><p className="mut">{blurb}</p>

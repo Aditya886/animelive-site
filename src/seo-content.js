@@ -24,7 +24,7 @@ const S = {
     d: "Anime schedule today in your time zone, new anime 2026 release dates, Hindi dubbed anime list to watch free and legally, manga, manhwa, comics, cartoons and upcoming movies.",
     k: ["anime", "anime schedule today", "anime schedule weekly", "anime release date in india", "new anime 2026", "new anime releases 2026", "hindi dubbed anime", "anime in hindi dubbed", "anime dub hindi", "hindi dubbed anime list", "watch anime online", "watch anime free", "anime websites to watch free", "new anime in hindi dubbed list", "manga", "manhwa", "cartoons", "upcoming movies 2026", "animelive"],
     h: 'AnimeLive',
-    p: ["AnimeLive is a free guide for anime, manga, comics, cartoons and movies. See today's anime airing schedule in your own time zone, count down to the next episode of the shows you follow, and find legal places to watch in Hindi, Tamil, Telugu and English.",
+    p: ["AnimeLive is a free guide for anime, manga, comics and movies. See today's anime airing schedule in your own time zone, count down to the next episode of the shows you follow, and find legal places to watch in Hindi, Tamil, Telugu and English.",
       'You can also watch official anime and cartoons free, read manga and comics, browse upcoming Hollywood, Marvel and DC movies, and enjoy the latest videos from top YouTube vloggers, all in one place.'],
     q: [['Is AnimeLive free?', 'Yes. Everything on AnimeLive is free to use, with no sign-up.'],
       ['Where can I watch anime in Hindi for free?', 'The Watch free section plays official Hindi dubbed anime from licensed channels like Muse India and Ani-One India, free and legal.'],
@@ -48,15 +48,6 @@ const S = {
       'Every channel is the creator’s own official channel, and every video plays right here with YouTube’s player, so the creators keep their views.'],
     q: [['Who are the most popular vloggers in India?', 'Sourav Joshi Vlogs, Flying Beast, CarryMinati, Total Gaming and Technical Guruji are among the most-watched Indian creators.'],
       ['Are new videos added automatically?', 'Yes. Each creator’s newest videos appear as soon as they are uploaded.']],
-  },
-  '/cartoons': {
-    t: "Cartoons in Hindi \u2013 Cartoon Videos, All Episodes & New Episodes | AnimeLive",
-    d: "Cartoon videos in Hindi for kids and all episodes of Shinchan, Doraemon, Motu Patlu, Chhota Bheem, Tom and Jerry and Ben 10, plus Cartoon Network shows of the 90s and 2000s.",
-    k: ["cartoon", "cartoon video", "cartoons in hindi", "cartoon in hindi for kids", "cartoon in hindi dubbed", "hindi cartoon video", "motu patlu cartoon", "motu patlu ka cartoon", "shinchan cartoon", "shinchan movie in hindi", "doraemon cartoon", "doraemon movie in hindi", "chhota bheem cartoon", "tom and jerry", "ben 10", "pokemon hindi episode", "pogo cartoon", "cartoon network india", "cartoon network shows 90s and 2000s", "cartoon network cartoon list", "old cartoons"],
-    h: 'Cartoons: every episode, old and new',
-    p: ['Find every season and episode of your favourite cartoons, from classics like Tom and Jerry and Scooby-Doo to Indian favourites like Motu Patlu, Chhota Bheem and Little Singham, and anime cartoons like Shinchan and Doraemon.',
-      'See which new episodes are coming this week, and watch free official videos from Pogo, Discovery Kids, Cartoon Network, Nickelodeon and WB Kids, right here.'],
-    q: [["Where can I watch cartoons in Hindi for free?", "Pogo, Discovery Kids India, Chhota Bheem and Cartoon Network post official Hindi cartoon videos, and they play free on this page."], ["Which old Cartoon Network shows of the 90s and 2000s are here?", "Tom and Jerry, Dexter\u2019s Laboratory, Powerpuff Girls, Johnny Bravo, Ben 10, Courage the Cowardly Dog and more, with every season and episode."], ["Can I watch a specific episode?", "Open a cartoon and tap any episode. If it is free on an official channel, it plays here; if not, we show where to stream it."]],
   },
   '/movies': {
     t: "Upcoming Movies 2026 & 2027 \u2013 Release Dates, Hollywood Movies in Hindi & Marvel",
@@ -146,18 +137,18 @@ const S = {
   },
   '/sections': {
     t: 'All Sections – AnimeLive Site Map',
-    d: 'Every section of AnimeLive: anime schedule, watch anime free, cartoons, vlogs, manga, comics, free comics, movies, countdowns and more.',
+    d: 'Every section of AnimeLive: anime schedule, watch anime free, vlogs, manga, comics, free comics, movies, countdowns and more.',
     k: ['animelive', 'anime website', 'anime site map'],
     h: 'All sections', p: ['Everything on AnimeLive in one place.'], q: [],
   },
-  '/about': { t: 'About AnimeLive & Contact', d: 'AnimeLive is a free anime schedule, manga, comics, cartoons and movie guide that points to legal places to watch and read.', k: ['about animelive'], h: 'About AnimeLive', p: ABOUT, q: [] },
+  '/about': { t: 'About AnimeLive & Contact', d: 'AnimeLive is a free anime schedule, manga, comics and movie guide that points to legal places to watch and read.', k: ['about animelive'], h: 'About AnimeLive', p: ABOUT, q: [] },
   '/guides': { t: 'Anime & Manga Guides \u2013 Plain Answers for Fans in India | AnimeLive', d: 'Original guides by AnimeLive: anime release times in India, seasons and cours, sub or dub, how to read manga, what filler is, and more.', k: ['anime guide', 'anime for beginners', 'anime release time in india', 'what is a cour', 'sub or dub', 'how to read manga', 'shonen meaning', 'anime filler meaning'], h: 'Guides', p: ['Clear answers to the questions anime and manga fans ask most, written for AnimeLive with viewers in India in mind.'], q: [] },
   '/contact': { t: 'Contact AnimeLive', d: 'How to reach AnimeLive about corrections, copyright, partnerships or a problem with the site.', k: ['contact animelive'], h: 'Contact', p: CONTACT, q: [] },
   '/editorial-policy': { t: 'How We Write and Check Our Guides | AnimeLive', d: 'Who writes AnimeLive, how guides are checked and corrected, where our data comes from, and how adverts are kept separate.', k: [], h: 'How we work', p: POLICY, q: [] },
   '/privacy': { t: 'Privacy Policy | AnimeLive', d: 'How AnimeLive handles information, cookies and advertising.', k: [], h: 'Privacy Policy', p: [], q: [] },
   '/terms': { t: 'Terms & Disclaimer | AnimeLive', d: 'Terms of use and disclaimer for AnimeLive.', k: [], h: 'Terms', p: [], q: [] },
   '/read/pc': { t: 'Pepper&Carrot – Read the Fantasy Webcomic Free in English & Hindi', d: 'Read every episode of Pepper&Carrot, a free fantasy webcomic, in English, Hindi, Japanese and more.', k: ['pepper and carrot', 'webcomic', 'free webcomic', 'comic in hindi'], h: 'Pepper&Carrot', p: [], q: [] },
-  '/my-list': { t: 'My List | AnimeLive', d: 'Your saved anime, manga, movies, cartoons and comics.', k: [], h: 'My List', p: [], q: [], noindex: true },
+  '/my-list': { t: 'My List | AnimeLive', d: 'Your saved anime, manga, movies and comics.', k: [], h: 'My List', p: [], q: [], noindex: true },
 };
 
 // One page per kind of vlog, e.g. /vlogs/food.
@@ -195,24 +186,34 @@ for (const [k, [t, d, kw]] of Object.entries(MG)) S['/music/' + k] = { t: `${t} 
 S['/music/upcoming'] = { t: 'Upcoming Albums 2027 & New Bollywood Movie Songs | AnimeLive', d: 'Upcoming albums 2026 and 2027 with release dates, plus upcoming Bollywood movies whose songs are coming soon. Add any release to your calendar.', k: ['upcoming albums 2026', 'upcoming albums 2027', 'upcoming albums releases', 'upcoming bollywood songs', 'new movie songs'], h: 'Upcoming music', p: ['Upcoming albums from artists around the world and upcoming Bollywood movies, whose songs usually arrive a few weeks before release, with dates and calendar reminders.'], q: [] };
 S['/music/search'] = { t: 'Search Songs | AnimeLive Music', d: 'Search any song and listen free from official channels.', k: [], h: 'Search songs', p: [], q: [], noindex: true };
 S['/music/playlists'] = { t: 'Your Playlists | AnimeLive Music', d: 'Your playlists, saved on this device.', k: [], h: 'Your playlists', p: [], q: [], noindex: true };
-// Searches with high volume in India and lower difficulty (Semrush, India, December 2026), placed first.
-const MORE = {
-  '/': ['anime dub hindi', 'anime hindi dub', 'anime hindi dubbed', 'hindi anime', 'anime online', 'hindi sub anime', 'anime movies in hindi', 'best anime', 'top anime', 'anime list'],
-  '/watch-free': ['anime streaming site', 'anime online', 'anime dub hindi', 'anime hindi dub', 'hindi sub anime', 'anime movies in hindi', 'hindi anime', 'watch anime in hindi'],
-  '/manga': ['manhwa', 'read manga', 'manga online', 'read manhwa', 'best manhwa'],
-  '/cartoons': ['cartoon video', 'hindi cartoon', 'cartoon in hindi', 'doraemon new episode', 'shinchan in hindi', 'chhota bheem', 'motu patlu', 'oggy and the cockroaches', 'tom and jerry'],
-  '/movies': ['upcoming movies', 'upcoming movies 2027', 'hollywood movies in hindi', 'marvel movies', 'upcoming marvel movies'],
-  '/music': ['new song', 'hindi song', 'punjabi song', 'arijit singh songs', 'romantic songs', 'old hindi songs', 'bhakti song', 'lofi songs', 'bhojpuri song'],
-  '/music/bollywood': ['hindi song', 'arijit singh songs', 'romantic songs', 'old hindi songs'],
-  '/music/punjabi': ['punjabi song', 'new punjabi song 2026'],
-  '/music/bhojpuri': ['bhojpuri song', 'bhojpuri video song'],
-  '/music/devotional': ['bhakti song', 'bhakti songs'],
-  '/music/lofi': ['lofi songs', 'lofi song'],
-  '/countdown': ['anime countdown', 'anime release date', 'upcoming anime'],
-  '/quiz': ['anime quiz'],
-  '/comics': ['marvel comics', 'dc comics'],
+// What each main page tries to rank for. Monthly searches and difficulty (0-100, lower is easier) are Semrush figures for India,
+// January 2027. Google reads the title, the heading and the text; the keyword list itself has no effect on ranking.
+const TARGET = {
+  '/': { t: 'AnimeLive – Anime Live Schedule Today & New Anime Episodes', d: 'Anime live schedule for today in Indian time: new anime episodes, countdowns, anime in Hindi dubbed on official channels, and plain guides for fans in India.',
+    k: ['animelive', 'anime live', 'anime schedule', 'new anime', 'anime countdown', 'anime in hindi', 'upcoming anime', 'anime list'] }, // anime live 4,400/29, anime schedule 8,100/57, new anime 14,800/74
+  '/schedule': { t: 'Anime Schedule Today – New Anime Episodes This Week (IST)', d: 'Anime schedule for today and the whole week in Indian time (IST): every new anime episode, the day, the exact time and where to watch.', h: 'Anime schedule today and this week',
+    k: ['anime schedule', 'anime schedule today', 'new anime', 'anime calendar', 'anime release schedule', 'anime live', 'anime release date'] }, // 8,100/57, calendar 880/49
+  '/countdown': { t: 'Anime Countdown – Next Episode & New Anime Release Dates', d: 'Live anime countdown to the next episode of every popular show, new anime release dates and upcoming movies, in Indian time or your own.', h: 'Anime countdown',
+    k: ['anime countdown', 'anime release date', 'upcoming anime', 'next episode', 'new anime', 'upcoming movies'] }, // 4,400/52, already near position 15
+  '/watch-free': { t: 'Anime in Hindi Dubbed – Watch Free on Official Channels', d: 'Anime in Hindi dubbed, free and legal: full episodes from Muse India and Ani-One India, plus Tamil, Telugu and English, and cartoons in Hindi.', h: 'Anime in Hindi dubbed, free and official',
+    k: ['anime dub hindi', 'anime hindi dubbed', 'hindi anime', 'anime in hindi', 'hindi dubbed anime', 'muse india', 'dubbed anime', 'cartoon in hindi', 'hindi cartoon'] }, // 49,500/30, 33,100/36, 27,100/31, muse india 9,900/35, cartoon in hindi 33,100/37
+  '/manga': { t: 'Manga Online – Best Manga & Manhwa and Where to Read Them', d: 'Trending manga, manhwa and manhua with the story, chapters and the official apps and sites where you can read each one.', h: 'Manga and manhwa',
+    k: ['manhwa', 'manga', 'read manga', 'manga online', 'webtoon', 'best manga', 'manhwa online', 'manhua'] }, // manhwa 110,000, read manga 18,100, manga online 8,100/51
+  '/comics': { t: 'Comics in Hindi & English – Marvel, DC and Free Comics', d: 'Marvel and DC comics with the story and where to read each one, comics in Hindi, webtoons, and complete free comics you can read here.', h: 'Comics',
+    k: ['comics', 'comics in hindi', 'marvel comics', 'dc comics', 'free comics', 'webtoon'] }, // comics in hindi 5,400/27
+  '/read': { t: 'Free Comics – Read Comics Online Free, No Sign-up', d: 'Read comics online free: complete 1940s superhero, horror and crime comics, and the webcomic Pepper&Carrot in English and Hindi.', h: 'Free comics to read online',
+    k: ['free comics', 'read comics online free', 'comics in hindi', 'comics'] }, // 3,600/37, 3,600/43
+  '/movies': { t: 'Upcoming Movies 2026 – Hollywood & Marvel Release Dates', d: 'Upcoming movies of 2026 and 2027 with release dates, trailers and posters: Hollywood, Marvel, DC and animated films, and where to watch.', h: 'Upcoming movies',
+    k: ['upcoming movies', 'upcoming marvel movies', 'upcoming hollywood movies', 'upcoming movies 2026', 'hollywood movies 2026', 'marvel movies'] }, // 135,000/33, marvel 40,500/79, hollywood 9,900
+  '/quiz': { t: 'Anime Quiz – Which Anime Character Type Are You?', d: 'A free anime quiz: answer six quick questions, find out which anime character type you are, and get shows that match. No sign-up.', h: 'Anime quiz',
+    p: ['Six quick questions about how you act, what you value and which power you would pick. At the end you get one of four character types (the determined hero, the calm strategist, the chaotic wildcard or the loyal guardian) and a list of anime with that kind of lead.', 'It takes about a minute, and you can share your result with a link.'],
+    k: ['anime quiz', 'anime quizzes', 'anime character quiz'] }, // 1,600/30
+  '/vlogs': { t: 'Top YouTubers in India – Food, Gaming & Travel Vlogs', d: 'The latest videos from top YouTubers in India, sorted by type: food vlogger channels, gaming, travel, study with me, tech and comedy.', h: 'Top YouTubers in India',
+    k: ['top youtubers in india', 'food vlogger', 'study with me', 'gaming youtubers in india', 'travel vloggers in india'] }, // 5,400/21, study with me 6,600/48
+  '/music': { t: 'New Hindi & Punjabi Songs 2026 – Listen Online Free', d: 'New Hindi songs, new Punjabi songs, Bhojpuri, Tamil, Telugu and lofi songs from official labels. Listen free and make playlists, no sign-up.', h: 'New songs: listen online free',
+    k: ['new song', 'hindi songs', 'punjabi song', 'new punjabi song', 'new hindi songs', 'bhojpuri song', 'lofi songs'] } // new punjabi song 27,100/30, lofi songs 14,800/32, new hindi songs 27,100/56
 };
-for (const [p, k] of Object.entries(MORE)) if (S[p]) S[p].k = [...new Set([...k, ...S[p].k])];
+for (const [p, v] of Object.entries(TARGET)) Object.assign(S[p], v);
 // Until the 3D games are live, their pages say so.
 if (!GAMES_LIVE) { const n = { noindex: true, q: [] };
   Object.assign(S['/games'], n, { t: 'Games – Anime Quiz and 3D Games Coming Soon | AnimeLive', d: 'Play the anime quiz now. Our own 3D racing game and a fantasy ability scene are coming soon.', h: 'Games', p: ['You can play the anime quiz now. Our own 3D games, AnimeLive Horizon and Hollow Comet, are still being tested and will open here soon.'] });

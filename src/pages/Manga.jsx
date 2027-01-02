@@ -24,7 +24,7 @@ export default function Manga() {
   const { g } = useParams(), [sp] = useSearchParams(), q = sp.get('q') || '', nav = useNavigate();
   const [tab, setTab] = useState('trend');
   useTheme();
-  const head = g ? `${g} manga` : q ? `Manga results for “${q}”` : 'Manga';
+  const head = g ? `${g} manga` : q ? `Manga results for “${q}”` : 'Manga and manhwa';
   useTitle(g || q ? `${head} | AnimeLive` : 'Manga – Trending, Top Rated & Where to Read | AnimeLive',
     'Discover trending manga, manhwa and manhua, top-rated series and what is publishing now, with official places to read.');
   const s = useManga(g ? { genre: g, n: 36 } : q ? { q, n: 36 } : { list: tab }, [g, q, tab]);

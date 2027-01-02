@@ -5,7 +5,7 @@ import { lean } from '../src/site.js';
 
 
 // Every address the site has. Anything else gets a real 404 (not a copy of the home page).
-const KNOWN = [/^\/$/, /^\/anime\/\d+$/, /^\/quiz$/, /^\/manga$/, /^\/manga\/genre\/[^/]+$/, /^\/manga\/k\/[^/]+$/, /^\/manga\/\d+$/, /^\/watch-free$/, /^\/cartoons$/, /^\/cartoons\/\d+$/, /^\/countdown$/, /^\/schedule$/, /^\/games(\/(animelive-horizon|hollow-comet))?$/,
+const KNOWN = [/^\/$/, /^\/anime\/\d+$/, /^\/quiz$/, /^\/manga$/, /^\/manga\/genre\/[^/]+$/, /^\/manga\/k\/[^/]+$/, /^\/manga\/\d+$/, /^\/watch-free$/, /^\/countdown$/, /^\/schedule$/, /^\/games(\/(animelive-horizon|hollow-comet))?$/,
   /^\/my-list$/, /^\/movies$/, /^\/movies\/[^/]+$/, /^\/comics$/, /^\/comics\/w\/[^/]+\/[^/]+$/, /^\/comics\/[^/]+$/, /^\/read$/, /^\/read\/pc$/, /^\/read\/pc\/\d+$/, /^\/read\/s\/[^/]+$/, /^\/read\/s\/[^/]+\/[^/]+$/,
   /^\/read\/[^/]+$/, /^\/genre\/[^/]+$/, /^\/search$/, /^\/vlogs$/, /^\/vlogs\/[^/]+$/, /^\/music(\/.*)?$/, /^\/sections$/, /^\/about$/, /^\/contact$/, /^\/editorial-policy$/, /^\/guides(\/[a-z0-9-]+)?$/, /^\/privacy$/, /^\/terms$/, /^\/index\.html$/];
 
@@ -16,6 +16,8 @@ export async function onRequest(ctx) {
   // Old addresses from the earlier streaming site (/info/20/naruto, /watch/99423/...?ep=1) move to the anime page.
   const old = url.pathname.match(/^\/(?:info|watch)\/(\d+)(?:\/|$)/);
   if (old) return Response.redirect(`https://animelive.cc/anime/${old[1]}`, 301);
+  // The cartoon pages are gone; the cartoon videos that play live in Watch free.
+  if (/^\/cartoons(\/|$)/.test(url.pathname)) return Response.redirect(`${url.origin}/watch-free?tab=cartoons`, 301);
   const res = await next();
   // A missing file (e.g. /assets/x.js right after a deploy) must not get the site's HTML page:
   // browsers would keep that wrong answer for a year under the /assets/ cache rule.
@@ -55,7 +57,7 @@ export async function onRequest(ctx) {
     .on(...setAttr('meta[name="twitter:image"]', img))
     .on('link[rel="canonical"]', { element: e => e.setAttribute('href', canon) })
     .on('head', { element: e => e.append(`<meta property="og:image:alt" content="${esc(meta.h1 + ' – AnimeLive')}"><meta name="twitter:title" content="${esc(meta.title)}"><meta name="twitter:description" content="${esc(meta.desc)}"><script type="application/ld+json">${ld}</script>`, { html: true }) })
-    .on('div#root', { element: e => e.setInnerContent(`<main data-ssr="1" style="max-width:860px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#cfd6e4;line-height:1.6"><nav><a href="/">AnimeLive</a> · <a href="/guides">Guides</a> · <a href="/games">Games</a> · <a href="/watch-free">Watch free</a> · <a href="/cartoons">Cartoons</a> · <a href="/vlogs">Vlogs</a> · <a href="/manga">Manga</a> · <a href="/comics">Comics</a> · <a href="/movies">Movies</a> · <a href="/read">Free comics</a> · <a href="/countdown">Countdown</a></nav><h1>${esc(meta.h1)}</h1>${meta.img ? `<img src="${esc(meta.img)}" alt="${esc(meta.h1)}" width="230" style="max-width:40%;float:right;margin:0 0 12px 16px;border-radius:12px">` : ''}${meta.body}</main>`, { html: true }) });
+    .on('div#root', { element: e => e.setInnerContent(`<main data-ssr="1" style="max-width:860px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#cfd6e4;line-height:1.6"><nav><a href="/">AnimeLive</a> · <a href="/guides">Guides</a> · <a href="/games">Games</a> · <a href="/watch-free">Watch free</a> · <a href="/vlogs">Vlogs</a> · <a href="/manga">Manga</a> · <a href="/comics">Comics</a> · <a href="/movies">Movies</a> · <a href="/read">Free comics</a> · <a href="/countdown">Countdown</a></nav><h1>${esc(meta.h1)}</h1>${meta.img ? `<img src="${esc(meta.img)}" alt="${esc(meta.h1)}" width="230" style="max-width:40%;float:right;margin:0 0 12px 16px;border-radius:12px">` : ''}${meta.body}</main>`, { html: true }) });
   const out = rw.transform(res);
   const h = new Headers(out.headers); h.set('cache-control', 'public, max-age=0, must-revalidate');
   return new Response(out.body, { status: out.status, headers: h });

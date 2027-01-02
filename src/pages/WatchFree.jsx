@@ -52,7 +52,7 @@ export default function WatchFree() {
   const feeds = useFeeds(tab === 'series' ? [] : tab === 'cartoons' ? Object.keys(TOONS) : tab === 'youtubers' ? Object.keys(CREATORS) : Object.keys(CHANNELS));
   const dub = x => /hindi|tamil|telugu/i.test(x.t) && isEpisode(x.t);
   return (<>
-    <section className="mhead"><div><span className="kick">Free · Official · Legal</span><h1 className="gt">Watch anime &amp; cartoons free</h1>
+    <section className="mhead"><div><span className="kick">Free · Official · Legal</span><h1 className="gt">Anime in Hindi dubbed, free</h1>
       <p className="mut">Full anime episodes and cartoons, free and official, from licensed YouTube channels: Hindi, Tamil, Telugu and English anime, plus Pogo, Chhota Bheem, Cartoon Network, Nickelodeon and Looney Tunes. Everything plays right here.</p></div></section>
     <div className="seg dtabs ctabs" role="tablist" aria-label="Free video lists">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setSp(k === 'series' ? {} : { tab: k }, { replace: true })}>{l}</button>)}</div>
     <div className="dbody" key={tab}>

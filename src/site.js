@@ -3,7 +3,7 @@ export const AUTHOR = 'Aditya';          // your name, shown as the writer of th
 // While true, pages made only from other people's data or videos stay out of Google's index and sitemap, so the site is judged on
 // its own writing, tools and games. You can set it to false some months after AdSense approval.
 export const LEAN_INDEX = true;
-const LEAN = /^\/(anime|manga|movies|cartoons|genre|vlogs|music)\/.+|^\/comics\/.+|^\/read\/(s|pc)\/.+/;
+const LEAN = /^\/(anime|manga|movies|genre|vlogs|music)\/.+|^\/comics\/.+|^\/read\/(s|pc)\/.+/;
 export const lean = path => LEAN_INDEX && LEAN.test(path);
 // The 3D games show "Coming soon" on the live site until this is true. On your own computer (npm run dev) they stay playable for testing.
 // Turning it on also brings back the two guides about the games, and lets Google list the games pages.

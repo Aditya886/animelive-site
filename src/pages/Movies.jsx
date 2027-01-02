@@ -50,7 +50,7 @@ export function Movies() {
   useTheme(LISTS[tab]?.color || '#f5c518');
   useTitle('Hollywood Movies – Upcoming Releases, Marvel & DC, Where to Watch | AnimeLive', 'Upcoming Hollywood movie release dates, Marvel, DC and animated films, trailers, posters and where to watch.');
   return (<>
-    <section className="mhead"><div><span className="kick">Hollywood · Marvel · DC · Animated</span><h1 className="gt">Movies</h1>
+    <section className="mhead"><div><span className="kick">Hollywood · Marvel · DC · Animated</span><h1 className="gt">Upcoming movies</h1>
       <p className="mut">Upcoming release dates, recent releases and thousands of Marvel, DC and animated films, with trailers and where to watch.</p></div>
       {searchable && <form className="sf msf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); setSp(v ? { tab, q: v } : { tab }, { replace: true }); }}>
         <input key={tab} name="q" defaultValue={q} placeholder="Search movies" aria-label="Search movies" /></form>}

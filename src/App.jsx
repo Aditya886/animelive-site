@@ -26,8 +26,6 @@ const Music = lazy(() => import('./pages/Music'));
 import { SeoAbout } from './SeoAbout';
 import { GAMES_LIVE, GAMES_OPEN } from './site';
 import { MusicProvider } from './MusicPlayer';
-const CartoonShow = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.CartoonShow })));
-const Cartoons = lazy(() => import('./pages/Cartoons').then(m => ({ default: m.Cartoons })));
 const Countdown = lazy(() => import('./pages/Countdown'));
 const MyList = lazy(() => import('./pages/MyList'));
 import { useMyList } from './mylist';
@@ -50,7 +48,7 @@ function Atmos() {
   </>);
 }
 
-const MORE = [['/schedule', 'Anime schedule'], ['/guides', 'Guides'], ['/games', 'Games'], ['/music', 'Music'], ['/vlogs', 'Vlogs'], ['/cartoons', 'Cartoons'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
+const MORE = [['/schedule', 'Anime schedule'], ['/guides', 'Guides'], ['/games', 'Games'], ['/music', 'Music'], ['/vlogs', 'Vlogs'], ['/movies', 'Movies'], ['/comics', 'Comics'], ['/manga', 'Manga'], ['/countdown', 'Countdown'], ['/read', 'Free comics'], ['/quiz', 'Anime quiz'], ['/sections', 'All sections']];
 function MoreMenu() {
   const [open, setOpen] = useState(false), box = useRef(), { pathname } = useLocation(), n = useMyList().length;
   const active = MORE.some(([to]) => pathname.startsWith(to)) || pathname.startsWith('/my-list');
@@ -79,7 +77,7 @@ export default function App() {
     return () => removeEventListener('scroll', sc);
   }, []);
   return (<MusicProvider>
-    {pathname === '/' ? <Atmos /> : !/^\/(anime|manga)\/(k\/)?\d|^\/(comics|movies|cartoons)\/./.test(pathname) && <div className="calm" aria-hidden="true" />}
+    {pathname === '/' ? <Atmos /> : !/^\/(anime|manga)\/(k\/)?\d|^\/(comics|movies)\/./.test(pathname) && <div className="calm" aria-hidden="true" />}
     <div className="prog" ref={prog} aria-hidden="true" />
     <header><div>
       <Link className="logo" to="/"><img className="lgi" src="/logo-round-128.png" width="36" height="36" alt="" /><b className="lt">Anime<span>Live</span></b></Link>
@@ -96,8 +94,7 @@ export default function App() {
         <Route path="/manga/k/:id" element={<MangaDetail k />} />
         <Route path="/manga/:id" element={<MangaDetail />} />
         <Route path="/watch-free" element={<WatchFree />} />
-        <Route path="/cartoons" element={<Cartoons />} />
-        <Route path="/cartoons/:id" element={<CartoonShow />} />
+        <Route path="/cartoons/*" element={<Navigate to="/watch-free?tab=cartoons" replace />} />
         <Route path="/games" element={<Games />} />
         <Route path="/games/animelive-horizon" element={GAMES_OPEN ? <RaceGame /> : <Soon />} />
         <Route path="/games/hollow-comet" element={GAMES_OPEN ? <SpellShow /> : <Soon />} />
@@ -138,11 +135,11 @@ export default function App() {
         <div className="flogo"><img className="lgi" src="/logo-round-128.png" width="96" height="96" alt="" /><b className="lt">Anime<span>Live</span></b></div>
         <div className="fgrid">
           <div className="fabout">
-            <p>AnimeLive is your free daily guide to anime, manga, comics, cartoons and movies. See today&rsquo;s anime schedule in your own time zone, count down to new episodes, read our own guides, and find official places to watch.</p>
+            <p>AnimeLive is your free daily guide to anime, manga, comics and movies. See today&rsquo;s anime schedule in your own time zone, count down to new episodes, read our own guides, and find official places to watch.</p>
             <p className="fbadges"><span>Free</span><span>Original guides</span>{GAMES_LIVE && <span>Own games</span>}<span>No sign-up</span></p>
-            <p className="fpop"><b>Popular:</b> <Link to="/watch-free">Hindi dubbed anime</Link><Link to="/">Anime schedule today</Link><Link to="/cartoons">Cartoons in Hindi</Link><Link to="/vlogs/food">Food vlogs</Link><Link to="/movies">Upcoming movies</Link><Link to="/manga">Manhwa</Link><Link to="/read">Free comics</Link></p>
+            <p className="fpop"><b>Popular:</b> <Link to="/watch-free">Hindi dubbed anime</Link><Link to="/">Anime schedule today</Link><Link to="/watch-free?tab=cartoons">Cartoons in Hindi</Link><Link to="/vlogs/food">Food vlogs</Link><Link to="/movies">Upcoming movies</Link><Link to="/manga">Manhwa</Link><Link to="/read">Free comics</Link></p>
           </div>
-          <div><h4>Watch &amp; listen</h4><Link to="/schedule">Anime schedule</Link><Link to="/music">Music</Link><Link to="/games">Games</Link><Link to="/watch-free">Watch anime free</Link><Link to="/cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>
+          <div><h4>Watch &amp; listen</h4><Link to="/schedule">Anime schedule</Link><Link to="/music">Music</Link><Link to="/games">Games</Link><Link to="/watch-free">Watch anime free</Link><Link to="/watch-free?tab=cartoons">Cartoons</Link><Link to="/vlogs">Vlogs</Link><Link to="/movies">Movies</Link><Link to="/countdown">Release countdowns</Link></div>
           <div><h4>Read &amp; more</h4><Link to="/guides">Guides</Link><Link to="/manga">Manga</Link><Link to="/comics">Comics</Link><Link to="/read">Free comics</Link><Link to="/quiz">Character quiz</Link><Link to="/my-list">My List</Link></div>
           <div><h4>Company</h4><Link to="/sections">All sections</Link><Link to="/about">About us</Link><Link to="/contact">Contact</Link><Link to="/editorial-policy">How we work</Link><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Disclaimer</Link></div>
         </div>

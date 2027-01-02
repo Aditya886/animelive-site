@@ -52,7 +52,7 @@ export default function Quiz() {
   if (res) return <Result k={res} again={again} />;
   const [q, o] = QS[i];
   return (<>
-    <p className="mut">Question {i + 1} of {QS.length}</p><h1>{q}</h1>
+    <h1 className="qz">Anime quiz: which character type are you?</h1><p className="mut">Question {i + 1} of {QS.length}</p><h2>{q}</h2>
     {o.map((x, k) => <button key={x} className="btn opt" onClick={() => pick(KEYS[k])}>{x}</button>)}
   </>);
 }

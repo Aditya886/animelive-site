@@ -4,7 +4,7 @@ import { GAMES_LIVE, GAMES_OPEN } from '../site';
 import { useTheme, useTitle } from '../ui';
 import '../games/games.css';
 
-const L = [['/quiz', '/gamecards/quiz.webp', 'Anime quiz', 'Guess the anime from its picture and see how many you know.'], ['/games/animelive-horizon', '/gamecards/animelive-horizon.webp', 'AnimeLive Horizon', '3D racing in a Japanese mountain valley: a V12 hybrid, five rivals, free drive, changing weather and a car studio.', 1], ['/games/hollow-comet', '/gamecards/hollow-comet.webp', 'Hollow Comet', 'An interactive 3D fantasy ability with lightning, smoke and a shattering impact. Control the camera and time.', 1]];
+const L = [['/quiz', '/gamecards/quiz.webp', 'Anime quiz', 'Six quick questions that tell you which anime character type you are, with shows to match.'], ['/games/animelive-horizon', '/gamecards/animelive-horizon.webp', 'AnimeLive Horizon', '3D racing in a Japanese mountain valley: a V12 hybrid, five rivals, free drive, changing weather and a car studio.', 1], ['/games/hollow-comet', '/gamecards/hollow-comet.webp', 'Hollow Comet', 'An interactive 3D fantasy ability with lightning, smoke and a shattering impact. Control the camera and time.', 1]];
 export default function Games() {
   useTheme('#e8365d'); useTitle('Games | AnimeLive');
   const list = GAMES_LIVE ? [L[1], L[2], L[0]] : L;

@@ -38,7 +38,7 @@ export default function Countdown() {
   const mv = useLoad(() => schedule().then(d => decorate(d.items.filter(x => x.page).slice(0, 60))).then(l => l.filter(x => x.img).slice(0, 24)));
   const first = ep.data?.[0];
   return (<>
-    <section className="mhead"><div><span className="kick">Live countdowns</span><h1 className="gt">Countdown</h1>
+    <section className="mhead"><div><span className="kick">Live countdowns</span><h1 className="gt">Anime countdown</h1>
       <p className="mut">When does it come out? Live countdowns to the next episodes of popular anime, upcoming anime premieres and new movies.</p></div></section>
     {first && <Rv as="section" className="cdhero"><span className="kick">Next big episode</span><h2>{name(first)} · Episode {first.nextAiringEpisode.episode}</h2>
       <Count t={first.nextAiringEpisode.airingAt * 1000} /><Link className="btn p" to={`/anime/${first.id}`}>Details &amp; where to watch</Link></Rv>}

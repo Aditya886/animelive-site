@@ -12,7 +12,7 @@ export const SECTIONS = [
   { to: '/search', n: 'Search anime', d: 'Find any anime and see where to watch it legally in Hindi and English.', k: 'Anime' },
   { to: '/watch-free', n: 'Watch anime free', d: 'Official full episodes in Hindi, Tamil, Telugu and English, free and legal, playing right here.', k: 'Watch' },
   { to: '/vlogs', n: 'Vlogs', d: 'Top YouTube vloggers by kind: food, gaming and streaming, study, outdoor games, daily life, travel, tech and comedy.', k: 'Watch' },
-  { to: '/cartoons', n: 'Cartoons', d: 'Every season and episode of old and new cartoons, with new episodes this week and free videos.', k: 'Watch' },
+  { to: '/watch-free?tab=cartoons', n: 'Cartoons', d: 'Free cartoon videos from Pogo, Chhota Bheem, Cartoon Network, Nickelodeon and more.', k: 'Watch' },
   { to: '/games', n: 'Games', d: GAMES_LIVE ? 'Original free 3D games you can play in the browser, and the anime quiz.' : 'The anime quiz, with our own 3D games coming soon.', k: 'Anime' },
   { to: '/countdown', n: 'Release countdowns', d: 'Live countdowns to new episodes, upcoming anime and movies.', k: 'Anime' },
   { to: '/my-list', n: 'My List', d: 'Save shows, see your own episode schedule and add calendar reminders.', k: 'You' },
@@ -22,7 +22,7 @@ export const SECTIONS = [
   { to: '/comics?tab=watch', n: 'Free cartoons', d: 'Classic 1940s Superman cartoons, free to watch.', k: 'Watch' },
   { to: '/movies', n: 'Upcoming Hollywood movies', d: 'Release dates, trailers and where to watch new and upcoming movies.', k: 'Movies' },
   { to: '/movies?tab=marvel', n: 'Marvel & DC movies', d: 'Every Marvel and DC film with trailers and streaming links.', k: 'Movies' },
-  { to: '/quiz', n: 'Anime character quiz', d: 'Guess the anime character and test your knowledge.', k: 'Fun' }
+  { to: '/quiz', n: 'Anime quiz', d: 'Six quick questions that tell you which anime character type you are.', k: 'Fun' }
 ];
 const AG = ['Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller', 'Mecha', 'Music'];
 

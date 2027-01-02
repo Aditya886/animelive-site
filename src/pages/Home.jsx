@@ -153,7 +153,7 @@ export default function Home() {
     return (<>
       {slides.length > 0 ? <Hero key={slides[0].m.id + slides.length} slides={slides} /> : hs.loading ? <section className="hero hskel" aria-hidden="true"><div className="hclip"><div className="shade" /></div></section> : null}
       <div className="marq" aria-hidden="true"><div>{[...names, ...names].map((n, k) => <span key={k}>{n}</span>)}</div></div>
-      <h1 className="hh1">Anime airing schedule today, trending anime, manga, comics &amp; movies</h1>
+      <h1 className="hh1">Anime live schedule today and new anime episodes</h1>
       <div className="split">
         <aside className="schedcol" aria-label="Airing schedule"><Schedule /></aside>
         <section className="listcol"><Discover D={D} tr={tr} season={se[0] + se.slice(1).toLowerCase()} year={d0.getFullYear()} /></section>
