@@ -1,3 +1,4 @@
+import { load } from '../Safe';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MF, name, plain } from '../api';
@@ -5,9 +6,9 @@ import Ad from '../Ad';
 import { mpath } from '../manga';
 import { useManga } from './Manga';
 // Below-the-fold rails load separately, so the first screen needs less code.
-const MovieRail = lazy(() => import('./Movies').then(m => ({ default: m.MovieRail })));
-const GuideRowL = lazy(() => import('./Guides').then(m => ({ default: m.GuideRow }))), GuideRow = () => <Suspense fallback={<div className="railph" />}><GuideRowL /></Suspense>;
-const Explore = lazy(() => import('./Sections').then(m => ({ default: m.Explore })));
+const MovieRail = lazy(load(() => import('./Movies').then(m => ({ default: m.MovieRail }))));
+const GuideRowL = lazy(load(() => import('./Guides').then(m => ({ default: m.GuideRow })))), GuideRow = () => <Suspense fallback={<div className="railph" />}><GuideRowL /></Suspense>;
+const Explore = lazy(load(() => import('./Sections').then(m => ({ default: m.Explore }))));
 import { Card, Logo, Msg, Ranked, Rv, Wide, useGql, useTheme, useTitle } from '../ui';
 import { px, pxSet } from '../img';
 

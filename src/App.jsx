@@ -1,38 +1,39 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Safe, load } from './Safe';
 import { TMDB_KEY } from './config';
-const About = lazy(() => import('./pages/About'));
-const Privacy = lazy(() => import('./pages/Privacy'));
-const Terms = lazy(() => import('./pages/Terms'));
-const Manga = lazy(() => import('./pages/Manga'));
-const MangaDetail = lazy(() => import('./pages/MangaDetail'));
-const PepperList = lazy(() => import('./pages/Comics').then(m => ({ default: m.PepperList })));
-const PepperReader = lazy(() => import('./pages/Comics').then(m => ({ default: m.PepperReader })));
-const Issue = lazy(() => import('./pages/Library').then(m => ({ default: m.Issue })));
-const Library = lazy(() => import('./pages/Library').then(m => ({ default: m.Library })));
-const Series = lazy(() => import('./pages/Library').then(m => ({ default: m.Series })));
-const ComicDetail = lazy(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicDetail })));
-const ComicsHub = lazy(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicsHub })));
-const ComicWiki = lazy(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicWiki })));
-const MovieDetail = lazy(() => import('./pages/Movies').then(m => ({ default: m.MovieDetail })));
-const Movies = lazy(() => import('./pages/Movies').then(m => ({ default: m.Movies })));
-const Sections = lazy(() => import('./pages/Sections'));
-const WatchFree = lazy(() => import('./pages/WatchFree'));
-const Vlogs = lazy(() => import('./pages/Vlogs'));
-const Games = lazy(() => import('./pages/Games')), RaceGame = lazy(() => import('./pages/RaceGame')), SpellShow = lazy(() => import('./pages/SpellShow')), Soon = lazy(() => import('./pages/Games').then(m => ({ default: m.Soon })));
-const Guides = lazy(() => import('./pages/Guides')), Guide = lazy(() => import('./pages/Guides').then(m => ({ default: m.Guide }))), Contact = lazy(() => import('./pages/About').then(m => ({ default: m.Contact }))), Policy = lazy(() => import('./pages/About').then(m => ({ default: m.Policy })));
-const Schedule = lazy(() => import('./pages/Schedule'));
-const Music = lazy(() => import('./pages/Music'));
+const About = lazy(load(() => import('./pages/About')));
+const Privacy = lazy(load(() => import('./pages/Privacy')));
+const Terms = lazy(load(() => import('./pages/Terms')));
+const Manga = lazy(load(() => import('./pages/Manga')));
+const MangaDetail = lazy(load(() => import('./pages/MangaDetail')));
+const PepperList = lazy(load(() => import('./pages/Comics').then(m => ({ default: m.PepperList }))));
+const PepperReader = lazy(load(() => import('./pages/Comics').then(m => ({ default: m.PepperReader }))));
+const Issue = lazy(load(() => import('./pages/Library').then(m => ({ default: m.Issue }))));
+const Library = lazy(load(() => import('./pages/Library').then(m => ({ default: m.Library }))));
+const Series = lazy(load(() => import('./pages/Library').then(m => ({ default: m.Series }))));
+const ComicDetail = lazy(load(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicDetail }))));
+const ComicsHub = lazy(load(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicsHub }))));
+const ComicWiki = lazy(load(() => import('./pages/ComicsHub').then(m => ({ default: m.ComicWiki }))));
+const MovieDetail = lazy(load(() => import('./pages/Movies').then(m => ({ default: m.MovieDetail }))));
+const Movies = lazy(load(() => import('./pages/Movies').then(m => ({ default: m.Movies }))));
+const Sections = lazy(load(() => import('./pages/Sections')));
+const WatchFree = lazy(load(() => import('./pages/WatchFree')));
+const Vlogs = lazy(load(() => import('./pages/Vlogs')));
+const Games = lazy(load(() => import('./pages/Games'))), RaceGame = lazy(load(() => import('./pages/RaceGame'))), SpellShow = lazy(load(() => import('./pages/SpellShow'))), Soon = lazy(load(() => import('./pages/Games').then(m => ({ default: m.Soon }))));
+const Guides = lazy(load(() => import('./pages/Guides'))), Guide = lazy(load(() => import('./pages/Guides').then(m => ({ default: m.Guide })))), Contact = lazy(load(() => import('./pages/About').then(m => ({ default: m.Contact })))), Policy = lazy(load(() => import('./pages/About').then(m => ({ default: m.Policy }))));
+const Schedule = lazy(load(() => import('./pages/Schedule')));
+const Music = lazy(load(() => import('./pages/Music')));
 import { SeoAbout } from './SeoAbout';
 import { GAMES_LIVE, GAMES_OPEN } from './site';
 import { MusicProvider } from './MusicPlayer';
-const Countdown = lazy(() => import('./pages/Countdown'));
-const MyList = lazy(() => import('./pages/MyList'));
+const Countdown = lazy(load(() => import('./pages/Countdown')));
+const MyList = lazy(load(() => import('./pages/MyList')));
 import { useMyList } from './mylist';
-const Anime = lazy(() => import('./pages/Anime'));
+const Anime = lazy(load(() => import('./pages/Anime')));
 import Home from './pages/Home';
-const Quiz = lazy(() => import('./pages/Quiz'));
-const Browse = lazy(() => import('./pages/Browse'));
+const Quiz = lazy(load(() => import('./pages/Quiz')));
+const Browse = lazy(load(() => import('./pages/Browse')));
 
 function Atmos() {
   const glow = useRef();
@@ -84,6 +85,7 @@ export default function App() {
       <nav><span className="nl"><NavLink to="/" end>Home</NavLink><NavLink to="/watch-free">Watch free</NavLink><MoreMenu /></span><form className="sf" onSubmit={e => { e.preventDefault(); const v = new FormData(e.target).get('q').trim(); if (v) nav('/search?q=' + encodeURIComponent(v)); }}><input name="q" placeholder="Search anime" aria-label="Search anime" /></form></nav>
     </div></header>
     <main><div className="page" key={pathname}>
+      <Safe at={pathname}>
       <Suspense fallback={<div className="rload" aria-busy="true"><div className="skels"><i /><i /><i /><i /><i /><i /></div></div>}>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -128,7 +130,8 @@ export default function App() {
         <Route path="*" element={<p>Page not found. <Link to="/">Back to the schedule</Link></p>} />
       </Routes>
       </Suspense>
-      <SeoAbout path={pathname.replace(/\/+$/, '') || '/'} />
+      </Safe>
+      <Safe small at={pathname}><SeoAbout path={pathname.replace(/\/+$/, '') || '/'} /></Safe>
     </div></main>
     <footer>
       <div className="fw">

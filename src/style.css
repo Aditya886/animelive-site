@@ -658,3 +658,4 @@ body.has-dock{padding-bottom:150px}
 @media (max-height:520px) and (orientation:landscape){.ytbox{width:min(100%,calc((100dvh - 150px)*16/9))!important;min-width:min(100%,430px)}.pipnote{margin-top:6px;font-size:.82rem}}
 .conv{margin:22px 0;padding:18px 20px;border:1px solid var(--gb);border-radius:14px;display:grid;gap:12px;justify-items:start}.conv>div{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}.conv label{display:grid;gap:6px;color:var(--mut);font-size:.95rem}.conv input{font:600 1.15rem Outfit,sans-serif;color:var(--tx,#fff);background:rgba(255,255,255,.08);border:1px solid var(--gb);border-radius:10px;padding:10px 12px;color-scheme:dark}.conv p{margin:0;font-size:1.1rem}.conv strong{font-size:1.5rem}
 .qz{font-size:clamp(1.3rem,3.4vw,1.9rem)}
+.oops{padding:12vh 0;text-align:center}.oops h1{font-size:clamp(1.4rem,4vw,2.2rem)}
