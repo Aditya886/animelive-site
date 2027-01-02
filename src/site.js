@@ -1,5 +1,5 @@
 // Settings shared by the site and the server code.
-export const AUTHOR = '';          // your name, shown as the writer of the guides and on the About page (Google values a real person)
+export const AUTHOR = 'Aditya';          // your name, shown as the writer of the guides and on the About page (Google values a real person)
 // While true, pages made only from other people's data or videos stay out of Google's index and sitemap, so the site is judged on
 // its own writing, tools and games. You can set it to false some months after AdSense approval.
 export const LEAN_INDEX = true;
